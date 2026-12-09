@@ -234,3 +234,11 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Telemóveis estreitos: topo em 2 linhas (logo + cesto + menu / estado) */
+@media (max-width: 420px) {
+  .logo span { font-size: 16px; }
+  .logo svg { width: 30px; height: 30px; }
+  .menu-cta { padding: 6px 10px; }
+  .cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
