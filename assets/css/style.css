@@ -1,0 +1,190 @@
+/* ==========================================================
+   Portfólio — folha de estilos
+   Muda as cores aqui em cima (variáveis) para personalizar.
+   ========================================================== */
+:root {
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --text: #16181d;
+  --muted: #5b606b;
+  --line: #e3e1da;
+  --accent: #2f5bea;        /* cor principal */
+  --accent-soft: #e6ecfd;
+  --radius: 14px;
+  --max: 1080px;
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Space Grotesk", var(--font);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f1115;
+    --surface: #171a21;
+    --text: #eceef2;
+    --muted: #9aa1ad;
+    --line: #262a33;
+    --accent: #7c9bff;
+    --accent-soft: #1c2440;
+  }
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--accent); }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  position: sticky; top: 0; z-index: 10;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav { display: flex; gap: 24px; }
+.nav a { color: var(--muted); text-decoration: none; font-size: 15px; }
+.nav a:hover { color: var(--text); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 96px 0 72px; }
+.eyebrow { font-size: 14px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 16px; }
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(38px, 6vw, 68px);
+  line-height: 1.05; letter-spacing: -.02em;
+  margin: 0 0 24px; max-width: 14ch;
+}
+.hero p { font-size: 20px; color: var(--muted); max-width: 56ch; margin: 0 0 32px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn {
+  display: inline-block; padding: 12px 22px; border-radius: 999px;
+  font-weight: 600; font-size: 15px; text-decoration: none;
+  border: 1px solid var(--line); color: var(--text); background: var(--surface);
+}
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn:hover { transform: translateY(-1px); }
+
+/* ---------- Secções ---------- */
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+.section-title { font-family: var(--font-display); font-size: 32px; letter-spacing: -.01em; margin: 0 0 8px; }
+.section-sub { color: var(--muted); margin: 0 0 40px; }
+
+/* ---------- Cartões de projeto ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  overflow: hidden; display: flex; flex-direction: column;
+  text-decoration: none; color: inherit;
+  transition: transform .2s, box-shadow .2s;
+}
+a.card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.08); }
+.card .thumb { aspect-ratio: 16 / 10; background: var(--accent-soft); overflow: hidden; }
+.card .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.card .body { padding: 20px 22px 24px; }
+.card h3 { margin: 0 0 6px; font-size: 19px; }
+.card p { margin: 0 0 14px; color: var(--muted); font-size: 15px; }
+.card.placeholder { border-style: dashed; }
+.card.placeholder .thumb { display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; list-style: none; padding: 0; margin: 0; }
+.tags li { font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
+
+/* ---------- Experiência ---------- */
+.job {
+  display: grid; grid-template-columns: 200px 1fr; gap: 32px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px 32px;
+}
+.job-meta p { margin: 0; }
+.job-dates { font-weight: 600; }
+.job-hours { color: var(--accent); font-weight: 600; font-size: 15px; }
+.job h3 { margin: 0 0 4px; font-size: 21px; }
+.job-company { color: var(--muted); margin: 0 0 14px; }
+.job-company a { font-weight: 600; text-decoration: none; }
+.job ul:not(.tags) { margin: 0 0 18px; padding-left: 20px; }
+.job li { margin-bottom: 6px; }
+
+.subhead { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 48px 0 16px; }
+.other-jobs { list-style: none; padding: 0; margin: 0; }
+.other-jobs li { display: grid; grid-template-columns: 200px 1fr; gap: 32px; padding: 16px 32px; border-bottom: 1px solid var(--line); }
+.other-jobs li:last-child { border-bottom: 0; }
+.oj-dates { color: var(--muted); font-size: 15px; margin: 0; }
+.oj-desc { color: var(--muted); font-size: 15px; }
+.edu p { margin: 0 0 4px; }
+.muted { color: var(--muted); font-size: 17px; }
+
+/* ---------- Sobre ---------- */
+.skills .tags { margin-bottom: 24px; }
+.tags-lg li { font-size: 13px; padding: 5px 12px; }
+.langs { list-style: none; padding: 0; margin: 0; }
+.langs li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.langs li span:last-child { color: var(--muted); }
+.about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 48px; }
+.about p { margin: 0 0 16px; }
+.skills h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 12px; }
+.skills ul { margin: 0 0 24px; }
+
+/* ---------- Contacto ---------- */
+.contact-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.contact-list a { font-size: 19px; text-decoration: none; overflow-wrap: anywhere; }
+.contact-list a:hover { text-decoration: underline; }
+
+/* ---------- Rodapé ---------- */
+.site-footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
+
+/* ---------- Página do estudo de caso ---------- */
+.case-hero { padding: 72px 0 40px; }
+.back { font-size: 15px; text-decoration: none; color: var(--muted); }
+.back:hover { color: var(--text); }
+.case-hero h1 { font-family: var(--font-display); font-size: clamp(32px, 5vw, 52px); line-height: 1.1; letter-spacing: -.02em; margin: 20px 0 16px; }
+.case-hero .lead { font-size: 20px; color: var(--muted); max-width: 62ch; margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 40px 0 0; padding: 0; list-style: none; }
+.facts li { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.facts strong { display: block; font-family: var(--font-display); font-size: 28px; }
+.facts span { color: var(--muted); font-size: 14px; }
+.notice {
+  background: var(--accent-soft); border-left: 4px solid var(--accent);
+  padding: 16px 20px; border-radius: 0 10px 10px 0; margin: 32px 0 0; font-size: 15px;
+}
+.shot { margin: 0 0 32px; }
+.shot img { border-radius: var(--radius); border: 1px solid var(--line); }
+.shot figcaption { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.shots-2 { display: grid; grid-template-columns: 2.6fr 1fr; gap: 24px; align-items: start; }
+.prose { max-width: 70ch; }
+.prose h2 { font-family: var(--font-display); font-size: 28px; margin: 0 0 16px; }
+.prose h3 { font-size: 19px; margin: 32px 0 8px; }
+.prose ol, .prose ul { padding-left: 22px; }
+.prose li { margin-bottom: 8px; }
+code { font-variant-ligatures: none; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .88em; background: var(--accent-soft); padding: 2px 6px; border-radius: 5px; }
+pre { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; font-size: 14px; line-height: 1.5; }
+pre code { background: none; padding: 0; }
+
+/* ---------- Telemóvel ---------- */
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .nav { gap: 16px; }
+  .nav a { font-size: 14px; }
+  .hero { padding: 56px 0 48px; }
+  .hero p { font-size: 18px; }
+  section { padding: 56px 0; }
+  .about, .shots-2 { grid-template-columns: 1fr; gap: 32px; }
+  .job { grid-template-columns: 1fr; gap: 12px; padding: 22px 20px; }
+  .other-jobs li { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 420px) {
+  .nav { gap: 12px; }
+  .nav a:nth-child(3) { display: none; }
+}

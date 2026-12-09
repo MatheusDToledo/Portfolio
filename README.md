@@ -1,0 +1,27 @@
+# Portfólio — Matheus Elias de Toledo
+
+O meu portfólio pessoal. Sou estudante do 12.º ano do Curso Profissional de **Gestão e Programação de Sistemas Informáticos** (Escola Secundária João de Barros).
+
+## O que tem
+
+- **Experiência:** estágio de 600 horas em desenvolvimento web na JAVALI (Linux, Drupal, desenvolvimento de sites) e outros trabalhos.
+- **Projetos:**
+  - [Estudo de caso: javali.pt](projetos/estudo-javali.html): análise de um site Drupal profissional (estrutura, CSS, JavaScript, design responsivo).
+- **Competências:** Java, C++, HTML, CSS, bases de dados, Linux, Drupal.
+- **Línguas:** português (língua materna), inglês C1, espanhol B1.
+
+## Como ver
+
+Abre o `index.html` no navegador.
+
+## Tecnologias
+
+HTML e CSS feitos à mão, sem frameworks. A página adapta-se ao telemóvel e ao modo escuro.
+
+## Nota
+
+O estudo de caso mostra capturas de ecrã do site [javali.pt](https://www.javali.pt). O design e o conteúdo desse site pertencem à JAVALI e são usados apenas para fins de aprendizagem.
+
+## Contacto
+
+matheuseliasdetoledo@gmail.com

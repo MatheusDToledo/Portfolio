@@ -1,0 +1,31 @@
+PORTFÓLIO — como está organizado
+=================================
+
+index.html                  -> página inicial do portfólio (abre esta)
+projetos/estudo-javali.html -> estudo de caso do javali.pt
+projetos/mirror.py          -> script Python usado para copiar o site
+assets/css/style.css        -> estilos (as cores estão no topo, em :root)
+assets/img/                 -> capturas de ecrã
+estudo-javali-copia/        -> a cópia local do javali.pt (abre o index.html lá dentro)
+
+
+O QUE AINDA PODES MUDAR
+-----------------------
+Procura o símbolo ✏️ no index.html:
+  - acrescentar novos projetos (copia o cartão do estudo javali)
+  - acrescentar LinkedIn ou GitHub nos contactos
+
+De propósito, NÃO pus a data de nascimento, o telemóvel, o sexo nem a
+nacionalidade. Não são precisos num portfólio e ficariam expostos online.
+
+
+SE PUBLICARES O PORTFÓLIO ONLINE (GitHub Pages, Netlify...)
+-----------------------------------------------------------
+NÃO envies a pasta "estudo-javali-copia". O design e os textos são da JAVALI.
+O ficheiro .gitignore já a exclui do GitHub automaticamente.
+As capturas de ecrã e a descrição podem ficar, porque têm os créditos.
+
+
+PARA ENVIAR AO PROFESSOR
+------------------------
+Comprime a pasta Portfólio inteira num .zip (clique direito > Comprimir).

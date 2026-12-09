@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Estudo de caso: javali.pt — Matheus Elias de Toledo</title>
+  <meta name="description" content="Exercício de estudo: reprodução local do site javali.pt para aprender como um site Drupal é construído.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Matheus<span>.</span></a>
+      <nav class="nav">
+        <a href="../index.html#experiencia">Experiência</a>
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
+        <p class="eyebrow" style="margin-top:24px">Exercício de estudo</p>
+        <h1>Como é feito um site Drupal profissional?</h1>
+        <p class="lead">Depois de um estágio de 600 horas na JAVALI, reproduzi localmente o site da empresa para o estudar por dentro: como o código está organizado, de onde vêm os estilos e como o site se adapta ao telemóvel.</p>
+
+        <ul class="facts">
+          <li><strong>23</strong><span>páginas reproduzidas</span></li>
+          <li><strong>~320</strong><span>ficheiros (CSS, JS, imagens, fontes)</span></li>
+          <li><strong>22 MB</strong><span>tamanho total</span></li>
+          <li><strong>0</strong><span>erros ao abrir offline</span></li>
+        </ul>
+
+        <p class="notice"><strong>Nota:</strong> o design, os textos e a marca pertencem à <a href="https://www.javali.pt/en" target="_blank" rel="noopener">JAVALI</a>. Este projeto é um exercício de aprendizagem que fiz depois do estágio, não um trabalho do estágio. A cópia não está publicada online e o site não foi feito por mim.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="shots-2">
+          <figure class="shot">
+            <img src="../assets/img/javali-hero.png" alt="Página inicial da cópia local: fundo escuro com vídeo, título e números da empresa">
+            <figcaption>Página inicial, a correr no meu computador (sem internet).</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/img/javali-mobile.png" alt="A mesma página inicial num ecrã de telemóvel">
+            <figcaption>A mesma página com largura de telemóvel.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>Objetivo</h2>
+        <p>Fiz um estágio de 600 horas na JAVALI, de 23 de março a 16 de julho de 2026. Depois do estágio, quis perceber melhor como é construído o site da própria empresa: um site real, feito em Drupal 11, com design moderno e pensado para telemóvel.</p>
+        <p>A ideia era ter o site a funcionar no meu computador, sem internet, para o poder abrir, inspecionar e mexer à vontade.</p>
+
+        <h2 style="margin-top:48px">O que fiz</h2>
+        <ol>
+          <li><strong>Analisei a página inicial</strong> com as DevTools do navegador para ver que ficheiros o site carrega: CSS, JavaScript, imagens, fontes e vídeo.</li>
+          <li><strong>Automatizei a cópia com um script em Python</strong> (<a href="mirror.py"><code>mirror.py</code></a>). O script descarrega o HTML, encontra todos os recursos (<code>src</code>, <code>href</code>, <code>srcset</code>, <code>url()</code> no CSS) e guarda-os mantendo a estrutura de pastas.</li>
+          <li><strong>Reescrevi os caminhos.</strong> O site original usa caminhos absolutos (<code>/themes/...</code>). Troquei-os por caminhos relativos (<code>../themes/...</code>) para funcionarem a partir de qualquer pasta.</li>
+          <li><strong>Copiei também as páginas ligadas</strong> à página inicial (projetos, notícias, sobre nós, contactos…) e liguei-as entre si.</li>
+          <li><strong>Testei</strong> num servidor local, em tamanho desktop e telemóvel, e confirmei que não faltava nenhum ficheiro.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/javali-projetos.png" alt="Página de projetos da cópia local, com separadores por setor e cartões com imagens">
+          <figcaption>Página de projetos: separadores por setor e uma grelha de cartões.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>O que aprendi</h2>
+
+        <h3>1. O Drupal junta os ficheiros CSS e JS</h3>
+        <p>Em vez de dezenas de ficheiros CSS, o site carrega só dois, com nomes como <code>css_1MDCEZ...css</code>. O Drupal junta e comprime todos os estilos num só ficheiro para a página carregar mais depressa (<em>aggregation</em>).</p>
+
+        <h3>2. Variáveis CSS para as cores</h3>
+        <p>As cores estão definidas uma vez no <code>:root</code> e são reutilizadas em todo o site:</p>
+        <pre><code>:root {
+  --ccColor: var(--Black, #333);
+  --ccButtonsBorderRadius: 21px;
+}</code></pre>
+        <p>Assim, para mudar uma cor, basta alterar um sítio. Usei a mesma técnica neste portfólio.</p>
+
+        <h3>3. Logótipo diferente para cada ecrã</h3>
+        <p>O site usa a tag <code>&lt;picture&gt;</code> para mostrar um logótipo diferente no telemóvel e no desktop:</p>
+        <pre><code>&lt;picture&gt;
+  &lt;source media="(width &lt; 1090px)" srcset="logo_inverted.svg"&gt;
+  &lt;source media="(width &gt;= 1090px)" srcset="logo.svg"&gt;
+  &lt;img src="logo.svg" alt="JAVALI logo"&gt;
+&lt;/picture&gt;</code></pre>
+        <p>Também aprendi a sintaxe nova das media queries, <code>(width &gt;= 1090px)</code>, que é mais fácil de ler do que <code>min-width</code>.</p>
+
+        <h3>4. Imagens redimensionadas automaticamente</h3>
+        <p>Os logótipos dos clientes estão em pastas como <code>styles/clients_slideshow/</code>. O Drupal cria versões mais pequenas das imagens para cada sítio onde aparecem (<em>image styles</em>), para não carregar imagens maiores do que o necessário.</p>
+
+        <h3>5. Outros detalhes</h3>
+        <ul>
+          <li>O fundo da página inicial é um vídeo <code>.webm</code> em loop, não uma imagem.</li>
+          <li>A fonte é a Poppins, carregada do Google Fonts.</li>
+          <li>Tem um banner de cookies (biblioteca <em>cookiesjsr</em>) e usa jQuery.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>Problema que encontrei</h2>
+        <p>Depois de mudar a cópia para outra pasta, o logótipo deixou de aparecer no desktop. No telemóvel aparecia.</p>
+        <p><strong>Causa:</strong> o meu script procurava as tags HTML com uma expressão regular que parava no primeiro <code>&gt;</code>. Mas a tag <code>&lt;source media="(width &gt;= 1090px)"&gt;</code> tem um <code>&gt;</code> dentro do atributo. O script cortava a tag a meio e não corrigia o caminho do logótipo.</p>
+        <p><strong>Solução:</strong> corrigi os caminhos que faltavam em todas as páginas.</p>
+        <p><strong>Lição:</strong> analisar HTML com expressões regulares é frágil. Da próxima vez uso um <em>parser</em> de HTML a sério, como o <code>BeautifulSoup</code> em Python.</p>
+
+        <h2 style="margin-top:48px">Próximo passo</h2>
+        <p>Usar o que aprendi para fazer um site meu, do zero, com uma estrutura parecida (apresentação, serviços, grelha de projetos, rodapé) mas com design e conteúdo próprios.</p>
+
+        <h2 style="margin-top:48px">Ferramentas</h2>
+        <ul class="tags" style="margin-top:8px">
+          <li>DevTools</li><li>Python</li><li>HTML</li><li>CSS</li><li>Servidor local</li><li>Assistente de IA (Claude)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Matheus Elias de Toledo. Site original © JAVALI, usado apenas para estudo.</div>
+  </footer>
+
+</body>
+</html>

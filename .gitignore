@@ -1,0 +1,8 @@
+# Cópia local do site javali.pt: o design e os textos pertencem à JAVALI.
+# Fica só no computador, nunca vai para o GitHub.
+estudo-javali-copia/
+
+# Ficheiros do sistema
+Thumbs.db
+desktop.ini
+.DS_Store
