@@ -8,6 +8,7 @@ O meu portfólio pessoal. Sou estudante do 12.º ano do Curso Profissional de **
 - **Projetos:**
   - [Estudo de caso: javali.pt](projetos/estudo-javali.html): análise de um site Drupal profissional (estrutura, CSS, JavaScript, design responsivo).
 - **Competências:** Java, C++, HTML, CSS, bases de dados, Linux, Drupal.
+- **Ferramentas:** Visual Studio Code, Git, GitHub, GitHub Desktop, GitHub Pages, DevTools do navegador.
 - **Línguas:** português (língua materna), inglês C1, espanhol B1.
 
 ## Como ver

@@ -133,6 +133,7 @@ a.card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,.
 /* ---------- Sobre ---------- */
 .skills .tags { margin-bottom: 24px; }
 .tags-lg li { font-size: 13px; padding: 5px 12px; }
+.tags-outline li { background: transparent; border: 1px dashed var(--accent); }
 .langs { list-style: none; padding: 0; margin: 0; }
 .langs li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .langs li span:last-child { color: var(--muted); }
