@@ -8,17 +8,47 @@ const kg = new Intl.NumberFormat("pt-PT", { maximumFractionDigits: 1 });
 const HORARIO = { 0: [7, 13], 1: null, 2: [6, 14], 3: [6, 14], 4: [6, 14], 5: [6, 14], 6: [6, 14] }; // dia da semana: [abre, fecha]
 const DIAS = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"];
 
+// x, y = posição da banca na planta (em píxeis do desenho, 760 × 360)
+// produtos: [nome, preço, unidade, id do produto no cesto (opcional)]
 const BANCAS = [
-  { cat: "peixe", icon: "peixe", nome: "Peixaria Maré Viva", quem: "D. Rosa e filhas", num: 3, txt: "Peixe da lota da Costa todas as manhãs. Escamamos e amanhamos na hora.", desde: 1978 },
-  { cat: "peixe", icon: "marisco", nome: "Marisqueira do Zé", quem: "Zé Pescador", num: 5, txt: "Amêijoa, berbigão e percebe apanhados na costa, sempre vivos.", desde: 1991 },
-  { cat: "fruta", icon: "fruta", nome: "Frutaria Sol da Terra", quem: "Família Gonçalves", num: 11, txt: "Fruta do Oeste e do Algarve, escolhida peça a peça.", desde: 1985 },
-  { cat: "fruta", icon: "legumes", nome: "Horta do Ti Manel", quem: "Manuel Costa", num: 14, txt: "Legumes de cultivo biológico, colhidos na véspera a 10 km daqui.", desde: 2004 },
-  { cat: "talho", icon: "talho", nome: "Talho Central", quem: "Irmãos Ferreira", num: 20, txt: "Carne de produtores do Ribatejo e cortes feitos à sua medida.", desde: 1962 },
-  { cat: "padaria", icon: "pao", nome: "Forno da Avó Lurdes", quem: "Lurdes e netos", num: 26, txt: "Pão de forno a lenha, broa de milho e bolos do dia.", desde: 1970 },
-  { cat: "queijos", icon: "queijo", nome: "Queijaria Serra & Mar", quem: "Ana Marques", num: 29, txt: "Queijos de Azeitão, da Serra e de cabra, com prova ao balcão.", desde: 1999 },
-  { cat: "queijos", icon: "enchidos", nome: "Enchidos da Beira", quem: "Sr. Augusto", num: 31, txt: "Chouriço, farinheira e presunto curados ao fumo, receita de família.", desde: 1988 },
-  { cat: "flores", icon: "flores", nome: "Flores da Maré", quem: "Inês Lopes", num: 40, txt: "Flores da época e plantas aromáticas para a varanda.", desde: 2010 }
+  { cat: "peixe", icon: "peixe", nome: "Peixaria Maré Viva", quem: "D. Rosa e filhas", num: 3, desde: 1978, x: 30, y: 30,
+    txt: "Peixe da lota da Costa todas as manhãs. Escamamos e amanhamos na hora.",
+    frase: "Às cinco da manhã já estou na lota. O que chega à banca hoje, ontem ainda estava no mar.",
+    produtos: [["Sardinha", 8.9, "kg", "sardinha"], ["Carapau", 6.5, "kg", "carapau"], ["Dourada", 12.5, "kg"], ["Polvo", 14.9, "kg"]] },
+  { cat: "peixe", icon: "marisco", nome: "Marisqueira do Zé", quem: "Zé Pescador", num: 5, desde: 1991, x: 170, y: 30,
+    txt: "Amêijoa, berbigão e percebe apanhados na costa, sempre vivos.",
+    frase: "Marisco bom é marisco vivo. Se não mexe, não vendo.",
+    produtos: [["Amêijoa", 15, "kg"], ["Berbigão", 7.5, "kg"], ["Percebe", 32, "kg"]] },
+  { cat: "fruta", icon: "fruta", nome: "Frutaria Sol da Terra", quem: "Família Gonçalves", num: 11, desde: 1985, x: 310, y: 30,
+    txt: "Fruta do Oeste e do Algarve, escolhida peça a peça.",
+    frase: "Provar antes de comprar é a regra da casa. Quem prova, volta.",
+    produtos: [["Laranja do Algarve", 1.8, "kg", "laranja"], ["Pera Rocha", 2.2, "kg"], ["Maçã de Alcobaça", 1.9, "kg"]] },
+  { cat: "fruta", icon: "legumes", nome: "Horta do Ti Manel", quem: "Manuel Costa", num: 14, desde: 2004, x: 450, y: 30,
+    txt: "Legumes de cultivo biológico, colhidos na véspera a 10 km daqui.",
+    frase: "Colho à tarde, vendo de manhã. Mais fresco só mesmo na horta.",
+    produtos: [["Tomate coração-de-boi", 2.9, "kg", "tomate"], ["Couve-galega", 1.5, "un"], ["Batata-doce", 1.6, "kg"]] },
+  { cat: "talho", icon: "talho", nome: "Talho Central", quem: "Irmãos Ferreira", num: 20, desde: 1962, x: 590, y: 30,
+    txt: "Carne de produtores do Ribatejo e cortes feitos à sua medida.",
+    frase: "Diga-nos o que vai cozinhar e nós cortamos a peça certa.",
+    produtos: [["Bifes da vazia", 18.9, "kg"], ["Entrecosto", 7.9, "kg"], ["Frango do campo", 5.9, "kg"]] },
+  { cat: "padaria", icon: "pao", nome: "Forno da Avó Lurdes", quem: "Lurdes e netos", num: 26, desde: 1970, x: 30, y: 200,
+    txt: "Pão de forno a lenha, broa de milho e bolos do dia.",
+    frase: "O forno acende às quatro. A receita da broa é a da minha mãe.",
+    produtos: [["Pão de forno a lenha", 2.2, "un", "pao"], ["Broa de milho", 3, "un"], ["Bolo de laranja", 6.5, "un"]] },
+  { cat: "queijos", icon: "queijo", nome: "Queijaria Serra & Mar", quem: "Ana Marques", num: 29, desde: 1999, x: 170, y: 200,
+    txt: "Queijos de Azeitão, da Serra e de cabra, com prova ao balcão.",
+    frase: "Cada queijo tem a sua história. Pergunte, que eu conto.",
+    produtos: [["Queijo de Azeitão", 9.5, "un", "queijo"], ["Queijo da Serra", 24, "kg"], ["Queijo de cabra", 6, "un"]] },
+  { cat: "queijos", icon: "enchidos", nome: "Enchidos da Beira", quem: "Sr. Augusto", num: 31, desde: 1988, x: 310, y: 200,
+    txt: "Chouriço, farinheira e presunto curados ao fumo, receita de família.",
+    frase: "Fumeiro a lenha de carvalho, três semanas. Não há atalhos.",
+    produtos: [["Chouriço caseiro", 4.8, "un", "chourico"], ["Farinheira", 3.5, "un"], ["Presunto fatiado", 29, "kg"]] },
+  { cat: "flores", icon: "flores", nome: "Flores da Maré", quem: "Inês Lopes", num: 40, desde: 2010, x: 450, y: 200,
+    txt: "Flores da época e plantas aromáticas para a varanda.",
+    frase: "Um ramo na mesa muda o dia. E os manjericos chegam em junho!",
+    produtos: [["Ramo da época", 7, "un", "flores"], ["Vaso de alecrim", 3.5, "un"], ["Manjerico", 4, "un"]] }
 ];
+const COR_CAT = { peixe: "#3d8bb0", fruta: "#f3a712", talho: "#c0392b", padaria: "#c98a3c", queijos: "#e7c54a", flores: "#e4572e" };
 
 const PRODUTOS = [
   { id: "sardinha", icon: "peixe", nome: "Sardinha", preco: 8.9, un: "kg", passo: 0.5 },
@@ -110,13 +140,14 @@ function renderSlots() {
 // ---------- Bancas com filtro ----------
 function renderStalls() {
   $("#stalls").innerHTML = BANCAS.map((b) => `
-    <article class="stall" data-cat="${b.cat}">
+    <article class="stall" data-cat="${b.cat}" data-num="${b.num}">
       <span class="num">Banca ${b.num}</span>
       ${icon(b.icon)}
       <h3>${b.nome}</h3>
       <p class="who">${b.quem}</p>
       <p>${b.txt}</p>
       <span class="since">Desde ${b.desde}</span>
+      <button class="stall-open" type="button" data-num="${b.num}">Ver produtos <span aria-hidden="true">→</span><span class="sr-only"> da ${b.nome}</span></button>
     </article>`).join("");
 
   document.querySelectorAll(".chip").forEach((chip) => {
@@ -126,8 +157,79 @@ function renderStalls() {
         c.setAttribute("aria-pressed", String(c === chip));
       });
       const f = chip.dataset.filter;
-      document.querySelectorAll(".stall").forEach((s) => s.classList.toggle("is-hidden", f !== "todas" && s.dataset.cat !== f));
+      document.querySelectorAll(".stall, .map-stall").forEach((s) => s.classList.toggle("is-hidden", f !== "todas" && s.dataset.cat !== f));
     });
+  });
+
+  // Um clique em qualquer sítio do cartão abre a janela da banca
+  $("#stalls").addEventListener("click", (e) => {
+    const card = e.target.closest(".stall");
+    if (card) openStall(Number(card.dataset.num));
+  });
+}
+
+// ---------- Planta do mercado ----------
+function renderMap() {
+  const W = 120, H = 70; // tamanho de cada banca no desenho
+  const stalls = BANCAS.map((b) => `
+    <g class="map-stall" data-num="${b.num}" data-cat="${b.cat}" tabindex="0" role="button" aria-label="Banca ${b.num}, ${b.nome}">
+      <rect x="${b.x}" y="${b.y}" width="${W}" height="${H}" rx="10" style="--c:${COR_CAT[b.cat]}"/>
+      <use href="#i-${b.icon}" x="${b.x + 10}" y="${b.y + 17}" width="36" height="36"/>
+      <text x="${b.x + W - 14}" y="${b.y + 44}" text-anchor="end">${b.num}</text>
+    </g>`).join("");
+
+  $("#floor-map").innerHTML = `
+    <rect class="map-hall" x="10" y="10" width="740" height="280" rx="22"/>
+    <path class="map-aisle" d="M40 150 H720" />
+    <text class="map-label" x="380" y="155" text-anchor="middle">Corredor central</text>
+    <g class="map-pickup"><rect x="590" y="200" width="140" height="70" rx="10"/>
+      <text x="660" y="231" text-anchor="middle">Levantamentos</text><text x="660" y="251" text-anchor="middle" class="small">encomendas online</text></g>
+    <g class="map-door"><rect x="330" y="280" width="100" height="20" rx="4"/><text x="380" y="295" text-anchor="middle">Entrada</text></g>
+    ${stalls}`;
+
+  // Ligar planta ⇄ cartões: passar o rato acende os dois
+  const light = (num, on) => document.querySelectorAll(`[data-num="${num}"]`).forEach((el) => el.classList.toggle("is-lit", on));
+  const parts = document.querySelectorAll(".map-stall, .stall");
+  parts.forEach((el) => {
+    const n = el.dataset.num;
+    el.addEventListener("mouseenter", () => light(n, true));
+    el.addEventListener("mouseleave", () => light(n, false));
+    el.addEventListener("focusin", () => light(n, true));
+    el.addEventListener("focusout", () => light(n, false));
+  });
+  document.querySelectorAll(".map-stall").forEach((g) => {
+    g.addEventListener("click", () => openStall(Number(g.dataset.num)));
+    g.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openStall(Number(g.dataset.num)); } });
+  });
+}
+
+// ---------- Janela de cada banca ----------
+function openStall(num) {
+  const b = BANCAS.find((x) => x.num === num);
+  const dlg = $("#stall-dialog");
+  $("#sd-body").innerHTML = `
+    <div class="sd-head" style="--cat:${COR_CAT[b.cat]}">
+      ${icon(b.icon)}
+      <div><p class="kicker">Banca ${b.num} · desde ${b.desde}</p><h2 id="sd-title">${b.nome}</h2><p class="who">${b.quem}</p></div>
+    </div>
+    <blockquote class="sd-quote">“${b.frase}”<cite>— ${b.quem}</cite></blockquote>
+    <ul class="sd-list">
+      ${b.produtos.map(([nome, preco, un, id]) => `
+        <li><span>${nome}</span><b>${euro.format(preco)}/${un}</b>
+        ${id ? `<button class="sd-add" type="button" data-id="${id}" aria-label="Juntar ${nome} ao cesto">+ cesto</button>` : `<span class="tiny muted">só ao balcão</span>`}</li>`).join("")}
+    </ul>`;
+  dlg.showModal();
+}
+
+function initDialog() {
+  const dlg = $("#stall-dialog");
+  $("#sd-close").addEventListener("click", () => dlg.close());
+  dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); }); // clique fora fecha
+  $("#sd-body").addEventListener("click", (e) => {
+    const btn = e.target.closest(".sd-add");
+    if (!btn) return;
+    changeQty(btn.dataset.id, 1);
+    btn.textContent = "✓ no cesto";
   });
 }
 
@@ -176,14 +278,18 @@ function renderProducts() {
 
   $("#products").addEventListener("click", (e) => {
     const btn = e.target.closest("button[data-id]");
-    if (!btn) return;
-    const p = PRODUTOS.find((x) => x.id === btn.dataset.id);
-    const q = Math.max(0, Math.round(((cart[p.id] || 0) + p.passo * Number(btn.dataset.d)) * 10) / 10);
-    if (q === 0) delete cart[p.id]; else cart[p.id] = q;
-    $(`#q-${p.id}`).textContent = fmtQty(p, q);
-    saveCart();
-    renderSummary(true);
+    if (btn) changeQty(btn.dataset.id, Number(btn.dataset.d));
   });
+}
+
+// Junta (d = 1) ou tira (d = -1) um "passo" de um produto: 0,5 kg ou 1 unidade
+function changeQty(id, d) {
+  const p = PRODUTOS.find((x) => x.id === id);
+  const q = Math.max(0, Math.round(((cart[p.id] || 0) + p.passo * d) * 10) / 10);
+  if (q === 0) delete cart[p.id]; else cart[p.id] = q;
+  $(`#q-${p.id}`).textContent = fmtQty(p, q);
+  saveCart();
+  renderSummary(true);
 }
 
 function renderSummary(bump = false) {
@@ -200,9 +306,28 @@ function renderSummary(bump = false) {
   }
 }
 
+// Com PHP (ex.: XAMPP em localhost) as encomendas vão para a base de dados.
+// No GitHub Pages não há PHP, por isso o site funciona em modo de demonstração.
+const API = "api/encomenda.php";
+const TEM_PHP = location.protocol.startsWith("http") && !location.hostname.endsWith("github.io");
+
+async function enviarEncomenda(form) {
+  if (!TEM_PHP) {
+    return { numero: Math.floor(1000 + Math.random() * 9000), demo: true };
+  }
+  const resposta = await fetch(API, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ nome: form.nome.value, tel: form.tel.value, hora: form.hora.value, itens: cart })
+  });
+  const dados = await resposta.json().catch(() => ({}));
+  if (!resposta.ok || !dados.ok) throw new Error(dados.erro || "Não foi possível enviar. Tente outra vez.");
+  return dados;
+}
+
 function initOrder() {
   const form = $("#order");
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
     const err = $("#form-error");
     form.querySelectorAll("input, select").forEach((f) => f.setAttribute("aria-invalid", String(!f.checkValidity())));
@@ -213,10 +338,19 @@ function initOrder() {
       return;
     }
     err.textContent = "";
-    // Num site real, aqui a encomenda seria enviada para o servidor (por exemplo, PHP + MySQL).
-    $("#order-num").textContent = "#" + Math.floor(1000 + Math.random() * 9000);
-    form.hidden = true;
-    $("#done").hidden = false;
+    const btn = form.querySelector('[type="submit"]');
+    btn.disabled = true; btn.textContent = "A enviar…";
+    try {
+      const r = await enviarEncomenda(form);
+      $("#order-num").textContent = "#" + r.numero;
+      $("#demo-note").hidden = !r.demo;
+      form.hidden = true;
+      $("#done").hidden = false;
+    } catch (falha) {
+      err.textContent = falha.message;
+    } finally {
+      btn.disabled = false; btn.textContent = "Enviar encomenda";
+    }
   });
   $("#new-order").addEventListener("click", () => {
     cart = {}; saveCart();
@@ -233,6 +367,8 @@ renderTicker();
 initMenu();
 renderSlots();
 renderStalls();
+renderMap();
+initDialog();
 initSeason();
 renderProducts();
 renderSummary();

@@ -6,3 +6,6 @@ estudo-javali-copia/
 Thumbs.db
 desktop.ini
 .DS_Store
+
+# Definições locais do PHP (palavras-passe)
+projetos/*/api/config.php

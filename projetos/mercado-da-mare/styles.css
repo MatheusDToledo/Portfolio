@@ -242,3 +242,52 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
   .menu-cta { padding: 6px 10px; }
   .cta-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 }
+
+/* ---------- Planta do mercado ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.floor { margin: 0 0 32px; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 18px 18px 10px; box-shadow: 6px 6px 0 var(--sea); }
+.floor figcaption { margin-bottom: 10px; font-size: 15px; }
+.floor-map { display: block; width: 100%; min-width: 540px; height: auto; }
+.floor-scroll { overflow-x: auto; }
+.map-hall { fill: var(--cream); stroke: var(--ink); stroke-width: 3; }
+.map-aisle { stroke: var(--line); stroke-width: 44; stroke-linecap: round; }
+.map-label { font: 600 14px var(--body); fill: var(--muted); }
+.map-door rect { fill: var(--ink); }
+.map-door text { font: 700 12px var(--body); fill: var(--cream); }
+.map-pickup rect { fill: none; stroke: var(--ink); stroke-width: 2; stroke-dasharray: 6 5; }
+.map-pickup text { font: 700 14px var(--body); fill: var(--ink); }
+.map-pickup .small { font-weight: 500; font-size: 12px; fill: var(--muted); }
+.map-stall { cursor: pointer; outline: none; }
+.map-stall rect { fill: color-mix(in srgb, var(--c) 30%, var(--paper)); stroke: var(--ink); stroke-width: 2; transition: transform .2s, filter .2s; transform-box: fill-box; transform-origin: center; }
+.map-stall text { font: 800 26px var(--display); fill: var(--ink); pointer-events: none; }
+.map-stall use { pointer-events: none; }
+.map-stall.is-lit rect, .map-stall:focus-visible rect { fill: var(--c); stroke-width: 4; transform: scale(1.08); filter: drop-shadow(4px 4px 0 var(--ink)); }
+.map-stall:focus-visible rect { stroke: var(--mustard); }
+.map-stall.is-hidden { opacity: .18; pointer-events: none; }
+.stall { cursor: pointer; }
+.stall.is-lit { transform: translateY(-4px) rotate(-.4deg); box-shadow: 6px 6px 0 var(--tomato); }
+.stall-open { margin-top: 14px; display: block; padding: 0; border: 0; background: none; font-weight: 700; color: var(--sea); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.stall-open:hover { color: var(--tomato); }
+
+/* ---------- Janela da banca ---------- */
+.stall-dialog { width: min(560px, calc(100% - 32px)); border: 2px solid var(--ink); border-radius: var(--radius); padding: 28px; background: var(--paper); color: var(--ink); box-shadow: 8px 8px 0 var(--tomato); }
+.stall-dialog[open] { animation: pop .25s both; }
+.stall-dialog::backdrop { background: rgb(31 27 22 / .55); backdrop-filter: blur(3px); }
+.sd-close { position: absolute; top: 12px; right: 12px; width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--ink); background: var(--cream); font-size: 24px; line-height: 1; cursor: pointer; }
+.sd-head { display: flex; gap: 16px; align-items: center; padding-right: 40px; }
+.sd-head > svg { flex: none; width: 72px; height: 72px; background: color-mix(in srgb, var(--cat) 25%, var(--cream)); border: 2px solid var(--ink); border-radius: 16px; padding: 8px; }
+.sd-head h2 { font-size: 28px; }
+.sd-head .kicker { margin-bottom: 4px; }
+.sd-head .who { margin: 2px 0 0; color: var(--muted); }
+.sd-quote { margin: 20px 0; padding: 14px 18px; border-left: 4px solid var(--mustard); background: var(--cream); font: italic 500 18px/1.45 var(--display); }
+.sd-quote cite { display: block; margin-top: 6px; font: normal 500 14px var(--body); color: var(--muted); }
+.sd-list { list-style: none; margin: 0; padding: 0; }
+.sd-list li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.sd-list li:last-child { border-bottom: 0; }
+.sd-add { padding: 6px 12px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--cream); font-weight: 700; font-size: 14px; cursor: pointer; }
+.sd-add:hover { background: var(--tomato); }
+@media (max-width: 520px) {
+  .stall-dialog { padding: 22px 18px; }
+  .sd-list li { grid-template-columns: 1fr auto; }
+  .sd-list li > :last-child { grid-column: 1 / -1; justify-self: start; }
+}

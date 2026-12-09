@@ -107,6 +107,10 @@
         <button class="chip" type="button" aria-pressed="false" data-filter="queijos">Queijos e enchidos</button>
         <button class="chip" type="button" aria-pressed="false" data-filter="flores">Flores</button>
       </div>
+      <figure class="floor">
+        <figcaption><strong>Planta do mercado</strong> <span class="muted">· passe o rato ou toque numa banca</span></figcaption>
+        <div class="floor-scroll"><svg class="floor-map" id="floor-map" viewBox="0 0 760 305" role="group" aria-label="Planta do mercado com as bancas"></svg></div>
+      </figure>
       <div class="stalls" id="stalls"></div>
     </div>
   </section>
@@ -152,6 +156,7 @@
           <div class="done" id="done" hidden>
             <p class="done-num">Encomenda <strong id="order-num"></strong></p>
             <p>Obrigado! O seu cesto fica pronto na <strong>Banca de Levantamentos</strong> à entrada do mercado.</p>
+            <p class="tiny muted" id="demo-note" hidden>Demonstração: aqui no GitHub Pages a encomenda não é gravada. Com PHP + MySQL (pasta <code>api/</code>) fica guardada numa base de dados.</p>
             <button class="btn btn-ghost btn-block" id="new-order" type="button">Fazer nova encomenda</button>
           </div>
         </aside>
@@ -208,6 +213,12 @@
       </table>
     </div>
   </section>
+
+  <!-- Janela com os produtos de cada banca (abre ao clicar numa banca) -->
+  <dialog class="stall-dialog" id="stall-dialog" aria-labelledby="sd-title">
+    <button class="sd-close" type="button" id="sd-close" aria-label="Fechar">×</button>
+    <div id="sd-body"></div>
+  </dialog>
 </main>
 
 <footer class="foot">

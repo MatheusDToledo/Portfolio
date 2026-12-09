@@ -1,0 +1,28 @@
+/* Área do vendedor — mesmo estilo do site, mais simples */
+:root { --cream: #fbf5ea; --paper: #fffaf1; --ink: #1f1b16; --muted: #6b6257; --line: #e8dcc8; --sea: #0f4c5c; --tomato: #e4572e; --mustard: #f3a712; --leaf: #3a7d44; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+.top { display: flex; align-items: center; gap: 12px; padding: 14px 24px; border-bottom: 2px solid var(--ink); background: var(--paper); }
+.sair { margin-left: auto; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 32px; margin: 8px 0 20px; }
+button { font: inherit; font-weight: 700; padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); background: var(--ink); color: var(--cream); cursor: pointer; }
+button:hover { background: var(--tomato); }
+button.sec, .sair button { background: transparent; color: var(--ink); }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 2px; }
+.login { max-width: 360px; margin: 60px auto; background: var(--paper); border: 2px solid var(--ink); border-radius: 18px; padding: 28px; box-shadow: 6px 6px 0 var(--sea); display: grid; gap: 14px; }
+.login label { display: grid; gap: 6px; font-weight: 600; }
+.login input { font: inherit; padding: 10px 12px; border: 2px solid var(--ink); border-radius: 10px; }
+.erro { color: #b3261e; margin: 0; }
+.lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+.enc { background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 18px; }
+.enc header { display: flex; justify-content: space-between; gap: 10px; align-items: start; }
+.enc h2 { font-size: 20px; margin: 0; }
+.selo { font-size: 13px; font-weight: 700; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; border: 2px solid var(--ink); }
+.estado-nova .selo { background: var(--mustard); }
+.estado-pronta .selo { background: #bfe3c6; }
+.estado-levantada { opacity: .6; }
+.meta { color: var(--muted); margin: 4px 0 10px; font-size: 14px; }
+.enc ul { margin: 0; padding: 0; list-style: none; border-top: 1px dashed var(--line); }
+.enc li { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.total { text-align: right; margin: 10px 0; }

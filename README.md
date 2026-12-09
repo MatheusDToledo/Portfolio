@@ -7,7 +7,7 @@ O meu portfólio pessoal. Sou estudante do 12.º ano do Curso Profissional de **
 - **Experiência:** estágio de 600 horas em desenvolvimento web na JAVALI (Linux, Drupal, desenvolvimento de sites) e outros trabalhos.
 - **Projetos:**
   - [Estudo de caso: javali.pt](projetos/estudo-javali.html): análise de um site Drupal profissional (estrutura, CSS, JavaScript, design responsivo).
-  - [Mercado da Maré](projetos/mercado-da-mare/index.html): site de um mercado local fictício, com horário em tempo real, filtro de bancas, calendário da época e cesto de encomendas (HTML, CSS, JavaScript).
+  - [Mercado da Maré](projetos/mercado-da-mare/index.html): site de um mercado local fictício, com planta interativa, calendário da época e encomendas gravadas em MySQL com área do vendedor (HTML, CSS, JavaScript, PHP, MySQL).
 - **Competências:** Python, Java, C++, JavaScript, PHP, HTML, CSS, MySQL, bases de dados, Linux, Drupal.
 - **Ferramentas:** Visual Studio Code, Git, GitHub, GitHub Desktop, GitHub Pages, DevTools do navegador.
 - **Línguas:** português (língua materna), inglês C1, espanhol B1.
