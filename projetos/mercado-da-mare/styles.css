@@ -52,7 +52,9 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
 .status.closed .dot { background: var(--tomato); }
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(47,174,91,0); } 100% { box-shadow: 0 0 0 0 rgba(47,174,91,0); } }
 .menu { margin-left: auto; display: flex; align-items: center; gap: 22px; }
-.menu a { text-decoration: none; font-weight: 500; font-size: 15px; }
+.menu a { text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap; }
+.logo, .status { white-space: nowrap; }
+@media (max-width: 1120px) { .menu a:not(.menu-cta) { display: none; } }
 .menu a:hover { color: var(--tomato); }
 .menu-cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px; }
 .menu-cta svg { width: 22px; height: 22px; }
