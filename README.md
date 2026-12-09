@@ -12,7 +12,9 @@ O meu portfólio pessoal. Sou estudante do 12.º ano do Curso Profissional de **
 
 ## Como ver
 
-Abre o `index.html` no navegador.
+Online: **https://matheusdtoledo.github.io/Portfolio/**
+
+Ou abre o `index.html` no navegador.
 
 ## Tecnologias
 
