@@ -1,6 +1,9 @@
 -- Mercado da Maré — base de dados das encomendas
 -- No XAMPP: abrir http://localhost/phpmyadmin → separador "Importar" → escolher este ficheiro.
 
+-- O ficheiro está em UTF-8: dizer isso ao MySQL para os acentos não se estragarem
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS mercado_mare CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE mercado_mare;
 
