@@ -147,7 +147,7 @@ function renderStalls() {
       <p class="who">${b.quem}</p>
       <p>${b.txt}</p>
       <span class="since">Desde ${b.desde}</span>
-      <button class="stall-open" type="button" data-num="${b.num}">Ver produtos <span aria-hidden="true">→</span><span class="sr-only"> da ${b.nome}</span></button>
+      <button class="stall-open" type="button" data-num="${b.num}">Ver produtos <span aria-hidden="true">→</span><span class="sr-only">: ${b.nome}</span></button>
     </article>`).join("");
 
   document.querySelectorAll(".chip").forEach((chip) => {
