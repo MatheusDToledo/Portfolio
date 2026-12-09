@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado da Maré: como funciona — Matheus Elias de Toledo</title>
+  <meta name="description" content="Site de um mercado local fictício com encomendas gravadas em MySQL e área do vendedor em PHP. Como está feito, por dentro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Matheus<span>.</span></a>
+      <nav class="nav">
+        <a href="../index.html#experiencia">Experiência</a>
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
+        <p class="eyebrow" style="margin-top:24px">Projeto pessoal · HTML, CSS, JavaScript, PHP, MySQL</p>
+        <h1>Mercado da Maré: o site e o sistema por trás</h1>
+        <p class="lead">O site de um mercado local fictício em Caparica. Os clientes veem as bancas e montam um cesto. As encomendas ficam gravadas numa base de dados, e os vendedores gerem-nas numa área própria.</p>
+
+        <div class="btns" style="margin-top:28px">
+          <a class="btn primary" href="mercado-da-mare/index.html">Abrir o site</a>
+          <a class="btn" href="https://github.com/MatheusDToledo/Portfolio/tree/main/projetos/mercado-da-mare" target="_blank" rel="noopener">Ver o código no GitHub</a>
+        </div>
+
+        <ul class="facts">
+          <li><strong>2</strong><span>partes: o site e a área do vendedor</span></li>
+          <li><strong>3</strong><span>tabelas MySQL</span></li>
+          <li><strong>0</strong><span>bibliotecas: tudo escrito à mão</span></li>
+          <li><strong>4</strong><span>ficheiros PHP</span></li>
+        </ul>
+
+        <p class="notice"><strong>Nota:</strong> o mercado, as bancas e as pessoas são inventados. Fiz o projeto com apoio de um assistente de IA (Claude). Testei-o e corrigi-o no meu computador e explico abaixo como funciona cada parte. O GitHub Pages só mostra páginas estáticas, por isso a versão online funciona em <em>modo de demonstração</em>: as encomendas não ficam gravadas. O sistema completo corre no meu computador, com o XAMPP.</p>
+      </div>
+    </div>
+
+    <!-- ===== Frente ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>1. O que o cliente vê</h2>
+        <p>Um site de uma só página, feito em HTML, CSS e JavaScript sem bibliotecas. Tem as bancas com filtros, uma planta interativa, o calendário dos produtos da época e o cesto de encomendas.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/mercado-planta.png" alt="Planta do mercado: bancas numeradas e coloridas por tipo, corredor central, entrada e zona de levantamentos">
+          <figcaption>A planta é um SVG gerado pelo JavaScript a partir de uma lista de bancas. Quando o rato passa numa banca, ela acende-se, e o cartão correspondente também.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/mercado-janela.png" alt="Janela da Peixaria Maré Viva com uma frase da vendedora e a lista de produtos com preços">
+          <figcaption>Ao clicar numa banca abre uma janela (<code>&lt;dialog&gt;</code>) com os produtos e os preços. Os produtos que se podem encomendar vão para o cesto com um clique.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>Detalhes que fiz no JavaScript</h3>
+        <ul>
+          <li><strong>"Aberto agora / Fechado":</strong> compara a hora atual com o horário do mercado e diz quando abre ou fecha.</li>
+          <li><strong>Horários de levantamento:</strong> são calculados para o próximo dia em que o mercado abre. Num domingo, por exemplo, não sugere segunda-feira, porque à segunda está fechado.</li>
+          <li><strong>Cesto:</strong> fica guardado no navegador (<code>localStorage</code>). O peixe e a fruta vendem-se de 0,5 em 0,5 kg e o pão à unidade.</li>
+          <li><strong>Telemóvel e acessibilidade:</strong> tem menu ☰, os filtros indicam qual está ativo (<code>aria-pressed</code>), há contraste suficiente e as animações desligam-se para quem prefere menos movimento.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Por trás ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>2. O sistema por trás (PHP + MySQL)</h2>
+        <p>Quando o cliente carrega em "Enviar encomenda", acontece isto:</p>
+      </div>
+      <div class="wrap">
+        <ol class="flow">
+          <li><strong>Navegador</strong><span>O JavaScript envia o cesto em JSON com <code>fetch()</code></span></li>
+          <li><strong>encomenda.php</strong><span>Valida os dados e calcula o total com os preços da base de dados</span></li>
+          <li><strong>MySQL</strong><span>Grava a encomenda e os produtos numa transação</span></li>
+          <li><strong>vendedor.php</strong><span>O vendedor entra com palavra-passe e prepara a encomenda</span></li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/mercado-vendedor.png" alt="Área do vendedor com três encomendas fictícias: uma nova, uma pronta e uma levantada">
+          <figcaption>Área do vendedor, com encomendas de teste e clientes fictícios. Cada encomenda passa por três estados: <em>nova</em>, <em>pronta</em> e <em>levantada</em>.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>A base de dados</h3>
+        <p>São três tabelas: <code>produtos</code> (nome, preço, unidade), <code>encomendas</code> (cliente, horário, total, estado) e <code>encomenda_itens</code>, que liga cada encomenda aos seus produtos com uma <em>foreign key</em>. O preço de cada item fica guardado tal como estava no dia da encomenda.</p>
+        <pre><code>CREATE TABLE encomenda_itens (
+  id            INT AUTO_INCREMENT PRIMARY KEY,
+  encomenda_id  INT NOT NULL,
+  produto_id    VARCHAR(30) NOT NULL,
+  quantidade    DECIMAL(5,1) NOT NULL,
+  preco_unit    DECIMAL(6,2) NOT NULL,
+  FOREIGN KEY (encomenda_id) REFERENCES encomendas(id) ON DELETE CASCADE
+);</code></pre>
+
+        <h3>O preço vem sempre do servidor</h3>
+        <p>O navegador envia apenas <em>o quê</em> e <em>quanto</em>, nunca o preço. Se alguém alterar o JavaScript para pagar menos, não muda nada, porque o PHP vai buscar o preço à base de dados:</p>
+        <pre><code>$preco = (float)$produtos[$id]['preco'];   // preço da base de dados
+$total += $preco * $qtd;</code></pre>
+
+        <h3>Gravar tudo ou nada</h3>
+        <p>A encomenda e os seus produtos são gravados numa <strong>transação</strong>. Se alguma coisa falhar a meio, nada fica gravado:</p>
+        <pre><code>$db->beginTransaction();
+$st = $db->prepare('INSERT INTO encomendas (nome, telemovel, horario, total) VALUES (?, ?, ?, ?)');
+$st->execute([$nome, $tel, $hora, $total]);
+// ... um INSERT por produto ...
+$db->commit();</code></pre>
+
+        <h3>Segurança</h3>
+        <ul>
+          <li><strong>SQL injection:</strong> todas as consultas usam <em>prepared statements</em> do PDO (os <code>?</code> no código acima).</li>
+          <li><strong>XSS:</strong> o que o cliente escreve passa por <code>htmlspecialchars()</code> antes de aparecer na área do vendedor.</li>
+          <li><strong>CSRF:</strong> os formulários do vendedor têm um token secreto. Um pedido sem token é recusado.</li>
+          <li><strong>Validação no servidor:</strong> nome, telemóvel (<code>9[1236]XXXXXXX</code>), produtos existentes e quantidades válidas são verificados de novo no PHP.</li>
+          <li><strong>Palavras-passe fora do GitHub:</strong> o ficheiro <code>config.php</code> está no <code>.gitignore</code>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Testes ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>3. Como testei</h2>
+        <p>Instalei o <strong>XAMPP</strong> (Apache, PHP e MySQL) e testei tudo no meu computador:</p>
+        <ul>
+          <li>Uma encomenda feita no site fica gravada e aparece na área do vendedor.</li>
+          <li>O total está certo: 1,5 kg de sardinha a 8,90 € mais 2 pães a 2,20 € dá 17,75 €.</li>
+          <li>Um telemóvel inválido, um produto que não existe ou 0,3 kg de sardinha são recusados.</li>
+          <li>A palavra-passe errada não deixa entrar. "Marcar como pronta", "Marcar como levantada" e "Sair" funcionam.</li>
+          <li>Um pedido sem o token CSRF é recusado. Um nome com <code>&lt;script&gt;</code> aparece como texto e não é executado.</li>
+        </ul>
+
+        <h3>Um erro que encontrei</h3>
+        <p>Na área do vendedor, os nomes com acentos apareciam estragados: "Queijo de Azeit├úo" em vez de "Queijo de Azeitão".</p>
+        <p><strong>Causa:</strong> o ficheiro <code>schema.sql</code> está em UTF-8, mas o MySQL leu-o com outra codificação ao importar.</p>
+        <p><strong>Solução:</strong> acrescentei <code>SET NAMES utf8mb4;</code> no início do ficheiro, para o MySQL saber como o ler.</p>
+
+        <h2 style="margin-top:48px">O que aprendi</h2>
+        <ul>
+          <li>A separar o <em>front-end</em> (o que o cliente vê) do <em>back-end</em> (o servidor e a base de dados).</li>
+          <li>A nunca confiar nos dados que vêm do navegador e a validá-los sempre no servidor.</li>
+          <li>Para que servem as transações, as <em>foreign keys</em> e os <em>prepared statements</em>.</li>
+          <li>A testar também os casos errados, não só os que correm bem.</li>
+        </ul>
+
+        <h2 style="margin-top:48px">Ferramentas</h2>
+        <ul class="tags" style="margin-top:8px">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>XAMPP</li><li>Git e GitHub</li><li>Visual Studio Code</li><li>Assistente de IA (Claude)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Matheus Elias de Toledo. Mercado da Maré é um projeto fictício.</div>
+  </footer>
+
+</body>
+</html>
