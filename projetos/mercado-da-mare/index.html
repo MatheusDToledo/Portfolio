@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mercado da Maré — Frescos da terra e do mar</title>
+  <meta name="description" content="Mercado da Maré: peixe da lota, fruta da época, pão de forno a lenha e produtores locais. Monte o seu cesto e levante no mercado.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Ícones (desenhados em SVG, sem imagens externas) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-peixe" viewBox="0 0 64 64"><path d="M4 32c9-13 24-17 36-12 6 2.5 10 6.5 12 12-2 5.5-6 9.5-12 12C28 49 13 45 4 32z" fill="#3f88a6"/><path d="M50 32l12-11v22z" fill="#2c6a85"/><path d="M24 22c3 6 3 14 0 20" stroke="#fff" stroke-width="2" fill="none" opacity=".5"/><circle cx="14" cy="29" r="2.6" fill="#fff"/></symbol>
+  <symbol id="i-marisco" viewBox="0 0 64 64"><path d="M32 8c13 0 24 10 24 24 0 6-3 12-8 16H16c-5-4-8-10-8-16C8 18 19 8 32 8z" fill="#f08a5d"/><path d="M32 12v34M22 14l4 32M42 14l-4 32M13 22l9 24M51 22l-9 24" stroke="#c4552d" stroke-width="2"/><rect x="22" y="48" width="20" height="8" rx="3" fill="#c4552d"/></symbol>
+  <symbol id="i-fruta" viewBox="0 0 64 64"><circle cx="32" cy="37" r="21" fill="#f39c12"/><circle cx="25" cy="31" r="3" fill="#fff" opacity=".5"/><path d="M32 16c0-5 2-8 5-10" stroke="#6b4f2a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34 15c6-7 15-6 18-2-5 5-12 6-18 2z" fill="#3a7d44"/></symbol>
+  <symbol id="i-legumes" viewBox="0 0 64 64"><path d="M20 22l24 6-18 32c-3 1-6-1-6-4z" fill="#ec7a2b"/><path d="M27 34l6 2M24 42l6 2M22 50l5 1" stroke="#c45c12" stroke-width="2"/><path d="M32 24c-2-8 0-15 6-19M34 25c3-7 9-11 16-10M30 23c-6-5-13-6-18-3" stroke="#3a7d44" stroke-width="4" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-talho" viewBox="0 0 64 64"><path d="M12 30c0-12 12-20 26-18 11 2 16 10 14 20-2 11-13 18-25 16C17 46 12 40 12 30z" fill="#c0392b"/><path d="M20 30c2-7 10-11 18-10 6 1 9 5 8 10" stroke="#f6d5c8" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="34" cy="32" r="4" fill="#f6d5c8"/></symbol>
+  <symbol id="i-pao" viewBox="0 0 64 64"><path d="M6 40c0-14 12-24 26-24s26 10 26 24c0 5-4 8-9 8H15c-5 0-9-3-9-8z" fill="#c98b3c"/><path d="M20 26l5 9M30 23l4 10M41 25l3 10" stroke="#8a5a1f" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="i-queijo" viewBox="0 0 64 64"><path d="M6 46L44 14l14 10v22z" fill="#f7c948"/><path d="M6 46h52v8H6z" fill="#e0a923"/><circle cx="40" cy="34" r="4" fill="#e0a923"/><circle cx="26" cy="40" r="3" fill="#e0a923"/><circle cx="50" cy="40" r="2.5" fill="#e0a923"/></symbol>
+  <symbol id="i-flores" viewBox="0 0 64 64"><path d="M32 36v24" stroke="#3a7d44" stroke-width="4" stroke-linecap="round"/><path d="M32 50c-8-2-12-7-12-12 6 0 11 4 12 12z" fill="#3a7d44"/><g fill="#e4572e"><circle cx="32" cy="14" r="9"/><circle cx="44" cy="24" r="9"/><circle cx="20" cy="24" r="9"/><circle cx="26" cy="36" r="9"/><circle cx="38" cy="36" r="9"/></g><circle cx="32" cy="26" r="6" fill="#f3a712"/></symbol>
+  <symbol id="i-cesto" viewBox="0 0 64 64"><path d="M18 26c0-10 6-16 14-16s14 6 14 16" stroke="#8a5a1f" stroke-width="4" fill="none"/><path d="M6 26h52l-6 28c-1 3-3 4-6 4H18c-3 0-5-1-6-4z" fill="#c98b3c"/><path d="M14 36h36M16 46h32M24 26l2 32M40 26l-2 32" stroke="#8a5a1f" stroke-width="2"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="logo" href="#inicio" aria-label="Mercado da Maré, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--sea)"/><path d="M6 24c4-4 8-4 12 0s8 4 12 0 6-3 6-3" stroke="var(--cream)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="13" r="5" fill="var(--mustard)"/></svg>
+      <span>Mercado da Maré</span>
+    </a>
+    <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">A verificar o horário…</span></p>
+    <nav class="menu" aria-label="Principal">
+      <a href="#bancas">Bancas</a>
+      <a href="#epoca">Da época</a>
+      <a href="#agenda">Agenda</a>
+      <a href="#visitar">Visitar</a>
+      <a class="menu-cta" href="#cesto"><svg aria-hidden="true"><use href="#i-cesto"/></svg>Cesto <b id="cart-count">0</b></a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="kicker">Caparica · Terça a domingo, desde as 6h</p>
+        <h1>Do mar e da terra, <em>direto</em> para a sua mesa.</h1>
+        <p class="lead">42 bancas, produtores da região e peixe que chega da lota antes de o sol nascer. Monte o seu cesto online e levante-o no mercado, sem filas.</p>
+        <div class="hero-btns">
+          <a class="btn btn-main" href="#cesto">Montar o meu cesto</a>
+          <a class="btn btn-ghost" href="#bancas">Conhecer as bancas</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="plate">
+          <svg class="float f1"><use href="#i-peixe"/></svg>
+          <svg class="float f2"><use href="#i-fruta"/></svg>
+          <svg class="float f3"><use href="#i-pao"/></svg>
+          <svg class="float f4"><use href="#i-legumes"/></svg>
+          <svg class="float f5"><use href="#i-queijo"/></svg>
+          <svg class="float f6"><use href="#i-flores"/></svg>
+        </div>
+        <svg class="stamp" viewBox="0 0 200 200">
+          <defs><path id="circle" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
+          <circle cx="100" cy="100" r="96" fill="var(--tomato)"/>
+          <g class="ring"><text><textPath href="#circle">desde 1952 · frescos todos os dias · desde 1952 · frescos todos os dias ·</textPath></text></g>
+          <text class="stamp-mid" x="100" y="112" text-anchor="middle">70+</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Preços de hoje (fita a correr) ===== -->
+  <div class="ticker" aria-label="Preços de hoje">
+    <div class="ticker-track" id="ticker"></div>
+  </div>
+
+  <!-- ===== Números ===== -->
+  <section class="numbers wrap" aria-label="O mercado em números">
+    <div><strong>42</strong><span>bancas</span></div>
+    <div><strong>70+</strong><span>anos de mercado</span></div>
+    <div><strong>6h</strong><span>abrimos as portas</span></div>
+    <div><strong>100%</strong><span>produtores da região</span></div>
+  </section>
+
+  <!-- ===== Bancas ===== -->
+  <section id="bancas" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">As nossas bancas</p>
+        <h2>Gente que conhece o que vende.</h2>
+      </div>
+      <div class="chips" role="group" aria-label="Filtrar bancas">
+        <button class="chip is-on" data-filter="todas">Todas</button>
+        <button class="chip" data-filter="peixe">Peixe e marisco</button>
+        <button class="chip" data-filter="fruta">Fruta e legumes</button>
+        <button class="chip" data-filter="talho">Talho</button>
+        <button class="chip" data-filter="padaria">Padaria</button>
+        <button class="chip" data-filter="queijos">Queijos e enchidos</button>
+        <button class="chip" data-filter="flores">Flores</button>
+      </div>
+      <div class="stalls" id="stalls"></div>
+    </div>
+  </section>
+
+  <!-- ===== Da época ===== -->
+  <section id="epoca" class="section season">
+    <div class="wrap season-grid">
+      <div>
+        <p class="kicker">Calendário da época</p>
+        <h2 id="season-title">Este mês está no ponto:</h2>
+        <p class="muted">Comprar na época é mais saboroso, mais barato e ajuda os produtores daqui. Escolha um mês para ver o que há.</p>
+        <div class="months" id="months" role="group" aria-label="Escolher mês"></div>
+      </div>
+      <ul class="season-list" id="season-list"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Cesto ===== -->
+  <section id="cesto" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Encomenda para levantar</p>
+        <h2>Monte o seu cesto. Nós preparamos.</h2>
+      </div>
+      <div class="cart-grid">
+        <ul class="products" id="products"></ul>
+        <aside class="summary" aria-labelledby="sum-title">
+          <h3 id="sum-title"><svg aria-hidden="true"><use href="#i-cesto"/></svg>O seu cesto</h3>
+          <ul class="sum-lines" id="sum-lines"><li class="muted">Ainda está vazio. Junte produtos à esquerda.</li></ul>
+          <p class="sum-total">Total estimado <strong id="total">0,00 €</strong></p>
+          <p class="tiny muted">Produtos ao quilo são pesados na hora: o valor final pode variar ligeiramente.</p>
+          <form id="order" novalidate>
+            <label>Nome<input name="nome" autocomplete="name" required></label>
+            <label>Telemóvel<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required pattern="9[1236][0-9]{7}" placeholder="9XX XXX XXX"></label>
+            <label>Quando levanta?
+              <select name="hora" required>
+                <option value="">Escolher horário</option>
+                <option>Amanhã, 7h – 9h</option>
+                <option>Amanhã, 9h – 11h</option>
+                <option>Amanhã, 11h – 13h</option>
+              </select>
+            </label>
+            <p class="form-error" id="form-error" role="alert"></p>
+            <button class="btn btn-main btn-block" type="submit">Enviar encomenda</button>
+          </form>
+          <div class="done" id="done" hidden>
+            <p class="done-num">Encomenda <strong id="order-num"></strong></p>
+            <p>Obrigado! O seu cesto fica pronto na <strong>Banca de Levantamentos</strong> à entrada do mercado.</p>
+            <button class="btn btn-ghost btn-block" id="new-order" type="button">Fazer nova encomenda</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Agenda ===== -->
+  <section id="agenda" class="section agenda">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">Agenda</p>
+        <h2>O mercado também é ponto de encontro.</h2>
+      </div>
+      <div class="events">
+        <article class="event">
+          <p class="event-date"><span>Sáb</span>9h30</p>
+          <h3>Showcooking do peixe do dia</h3>
+          <p>Um chef da zona cozinha ao vivo com o que chegou da lota. Prova grátis.</p>
+        </article>
+        <article class="event">
+          <p class="event-date"><span>Dom</span>10h</p>
+          <h3>Manhã das flores</h3>
+          <p>Bancas de viveiristas da região e oficina de arranjos para crianças.</p>
+        </article>
+        <article class="event">
+          <p class="event-date"><span>1.º sáb</span>11h</p>
+          <h3>Música no mercado</h3>
+          <p>Concerto acústico entre as bancas, no primeiro sábado de cada mês.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Visitar ===== -->
+  <section id="visitar" class="section">
+    <div class="wrap visit-grid">
+      <div>
+        <p class="kicker">Visitar</p>
+        <h2>Venha cedo. O melhor peixe não espera.</h2>
+        <p class="muted">Largo do Mercado, Caparica<br>Estacionamento gratuito até às 14h · Paragem de autocarro à porta</p>
+      </div>
+      <table class="hours" id="hours">
+        <caption>Horário</caption>
+        <tbody>
+          <tr data-day="2"><th scope="row">Terça</th><td>6h – 14h</td></tr>
+          <tr data-day="3"><th scope="row">Quarta</th><td>6h – 14h</td></tr>
+          <tr data-day="4"><th scope="row">Quinta</th><td>6h – 14h</td></tr>
+          <tr data-day="5"><th scope="row">Sexta</th><td>6h – 14h</td></tr>
+          <tr data-day="6"><th scope="row">Sábado</th><td>6h – 14h</td></tr>
+          <tr data-day="0"><th scope="row">Domingo</th><td>7h – 13h</td></tr>
+          <tr data-day="1"><th scope="row">Segunda</th><td>Fechado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <p><strong>Mercado da Maré</strong> · Projeto fictício criado para portfólio.</p>
+    <p>Projeto de portfólio de <a href="../../index.html">Matheus Elias de Toledo</a> · <span id="year"></span></p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+/* Mercado da Maré — estilos
+   Cores e medidas definidas uma vez aqui em cima (variáveis CSS). */
+:root {
+  --cream: #fbf5ea;
+  --paper: #fffaf1;
+  --ink: #1f1b16;
+  --muted: #6b6257;
+  --line: #e8dcc8;
+  --sea: #0f4c5c;
+  --sea-2: #146a7f;
+  --tomato: #e4572e;
+  --mustard: #f3a712;
+  --leaf: #3a7d44;
+  --radius: 18px;
+  --max: 1160px;
+  --display: "Fraunces", Georgia, serif;
+  --body: "DM Sans", system-ui, sans-serif;
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input, select { font: inherit; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+.muted { color: var(--muted); }
+.tiny { font-size: 13px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 800; line-height: 1.05; letter-spacing: -.01em; margin: 0; }
+h2 { font-size: clamp(32px, 4.4vw, 52px); }
+.kicker { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--tomato); margin: 0 0 14px; }
+.section { padding: 96px 0; }
+.section-head { margin-bottom: 40px; max-width: 720px; }
+
+/* ---------- Botões ---------- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 999px; font-weight: 700; text-decoration: none; border: 2px solid var(--ink); cursor: pointer; transition: transform .15s, box-shadow .15s; }
+.btn-main { background: var(--ink); color: var(--cream); box-shadow: 4px 4px 0 var(--tomato); }
+.btn-main:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--tomato); }
+.btn-ghost { background: transparent; color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--cream); }
+.btn-block { width: 100%; }
+:focus-visible { outline: 3px solid var(--mustard); outline-offset: 3px; }
+
+/* ---------- Topo ---------- */
+.top { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--cream) 90%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top-row { display: flex; align-items: center; gap: 20px; height: 68px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 800 20px var(--display); }
+.logo svg { width: 36px; height: 36px; }
+.status { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.status.open .dot { background: #2fae5b; box-shadow: 0 0 0 0 rgba(47,174,91,.6); animation: pulse 2s infinite; }
+.status.closed .dot { background: var(--tomato); }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(47,174,91,0); } 100% { box-shadow: 0 0 0 0 rgba(47,174,91,0); } }
+.menu { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.menu a { text-decoration: none; font-weight: 500; font-size: 15px; }
+.menu a:hover { color: var(--tomato); }
+.menu-cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px; }
+.menu-cta svg { width: 22px; height: 22px; }
+.menu-cta b { background: var(--tomato); color: #fff; border-radius: 999px; min-width: 22px; padding: 0 6px; text-align: center; font-size: 13px; }
+.menu-cta.bump { animation: bump .35s; }
+@keyframes bump { 50% { transform: scale(1.12); } }
+
+/* ---------- Hero ---------- */
+.hero { padding: 72px 0 64px; overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.hero h1 { font-size: clamp(44px, 6.6vw, 86px); margin-bottom: 24px; }
+.hero h1 em { font-style: italic; color: var(--tomato); }
+.lead { font-size: 20px; color: var(--muted); max-width: 52ch; margin: 0 0 32px; }
+.hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+.hero-art { position: relative; aspect-ratio: 1; }
+.plate { position: absolute; inset: 6%; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0, var(--paper) 40%, #f1e4cc 100%); border: 2px dashed var(--line); }
+.float { position: absolute; width: 30%; height: 30%; filter: drop-shadow(0 10px 14px rgba(31,27,22,.18)); animation: bob 6s ease-in-out infinite; }
+.f1 { left: 8%; top: 14%; width: 38%; height: 38%; }
+.f2 { right: 6%; top: 8%; animation-delay: -1s; }
+.f3 { left: 30%; top: 44%; width: 36%; height: 36%; animation-delay: -2s; }
+.f4 { right: 4%; top: 46%; animation-delay: -3s; }
+.f5 { left: 2%; bottom: 6%; width: 26%; height: 26%; animation-delay: -4s; }
+.f6 { right: 26%; bottom: -2%; width: 26%; height: 26%; animation-delay: -5s; }
+@keyframes bob { 50% { transform: translateY(-10px) rotate(4deg); } }
+.stamp { position: absolute; right: -2%; top: -4%; width: 32%; transform: rotate(-8deg); }
+.stamp .ring { transform-origin: 100px 100px; animation: spin 18s linear infinite; }
+.stamp text { fill: #fff; font: 700 15px var(--body); letter-spacing: .16em; text-transform: uppercase; }
+.stamp .stamp-mid { font: 800 40px var(--display); letter-spacing: 0; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- Fita de preços ---------- */
+.ticker { background: var(--sea); color: var(--cream); overflow: hidden; border-block: 3px solid var(--ink); }
+.ticker-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-item { display: flex; align-items: center; gap: 10px; padding: 14px 28px; white-space: nowrap; font-weight: 500; }
+.ticker-item svg { width: 26px; height: 26px; }
+.ticker-item b { color: var(--mustard); }
+@keyframes slide { to { transform: translateX(-50%); } }
+
+/* ---------- Números ---------- */
+.numbers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; padding-top: 56px; }
+.numbers div { background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 22px 24px; }
+.numbers strong { display: block; font: 800 44px/1 var(--display); color: var(--sea); }
+.numbers span { color: var(--muted); font-weight: 500; }
+
+/* ---------- Bancas ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 32px; }
+.chip { padding: 9px 16px; border-radius: 999px; border: 2px solid var(--ink); background: transparent; font-weight: 500; cursor: pointer; }
+.chip:hover { background: var(--paper); }
+.chip.is-on { background: var(--ink); color: var(--cream); }
+.stalls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+@media (max-width: 960px) { .stalls { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .stalls { grid-template-columns: 1fr; } }
+.stall { position: relative; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 24px; transition: transform .2s, box-shadow .2s; }
+.stall:hover { transform: translateY(-4px) rotate(-.4deg); box-shadow: 6px 6px 0 var(--ink); }
+.stall svg { width: 64px; height: 64px; margin-bottom: 12px; }
+.stall h3 { font-size: 24px; margin-bottom: 4px; }
+.stall .who { margin: 0 0 10px; color: var(--muted); font-size: 15px; }
+.stall p { margin: 0; }
+.stall .num { position: absolute; top: 20px; right: 20px; font: 800 14px var(--body); background: var(--mustard); border: 2px solid var(--ink); border-radius: 8px; padding: 2px 8px; transform: rotate(4deg); }
+.stall .since { display: inline-block; margin-top: 14px; font-size: 13px; font-weight: 700; color: var(--leaf); }
+.stall.is-hidden { display: none; }
+
+/* ---------- Da época ---------- */
+.season { background: var(--leaf); color: var(--cream); }
+.season .kicker { color: var(--mustard); }
+.season .muted { color: color-mix(in srgb, var(--cream) 80%, transparent); max-width: 46ch; }
+.season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 28px; max-width: 460px; }
+.months button { padding: 8px 0; border-radius: 10px; border: 2px solid var(--cream); background: transparent; color: var(--cream); font-weight: 700; cursor: pointer; text-transform: capitalize; }
+.months button.is-on { background: var(--mustard); border-color: var(--mustard); color: var(--ink); }
+.season-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.season-list li { background: var(--cream); color: var(--ink); border: 2px solid var(--ink); border-radius: 14px; padding: 16px 18px; font: 700 20px var(--display); display: flex; justify-content: space-between; align-items: center; animation: pop .35s both; }
+.season-list li small { font: 500 13px var(--body); color: var(--muted); }
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } }
+
+/* ---------- Cesto ---------- */
+.cart-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 28px; align-items: start; }
+.products { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.product { display: grid; grid-template-columns: 52px 1fr; gap: 4px 14px; align-items: center; background: var(--paper); border: 2px solid var(--ink); border-radius: 16px; padding: 14px 16px; }
+.product svg { width: 52px; height: 52px; grid-row: span 2; }
+.product h3 { font: 700 17px var(--body); }
+.product .price { margin: 0; color: var(--muted); font-size: 14px; }
+.qty { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; }
+.qty-ctrl { display: flex; align-items: center; gap: 10px; }
+.qty button { width: 34px; height: 34px; border-radius: 50%; border: 2px solid var(--ink); background: var(--cream); font-weight: 700; font-size: 18px; line-height: 1; cursor: pointer; }
+.qty button:hover { background: var(--mustard); }
+.qty output { min-width: 56px; text-align: center; font-weight: 700; }
+.summary { position: sticky; top: 92px; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); padding: 24px; box-shadow: 6px 6px 0 var(--sea); }
+.summary h3 { display: flex; align-items: center; gap: 10px; font-size: 26px; margin-bottom: 14px; }
+.summary h3 svg { width: 34px; height: 34px; }
+.sum-lines { list-style: none; margin: 0; padding: 0 0 12px; border-bottom: 2px dashed var(--line); font-size: 15px; }
+.sum-lines li { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.sum-total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0 4px; font-weight: 500; }
+.sum-total strong { font: 800 30px var(--display); color: var(--sea); }
+#order { display: grid; gap: 12px; margin-top: 18px; }
+#order label { display: grid; gap: 4px; font-size: 14px; font-weight: 700; }
+#order input, #order select { padding: 11px 12px; border: 2px solid var(--ink); border-radius: 10px; background: #fff; font-weight: 400; }
+#order [aria-invalid="true"] { border-color: var(--tomato); background: #fff1ec; }
+.form-error { margin: 0; color: var(--tomato); font-size: 14px; font-weight: 700; min-height: 1em; }
+.done { margin-top: 18px; text-align: center; }
+.done-num { font: 800 22px var(--display); color: var(--leaf); margin: 0 0 6px; }
+
+/* ---------- Agenda ---------- */
+.agenda { background: var(--sea); color: var(--cream); }
+.agenda .kicker { color: var(--mustard); }
+.events { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.event { border: 2px solid var(--cream); border-radius: var(--radius); padding: 26px; }
+.event h3 { font-size: 26px; margin-bottom: 8px; }
+.event p { margin: 0; color: color-mix(in srgb, var(--cream) 82%, transparent); }
+.event-date { display: inline-flex; align-items: baseline; gap: 8px; margin-bottom: 18px !important; padding: 6px 12px; border-radius: 10px; background: var(--mustard); color: var(--ink) !important; font-weight: 700; }
+.event-date span { font: 800 18px var(--display); }
+
+/* ---------- Visitar ---------- */
+.visit-grid { display: grid; grid-template-columns: 1fr 420px; gap: 56px; align-items: center; }
+.visit-grid h2 { margin-bottom: 16px; }
+.hours { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--paper); border: 2px solid var(--ink); border-radius: var(--radius); overflow: hidden; }
+.hours caption { text-align: left; font: 800 26px var(--display); margin-bottom: 12px; }
+.hours th, .hours td { padding: 12px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+.hours td { text-align: right; font-weight: 500; }
+.hours tr:last-child th, .hours tr:last-child td { border-bottom: 0; }
+.hours tr.today { background: var(--mustard); }
+.hours tr.today th::after { content: "hoje"; margin-left: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; background: var(--ink); color: var(--cream); padding: 2px 6px; border-radius: 6px; vertical-align: middle; }
+
+/* ---------- Rodapé ---------- */
+.foot { border-top: 2px solid var(--ink); padding: 28px 0; font-size: 14px; }
+.foot-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+.foot p { margin: 0; }
+
+/* ---------- Tablet e telemóvel ---------- */
+@media (max-width: 960px) {
+  .menu a:not(.menu-cta) { display: none; }
+  .hero-grid, .season-grid, .cart-grid, .visit-grid { grid-template-columns: 1fr; }
+  .hero-art { max-width: 420px; width: 100%; margin: 0 auto; }
+  .events { grid-template-columns: 1fr; }
+  .summary { position: static; }
+}
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .wrap { padding: 0 16px; }
+  .top-row { gap: 10px; }
+  .logo span { display: none; }
+  .status { font-size: 13px; }
+  .section { padding: 64px 0; }
+  .hero { padding-top: 40px; }
+  .lead { font-size: 18px; }
+  .numbers { grid-template-columns: 1fr 1fr; }
+  .numbers strong { font-size: 34px; }
+  .products, .season-list { grid-template-columns: 1fr; }
+  .months { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Quem prefere menos movimento */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
