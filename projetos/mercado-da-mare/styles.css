@@ -52,9 +52,31 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
 .status.closed .dot { background: var(--tomato); }
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(47,174,91,0); } 100% { box-shadow: 0 0 0 0 rgba(47,174,91,0); } }
 .menu { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.menu-links { display: flex; gap: 22px; }
 .menu a { text-decoration: none; font-weight: 500; font-size: 15px; white-space: nowrap; }
 .logo, .status { white-space: nowrap; }
-@media (max-width: 1120px) { .menu a:not(.menu-cta) { display: none; } }
+.menu-toggle { display: none; width: 44px; height: 44px; border: 2px solid var(--ink); border-radius: 50%; background: transparent; cursor: pointer; position: relative; }
+.menu-toggle span, .menu-toggle span::before, .menu-toggle span::after { position: absolute; left: 11px; width: 18px; height: 2px; background: var(--ink); transition: transform .2s, opacity .2s; }
+.menu-toggle span { top: 20px; }
+.menu-toggle span::before, .menu-toggle span::after { content: ""; left: 0; }
+.menu-toggle span::before { top: -6px; }
+.menu-toggle span::after { top: 6px; }
+.menu.open .menu-toggle span { background: transparent; }
+.menu.open .menu-toggle span::before { transform: translateY(6px) rotate(45deg); }
+.menu.open .menu-toggle span::after { transform: translateY(-6px) rotate(-45deg); }
+@media (max-width: 1120px) {
+  .menu { gap: 10px; }
+  .menu-toggle { display: block; }
+  .menu-links { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: var(--cream); border-bottom: 2px solid var(--ink); padding: 8px 24px 16px; }
+  .menu.open .menu-links { display: flex; }
+  .menu-links a { padding: 14px 0; font: 800 26px var(--display); border-bottom: 1px solid var(--line); }
+  .menu-links a:last-child { border-bottom: 0; }
+}
+@media (max-width: 760px) {
+  .top-row { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
+  .top-row::after { content: ""; order: 2; flex-basis: 100%; }
+  .status { order: 3; font-size: 13px; padding: 4px 10px; }
+}
 .menu a:hover { color: var(--tomato); }
 .menu-cta { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border: 2px solid var(--ink); border-radius: 999px; }
 .menu-cta svg { width: 22px; height: 22px; }
@@ -89,6 +111,7 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
 .ticker { background: var(--sea); color: var(--cream); overflow: hidden; border-block: 3px solid var(--ink); }
 .ticker-track { display: flex; width: max-content; animation: slide 40s linear infinite; }
 .ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-set { display: flex; }
 .ticker-item { display: flex; align-items: center; gap: 10px; padding: 14px 28px; white-space: nowrap; font-weight: 500; }
 .ticker-item svg { width: 26px; height: 26px; }
 .ticker-item b { color: var(--mustard); }
@@ -121,7 +144,7 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
 /* ---------- Da época ---------- */
 .season { background: var(--leaf); color: var(--cream); }
 .season .kicker { color: var(--mustard); }
-.season .muted { color: color-mix(in srgb, var(--cream) 80%, transparent); max-width: 46ch; }
+.season .muted { color: var(--cream); max-width: 46ch; }
 .season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
 .months { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 28px; max-width: 460px; }
 .months button { padding: 8px 0; border-radius: 10px; border: 2px solid var(--cream); background: transparent; color: var(--cream); font-weight: 700; cursor: pointer; text-transform: capitalize; }
@@ -186,7 +209,6 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
 
 /* ---------- Tablet e telemóvel ---------- */
 @media (max-width: 960px) {
-  .menu a:not(.menu-cta) { display: none; }
   .hero-grid, .season-grid, .cart-grid, .visit-grid { grid-template-columns: 1fr; }
   .hero-art { max-width: 420px; width: 100%; margin: 0 auto; }
   .events { grid-template-columns: 1fr; }
@@ -196,7 +218,7 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
   body { font-size: 16px; }
   .wrap { padding: 0 16px; }
   .top-row { gap: 10px; }
-  .logo span { display: none; }
+  .logo span { font-size: 18px; }
   .status { font-size: 13px; }
   .section { padding: 64px 0; }
   .hero { padding-top: 40px; }

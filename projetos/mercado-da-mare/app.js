@@ -16,7 +16,7 @@ const BANCAS = [
   { cat: "talho", icon: "talho", nome: "Talho Central", quem: "Irmãos Ferreira", num: 20, txt: "Carne de produtores do Ribatejo e cortes feitos à sua medida.", desde: 1962 },
   { cat: "padaria", icon: "pao", nome: "Forno da Avó Lurdes", quem: "Lurdes e netos", num: 26, txt: "Pão de forno a lenha, broa de milho e bolos do dia.", desde: 1970 },
   { cat: "queijos", icon: "queijo", nome: "Queijaria Serra & Mar", quem: "Ana Marques", num: 29, txt: "Queijos de Azeitão, da Serra e de cabra, com prova ao balcão.", desde: 1999 },
-  { cat: "queijos", icon: "talho", nome: "Enchidos da Beira", quem: "Sr. Augusto", num: 31, txt: "Chouriço, farinheira e presunto curados ao fumo, receita de família.", desde: 1988 },
+  { cat: "queijos", icon: "enchidos", nome: "Enchidos da Beira", quem: "Sr. Augusto", num: 31, txt: "Chouriço, farinheira e presunto curados ao fumo, receita de família.", desde: 1988 },
   { cat: "flores", icon: "flores", nome: "Flores da Maré", quem: "Inês Lopes", num: 40, txt: "Flores da época e plantas aromáticas para a varanda.", desde: 2010 }
 ];
 
@@ -27,7 +27,7 @@ const PRODUTOS = [
   { id: "tomate", icon: "legumes", nome: "Tomate coração-de-boi", preco: 2.9, un: "kg", passo: 0.5 },
   { id: "pao", icon: "pao", nome: "Pão de forno a lenha", preco: 2.2, un: "un", passo: 1 },
   { id: "queijo", icon: "queijo", nome: "Queijo de Azeitão", preco: 9.5, un: "un", passo: 1 },
-  { id: "chourico", icon: "talho", nome: "Chouriço caseiro", preco: 4.8, un: "un", passo: 1 },
+  { id: "chourico", icon: "enchidos", nome: "Chouriço caseiro", preco: 4.8, un: "un", passo: 1 },
   { id: "flores", icon: "flores", nome: "Ramo da época", preco: 7, un: "un", passo: 1 }
 ];
 
@@ -77,7 +77,34 @@ function updateStatus() {
 // ---------- Fita de preços ----------
 function renderTicker() {
   const items = PRODUTOS.map((p) => `<span class="ticker-item">${icon(p.icon)}${p.nome} <b>${euro.format(p.preco)}/${p.un}</b></span>`).join("");
-  $("#ticker").innerHTML = items + items; // duas vezes para o ciclo não ter falhas
+  // duas vezes para o ciclo não ter falhas; a cópia fica escondida dos leitores de ecrã
+  $("#ticker").innerHTML = `<div class="ticker-set">${items}</div><div class="ticker-set" aria-hidden="true">${items}</div>`;
+}
+
+// ---------- Menu (telemóvel e ecrãs pequenos) ----------
+function initMenu() {
+  const menu = $("#menu"), btn = $("#menu-toggle");
+  const setOpen = (open) => {
+    menu.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open));
+    btn.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  };
+  btn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
+  $("#menu-links").addEventListener("click", (e) => { if (e.target.closest("a")) setOpen(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("open")) { setOpen(false); btn.focus(); } });
+}
+
+// ---------- Horários de levantamento: próximo dia em que o mercado abre ----------
+function renderSlots() {
+  const now = new Date();
+  let d = now.getDay(), add = 0;
+  do { d = (d + 1) % 7; add++; } while (!HORARIO[d]);
+  const [abre, fecha] = HORARIO[d];
+  const nome = DIAS[d][0].toUpperCase() + DIAS[d].slice(1);
+  const quando = add === 1 ? `${nome} (amanhã)` : nome;
+  let opts = "";
+  for (let h = abre + 1; h + 2 <= fecha; h += 2) opts += `<option>${quando}, ${h}h – ${h + 2}h</option>`;
+  $("#slots").insertAdjacentHTML("beforeend", opts);
 }
 
 // ---------- Bancas com filtro ----------
@@ -94,7 +121,10 @@ function renderStalls() {
 
   document.querySelectorAll(".chip").forEach((chip) => {
     chip.addEventListener("click", () => {
-      document.querySelectorAll(".chip").forEach((c) => c.classList.toggle("is-on", c === chip));
+      document.querySelectorAll(".chip").forEach((c) => {
+        c.classList.toggle("is-on", c === chip);
+        c.setAttribute("aria-pressed", String(c === chip));
+      });
       const f = chip.dataset.filter;
       document.querySelectorAll(".stall").forEach((s) => s.classList.toggle("is-hidden", f !== "todas" && s.dataset.cat !== f));
     });
@@ -106,7 +136,10 @@ function renderSeason(month) {
   const name = new Date(2026, month, 1).toLocaleDateString("pt-PT", { month: "long" });
   $("#season-title").textContent = `Em ${name}, está no ponto:`;
   $("#season-list").innerHTML = EPOCA[month].map(([p, t], i) => `<li style="animation-delay:${i * 60}ms">${p}<small>${t}</small></li>`).join("");
-  document.querySelectorAll("#months button").forEach((b, i) => b.classList.toggle("is-on", i === month));
+  document.querySelectorAll("#months button").forEach((b, i) => {
+    b.classList.toggle("is-on", i === month);
+    b.setAttribute("aria-pressed", String(i === month));
+  });
 }
 function initSeason() {
   $("#months").innerHTML = Array.from({ length: 12 }, (_, i) =>
@@ -197,6 +230,8 @@ function initOrder() {
 updateStatus();
 setInterval(updateStatus, 60000);
 renderTicker();
+initMenu();
+renderSlots();
 renderStalls();
 initSeason();
 renderProducts();
