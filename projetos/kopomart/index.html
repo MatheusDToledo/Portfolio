@@ -8,7 +8,7 @@
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gothic+A1:wght@400;600;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -201,6 +201,7 @@
       <a href="#sobre" data-i18n="aboutK">Sobre nós</a>
       <a href="#loja" data-i18n="visitK">Visite-nos</a>
       <button type="button" class="link" id="cookie-reopen" data-i18n="cookies">Cookies</button>
+      <a href="gestao.html">Bastidores (gestão)</a>
     </div>
     <div>
       <h3 data-i18n="footPay">Pagamentos</h3>
@@ -255,6 +256,9 @@
       <label><input type="radio" name="pag" value="mbway"> <span>MB WAY</span></label>
       <label><input type="radio" name="pag" value="card"> <span data-i18n="card">Cartão</span></label>
     </fieldset>
+    <div class="fields one" id="tel-field" hidden>
+      <label><span data-i18n="fTel">Telemóvel MB WAY</span><input name="tel" type="tel" inputmode="numeric" pattern="9[1236][0-9]{7}" maxlength="9" placeholder="912345678" autocomplete="off"></label>
+    </div>
     <p class="co-total"><span>Total</span><b id="co-total"></b></p>
     <p class="form-error" id="co-error" role="alert"></p>
     <button class="btn btn-main btn-block" type="submit" data-i18n="placeOrder">Confirmar encomenda</button>
@@ -263,8 +267,10 @@
     <p class="big-check" aria-hidden="true">✓</p>
     <h2 data-i18n="doneH">Encomenda recebida!</h2>
     <p><span data-i18n="doneP">Número da encomenda</span> <b id="co-num"></b></p>
+    <div id="co-pay"></div>
     <p class="note" data-i18n="doneNote">É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em "A sua conta".</p>
     <button class="btn btn-ghost btn-block" type="button" data-close data-i18n="continue">Continuar a comprar</button>
+    <p class="backstage-link"><a href="gestao.html" data-i18n="seeBackstage">Ver o que aconteceu nos bastidores →</a></p>
   </div>
 </dialog>
 
@@ -337,6 +343,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="bastidores.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

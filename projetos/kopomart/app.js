@@ -88,6 +88,10 @@ const T = {
     fName: "Nome", fEmail: "Email", fAddr: "Morada", fZip: "Código postal", fCity: "Localidade", fPay: "Pagamento", card: "Cartão",
     placeOrder: "Confirmar encomenda", doneH: "Encomenda recebida!", doneP: "Número da encomenda",
     doneNote: "É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em \"A sua conta\".", continue: "Continuar a comprar",
+    fTel: "Telemóvel MB WAY", mbTitle: "Pague no Multibanco ou no homebanking", ent: "Entidade", ref: "Referência", val: "Valor", until: "Válido até",
+    mbwayMsg: (tel) => `Enviámos um pedido de pagamento para ${tel}. Confirme na app MB WAY (simulado).`, cardMsg: (a) => `Pagamento autorizado (simulado) · autorização ${a}`,
+    seeBackstage: "Ver o que aconteceu nos bastidores →",
+    estados: { "aguarda pagamento": "Aguarda pagamento", paga: "Paga", enviada: "Enviada", cancelada: "Cancelada" },
     accTitle: "A sua conta", signIn: "Entrar", signUp: "Criar conta", logout: "Terminar sessão", deleteAcc: "Apagar conta",
     accNote: "Demonstração: as contas ficam guardadas só neste navegador. Não use uma palavra-passe verdadeira.",
     fPass: "Palavra-passe", fPass2: "Repetir palavra-passe", passHint: "Pelo menos 8 caracteres, com letras e números.",
@@ -106,7 +110,7 @@ const T = {
     emptyCart: "O cesto está vazio.", free: "Grátis", shipLeft: (v) => `Faltam ${v} para portes grátis`, shipFree: "Tem portes grátis! 🎉",
     remove: "Remover", noOrders: "Ainda não fez encomendas.", items: (n) => `${n} ${n === 1 ? "artigo" : "artigos"}`,
     recipeAdded: "Ingredientes juntos ao cesto", needItems: "Junte pelo menos um produto ao cesto.",
-    formErr: "Preencha todos os campos (código postal no formato 1234-567) e escolha o pagamento.",
+    formErr: "Preencha todos os campos (código postal no formato 1234-567; telemóvel MB WAY com 9 algarismos) e escolha o pagamento.",
     days: ["Domingo", "Segunda", "Terça", "Quarta", "Quinta", "Sexta", "Sábado"], closed: "Fechado",
     openNow: (h) => `Aberto agora · fecha às ${h}`, lunch: (h) => `Pausa para almoço · reabre às ${h}`,
     closedNow: (d, h) => `Fechado · abre ${d} às ${h}`, today: "hoje", tomorrow: "amanhã", pay: { mb: "Multibanco", mbway: "MB WAY", card: "Cartão" }
@@ -138,6 +142,10 @@ const T = {
     fName: "Name", fEmail: "Email", fAddr: "Address", fZip: "Postcode", fCity: "Town", fPay: "Payment", card: "Card",
     placeOrder: "Place order", doneH: "Order received!", doneP: "Order number",
     doneNote: "This is a demo: no real order was made. You can see it in \"Your account\".", continue: "Keep shopping",
+    fTel: "MB WAY phone number", mbTitle: "Pay at an ATM (Multibanco) or homebanking", ent: "Entity", ref: "Reference", val: "Amount", until: "Valid until",
+    mbwayMsg: (tel) => `We sent a payment request to ${tel}. Confirm it in the MB WAY app (simulated).`, cardMsg: (a) => `Payment authorised (simulated) · authorisation ${a}`,
+    seeBackstage: "See what happened behind the scenes →",
+    estados: { "aguarda pagamento": "Awaiting payment", paga: "Paid", enviada: "Shipped", cancelada: "Cancelled" },
     accTitle: "Your account", signIn: "Sign in", signUp: "Create account", logout: "Sign out", deleteAcc: "Delete account",
     accNote: "Demo: accounts are saved only in this browser. Don't use a real password.",
     fPass: "Password", fPass2: "Repeat password", passHint: "At least 8 characters, with letters and numbers.",
@@ -155,7 +163,7 @@ const T = {
     emptyCart: "Your basket is empty.", free: "Free", shipLeft: (v) => `${v} away from free delivery`, shipFree: "You've got free delivery! 🎉",
     remove: "Remove", noOrders: "No orders yet.", items: (n) => `${n} ${n === 1 ? "item" : "items"}`,
     recipeAdded: "Ingredients added to basket", needItems: "Add at least one product to the basket.",
-    formErr: "Fill in every field (postcode as 1234-567) and choose a payment method.",
+    formErr: "Fill in every field (postcode as 1234-567; MB WAY phone with 9 digits) and choose a payment method.",
     days: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], closed: "Closed",
     openNow: (h) => `Open now · closes at ${h}`, lunch: (h) => `Lunch break · reopens at ${h}`,
     closedNow: (d, h) => `Closed · opens ${d} at ${h}`, today: "today", tomorrow: "tomorrow", pay: { mb: "Multibanco", mbway: "MB WAY", card: "Card" }
@@ -420,8 +428,28 @@ function initDialogs() {
 }
 
 // ---------- Checkout (demonstração) ----------
+// O campo do telemóvel só aparece (e só é obrigatório) com MB WAY
+function toggleTel() {
+  const form = $("#co-form"), mbway = form.pag.value === "mbway";
+  $("#tel-field").hidden = !mbway;
+  form.tel.required = mbway;
+  if (!mbway) form.tel.setAttribute("aria-invalid", "false");
+}
+function pagamentoHTML(p) {
+  if (!p) return "";
+  const data = (iso) => new Date(iso).toLocaleDateString(lang === "pt" ? "pt-PT" : "en-GB", { dateStyle: "medium" });
+  if (p.metodo === "mb") return `
+    <div class="mb-box">
+      <p class="mb-title">${t("mbTitle")}</p>
+      <dl><dt>${t("ent")}</dt><dd>${p.entidade}</dd><dt>${t("ref")}</dt><dd>${Bastidores.formatarRef(p.referencia)}</dd>
+      <dt>${t("val")}</dt><dd>${euro(p.valor)}</dd><dt>${t("until")}</dt><dd>${data(p.validade)}</dd></dl>
+    </div>`;
+  if (p.metodo === "mbway") return `<p class="pay-msg">📱 ${t("mbwayMsg", p.telemovel)}</p>`;
+  return `<p class="pay-msg">💳 ${t("cardMsg", p.autorizacao)}</p>`;
+}
 function initCheckout() {
   const form = $("#co-form");
+  $$("[name=pag]", form).forEach((r) => r.addEventListener("change", toggleTel));
   $("#go-checkout").addEventListener("click", () => {
     if (!totais().linhas.length) return toast(t("needItems"));
     $("#cart").close();
@@ -433,21 +461,31 @@ function initCheckout() {
   });
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    $$("input:not([type=radio])", form).forEach((f) => f.setAttribute("aria-invalid", String(!f.checkValidity())));
+    $$("input:not([type=radio])", form).forEach((f) => { if (!f.closest("[hidden]")) f.setAttribute("aria-invalid", String(!f.checkValidity())); });
     if (!form.checkValidity()) {
       $("#co-error").textContent = t("formErr");
       (form.querySelector('[aria-invalid="true"]') || form.querySelector("[type=radio]")).focus();
       return;
     }
-    const { n, total } = totais();
-    const num = "KP-" + Math.floor(10000 + Math.random() * 90000);
+    const { linhas, n, total } = totais();
+    const enc = {
+      num: "KP-" + Math.floor(10000 + Math.random() * 90000),
+      data: new Date().toISOString(), n, total, pag: form.pag.value, conta: sessao(),
+      cliente: { nome: form.nome.value.trim(), email: form.email.value.trim(), localidade: form.local.value.trim() },
+      itens: linhas.map((p) => ({ nome: p.pt, q: cart[p.id], preco: p.preco })),
+      estado: "aguarda pagamento"
+    };
+    // a "operadora" cria a referência MB, o pedido MB WAY ou a autorização do cartão
+    enc.pagamento = Bastidores.criarPagamento(enc, enc.pag, form.tel.value);
+    if (enc.pagamento.estado === "pago") enc.estado = "paga";
     const encomendas = store.get("kopo-encomendas", []);
-    encomendas.unshift({ num, data: new Date().toISOString(), n, total, pag: form.pag.value, conta: sessao() });
-    store.set("kopo-encomendas", encomendas.slice(0, 20));
+    encomendas.unshift(enc);
+    store.set("kopo-encomendas", encomendas.slice(0, 50));
     cart = {}; store.set("kopo-cesto", cart);
     renderCart(); renderGrid();
-    form.reset();
-    $("#co-num").textContent = num;
+    form.reset(); toggleTel();
+    $("#co-num").textContent = enc.num;
+    $("#co-pay").innerHTML = pagamentoHTML(enc.pagamento);
     form.hidden = true; $("#co-done").hidden = false;
   });
 }
@@ -456,7 +494,8 @@ function renderOrders() {
   const fmt = (iso) => new Date(iso).toLocaleString(lang === "pt" ? "pt-PT" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
   $("#orders-list").innerHTML = encomendas.length
     ? encomendas.map((o) => `<li><header><span>${esc(o.num)}</span><span>${euro(o.total)}</span></header>
-        <p>${fmt(o.data)} · ${t("items", o.n)} · ${T[lang].pay[o.pag] || ""}</p></li>`).join("")
+        <p>${fmt(o.data)} · ${t("items", o.n)} · ${T[lang].pay[o.pag] || ""}${o.estado ? ` · <b class="est est-${o.estado.split(" ")[0]}">${T[lang].estados[o.estado]}</b>` : ""}</p>
+        ${o.pagamento?.metodo === "mb" && o.pagamento.estado === "pendente" ? `<p>${t("ent")} ${o.pagamento.entidade} · ${t("ref")} ${Bastidores.formatarRef(o.pagamento.referencia)}</p>` : ""}</li>`).join("")
     : `<li>${t("noOrders")}</li>`;
 }
 
@@ -541,6 +580,7 @@ function initAccount() {
     const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
     todas[email] = { nome, salt, hash: await hashPass(pass, salt), criada: new Date().toISOString() };
     store.set("kopo-contas", todas);
+    Bastidores.registoContas("conta.criada", { email, nome, hash_guardado: todas[email].hash.slice(0, 12) + "…" });
     entrou({ email, nome }, t("welcome", nome.split(" ")[0]));
   });
 
@@ -553,11 +593,16 @@ function initAccount() {
     const c = contas()[email];
     // calcula sempre o hash, para a resposta demorar o mesmo com ou sem conta
     const h = await hashPass(f.pass.value, c ? c.salt : "00".repeat(16));
-    if (!c || !iguais(h, c.hash)) { f.pass.value = ""; return erro(f, t("errLogin")); }
+    if (!c || !iguais(h, c.hash)) {
+      Bastidores.registoContas("sessao.falhada", { email, motivo: c ? "palavra-passe errada" : "conta inexistente" });
+      f.pass.value = ""; return erro(f, t("errLogin"));
+    }
+    Bastidores.registoContas("sessao.iniciada", { email });
     entrou({ email, nome: c.nome }, t("welcome", c.nome.split(" ")[0]));
   });
 
   $("#logout").addEventListener("click", () => {
+    Bastidores.registoContas("sessao.terminada", { email: sessao() });
     store.set("kopo-sessao", null);
     renderAccount(); mostrarSeparador("login");
     toast(t("bye"));
@@ -568,6 +613,7 @@ function initAccount() {
     delete todas[e];
     store.set("kopo-contas", todas);
     store.set("kopo-encomendas", store.get("kopo-encomendas", []).filter((o) => o.conta !== e));
+    Bastidores.registoContas("conta.apagada", { email: e });
     store.set("kopo-sessao", null);
     renderAccount(); mostrarSeparador("login");
     toast(t("deleted"));
