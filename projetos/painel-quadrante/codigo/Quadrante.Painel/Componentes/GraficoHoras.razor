@@ -2,20 +2,20 @@
 
 @if (Meses.Count == 0)
 {
-    <p class="vazio">Ainda não há horas registadas até este dia.</p>
+    <p class="vazio">@T("Ainda não há horas registadas até este dia.", "No hours logged up to this day yet.")</p>
 }
 else
 {
-    <ul class="legenda" aria-label="Legenda">
+    <ul class="legenda" aria-label="@T("Legenda", "Legend")">
         @for (var d = 0; d < Dados.Departamentos.Count; d++)
         {
-            <li><span class="amostra d@(d + 1)" aria-hidden="true"></span>@Dados.Departamentos[d]</li>
+            <li><span class="amostra d@(d + 1)" aria-hidden="true"></span>@D(Dados.Departamentos[d])</li>
         }
     </ul>
 
     <div class="grafico">
         <svg viewBox="0 0 @L @A" role="img" aria-labelledby="grafico-titulo">
-            <title id="grafico-titulo">Horas registadas por departamento, de @Formato.MesLongo(Meses[0].Mes) a @Formato.MesLongo(Meses[^1].Mes). Os valores estão na tabela por baixo.</title>
+            <title id="grafico-titulo">@T($"Horas registadas por departamento, de {Formato.MesLongo(Meses[0].Mes)} a {Formato.MesLongo(Meses[^1].Mes)}. Os valores estão na tabela por baixo.", $"Hours logged by department, from {Formato.MesLongo(Meses[0].Mes)} to {Formato.MesLongo(Meses[^1].Mes)}. The values are in the table below.")</title>
 
             @* Grelha e eixo *@
             @for (var i = 0; i <= Linhas; i++)
@@ -49,7 +49,7 @@ else
                     <text class="total" x="@F(x + LarguraBarra / 2)" y="@F(Y(acumulado) - 8)" text-anchor="middle">@Formato.Numero(acumulado)</text>
                     <text class="eixo" x="@F(x + LarguraBarra / 2)" y="@F(base_ + 20)" text-anchor="middle">@Formato.MesCurto(m.Mes)</text>
                     <rect class="alvo" x="@F(x - Passo * 0.15)" y="@MargemTopo" width="@F(LarguraBarra + Passo * 0.3)" height="@F(base_ - MargemTopo)"
-                          tabindex="0" role="button" aria-label="@Formato.MesLongo(m.Mes): @Formato.Numero(acumulado) horas. Ver detalhe."
+                          tabindex="0" role="button" aria-label="@Formato.MesLongo(m.Mes): @Formato.Numero(acumulado) @T("horas. Ver detalhe.", "hours. See details.")"
                           @onmouseenter="() => Ativo = indice" @onfocus="() => Ativo = indice"
                           @onmouseleave="() => Ativo = null" @onblur="() => Ativo = null" />
                 </g>
@@ -66,22 +66,22 @@ else
                 <ul>
                     @for (var d = m.Valores.Count - 1; d >= 0; d--)
                     {
-                        <li><span class="amostra d@(d + 1)" aria-hidden="true"></span>@Dados.Departamentos[d]<b>@Formato.Horas(Math.Round(m.Valores[d]))</b></li>
+                        <li><span class="amostra d@(d + 1)" aria-hidden="true"></span>@D(Dados.Departamentos[d])<b>@Formato.Horas(Math.Round(m.Valores[d]))</b></li>
                     }
                 </ul>
-                <p>Total <b>@Formato.Horas(Math.Round(m.Valores.Sum()))</b></p>
+                <p>@T("Total", "Total") <b>@Formato.Horas(Math.Round(m.Valores.Sum()))</b></p>
             </div>
         }
     </div>
 
     <details class="tabela-dados">
-        <summary>Ver os valores em tabela</summary>
+        <summary>@T("Ver os valores em tabela", "See the values as a table")</summary>
         <div class="tabela-rolar">
             <table>
-                <caption class="sr-only">Horas registadas por departamento e por mês</caption>
+                <caption class="sr-only">@T("Horas registadas por departamento e por mês", "Hours logged by department and month")</caption>
                 <thead>
                     <tr>
-                        <th scope="col">Departamento</th>
+                        <th scope="col">@T("Departamento", "Department")</th>
                         @foreach (var m in Meses)
                         {
                             <th scope="col">@Formato.MesCurto(m.Mes)</th>
@@ -92,7 +92,7 @@ else
                     @for (var d = 0; d < Dados.Departamentos.Count; d++)
                     {
                         <tr>
-                            <th scope="row">@Dados.Departamentos[d]</th>
+                            <th scope="row">@D(Dados.Departamentos[d])</th>
                             @foreach (var m in Meses)
                             {
                                 <td>@Formato.Numero(m.Valores.ElementAtOrDefault(d))</td>

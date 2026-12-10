@@ -3,52 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KoPoMart · Gestão (bastidores)</title>
+  <title data-en="KoPoMart · Management (behind the scenes)">KoPoMart · Gestão (bastidores)</title>
   <meta name="robots" content="noindex">
   <link rel="icon" href="img/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gothic+A1:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="../../assets/js/idioma.js"></script>
 </head>
 <body class="admin">
 
-<div class="demo-bar" role="note">Bastidores simulados · os dados vêm deste navegador · nenhum pagamento é real (entidade 99999 fictícia)</div>
+<div class="demo-bar" role="note" data-en="Simulated back office · the data comes from this browser · no payment is real (fictional entity 99999)">Bastidores simulados · os dados vêm deste navegador · nenhum pagamento é real (entidade 99999 fictícia)</div>
 
 <header class="admin-head">
   <div class="wrap admin-head-row">
-    <a class="logo" href="index.html" aria-label="Voltar à loja">
+    <a class="logo" href="index.html" aria-label="Voltar à loja" data-en-aria-label="Back to the shop">
       <img src="img/logo.png" alt="" width="56" height="44">
-      <span><b>KoPoMart</b><small>Gestão · bastidores</small></span>
+      <span><b>KoPoMart</b><small data-en="Management · behind the scenes">Gestão · bastidores</small></span>
     </a>
     <div class="admin-actions">
-      <button class="btn btn-ghost" type="button" id="seed">Criar dados de exemplo</button>
-      <button class="btn btn-ghost" type="button" id="wipe">Apagar dados</button>
-      <a class="btn btn-main" href="index.html">← Voltar à loja</a>
+      <span data-idioma-botao></span>
+      <button class="btn btn-ghost" type="button" id="seed" data-en="Create sample data">Criar dados de exemplo</button>
+      <button class="btn btn-ghost" type="button" id="wipe" data-en="Delete data">Apagar dados</button>
+      <a class="btn btn-main" href="index.html" data-en="← Back to the shop">← Voltar à loja</a>
     </div>
   </div>
 </header>
 
 <main class="wrap admin-main">
   <section class="admin-intro">
-    <h1>O que acontece por trás da loja</h1>
-    <p>Numa loja online, o cliente só vê o cesto e o "Encomenda recebida". Por trás, a loja regista as contas e as encomendas, e uma <b>operadora de pagamentos</b> cria as referências Multibanco, envia os pedidos MB WAY e avisa a loja quando o dinheiro chega. Esta página mostra tudo isso.</p>
-    <p class="muted">Dica: abra a loja noutro separador, faça uma encomenda e volte aqui. A página atualiza-se sozinha.</p>
+    <h1 data-en="What happens behind the shop">O que acontece por trás da loja</h1>
+    <p data-en="In an online shop, the customer only sees the basket and &quot;Order received&quot;. Behind it, the shop records the accounts and orders, and a &lt;b&gt;payment provider&lt;/b&gt; creates the Multibanco references, sends the MB WAY requests and tells the shop when the money arrives. This page shows all of that.">Numa loja online, o cliente só vê o cesto e o "Encomenda recebida". Por trás, a loja regista as contas e as encomendas, e uma <b>operadora de pagamentos</b> cria as referências Multibanco, envia os pedidos MB WAY e avisa a loja quando o dinheiro chega. Esta página mostra tudo isso.</p>
+    <p class="muted" data-en="Tip: open the shop in another tab, place an order and come back here. The page updates on its own.">Dica: abra a loja noutro separador, faça uma encomenda e volte aqui. A página atualiza-se sozinha.</p>
   </section>
 
   <ul class="stats" id="stats" aria-live="polite"></ul>
 
-  <div class="tabs admin-tabs" role="tablist" aria-label="Secções">
-    <button type="button" role="tab" aria-selected="true" aria-controls="p-encomendas" id="t-encomendas">Encomendas</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="p-operadora" id="t-operadora">Operadora de pagamentos</button>
-    <button type="button" role="tab" aria-selected="false" aria-controls="p-contas" id="t-contas">Contas</button>
+  <div class="tabs admin-tabs" role="tablist" aria-label="Secções" data-en-aria-label="Sections">
+    <button type="button" role="tab" aria-selected="true" aria-controls="p-encomendas" id="t-encomendas" data-en="Orders">Encomendas</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-operadora" id="t-operadora" data-en="Payment provider">Operadora de pagamentos</button>
+    <button type="button" role="tab" aria-selected="false" aria-controls="p-contas" id="t-contas" data-en="Accounts">Contas</button>
   </div>
 
   <!-- Encomendas -->
   <section class="panel" id="p-encomendas" role="tabpanel" aria-labelledby="t-encomendas">
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Nº</th><th>Data</th><th>Cliente</th><th>Artigos</th><th>Total</th><th>Pagamento</th><th>Estado</th><th><span class="sr-only">Ações</span></th></tr></thead>
+        <thead><tr><th data-en="No.">Nº</th><th data-en="Date">Data</th><th data-en="Customer">Cliente</th><th data-en="Items">Artigos</th><th>Total</th><th data-en="Payment">Pagamento</th><th data-en="Status">Estado</th><th><span class="sr-only" data-en="Actions">Ações</span></th></tr></thead>
         <tbody id="tb-encomendas"></tbody>
       </table>
     </div>
@@ -57,37 +59,37 @@
   <!-- Operadora -->
   <section class="panel" id="p-operadora" role="tabpanel" aria-labelledby="t-operadora" hidden>
     <div class="explain">
-      <h2>Painel da operadora (simulado)</h2>
-      <p>No site original, este papel era da Easypay. Quando o cliente escolhe <b>Multibanco</b>, a operadora gera uma referência (entidade, referência e valor) válida por 3 dias. Quando o cliente paga, a operadora envia uma notificação ao servidor da loja (um <i>webhook</i>) e a encomenda passa a <b>Paga</b>. Use os botões para simular esse momento.</p>
+      <h2 data-en="Provider panel (simulated)">Painel da operadora (simulado)</h2>
+      <p data-en="In the original site, this role belonged to Easypay. When the customer chooses &lt;b&gt;Multibanco&lt;/b&gt;, the provider generates a reference (entity, reference and amount) valid for 3 days. When the customer pays, the provider sends a notice to the shop’s server (a &lt;i&gt;webhook&lt;/i&gt;) and the order becomes &lt;b&gt;Paid&lt;/b&gt;. Use the buttons to simulate that moment.">No site original, este papel era da Easypay. Quando o cliente escolhe <b>Multibanco</b>, a operadora gera uma referência (entidade, referência e valor) válida por 3 dias. Quando o cliente paga, a operadora envia uma notificação ao servidor da loja (um <i>webhook</i>) e a encomenda passa a <b>Paga</b>. Use os botões para simular esse momento.</p>
     </div>
-    <h3 class="sub">Referências e pedidos</h3>
+    <h3 class="sub" data-en="References and requests">Referências e pedidos</h3>
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Encomenda</th><th>Método</th><th>Dados do pagamento</th><th>Valor</th><th>Estado</th><th><span class="sr-only">Simular</span></th></tr></thead>
+        <thead><tr><th data-en="Order">Encomenda</th><th data-en="Method">Método</th><th data-en="Payment details">Dados do pagamento</th><th data-en="Amount">Valor</th><th data-en="Status">Estado</th><th><span class="sr-only" data-en="Simulate">Simular</span></th></tr></thead>
         <tbody id="tb-pagamentos"></tbody>
       </table>
     </div>
-    <h3 class="sub">Registo de eventos da operadora</h3>
+    <h3 class="sub" data-en="Provider event log">Registo de eventos da operadora</h3>
     <ol class="log" id="log-operadora"></ol>
   </section>
 
   <!-- Contas -->
   <section class="panel" id="p-contas" role="tabpanel" aria-labelledby="t-contas" hidden>
     <div class="explain">
-      <h2>Registo de contas</h2>
-      <p>A palavra-passe <b>nunca</b> é guardada. Ao criar conta, junta-se um <i>salt</i> aleatório à palavra-passe e calcula-se um <i>hash</i> PBKDF2-SHA256 (150 000 voltas). Ao entrar, faz-se a mesma conta e comparam-se os resultados. Mesmo quem vê esta tabela não consegue descobrir a palavra-passe.</p>
+      <h2 data-en="Account log">Registo de contas</h2>
+      <p data-en="The password is &lt;b&gt;never&lt;/b&gt; stored. When an account is created, a random &lt;i&gt;salt&lt;/i&gt; is added to the password and a PBKDF2-SHA256 &lt;i&gt;hash&lt;/i&gt; (150,000 rounds) is computed. When logging in, the same calculation is done and the results are compared. Even someone who sees this table cannot work out the password.">A palavra-passe <b>nunca</b> é guardada. Ao criar conta, junta-se um <i>salt</i> aleatório à palavra-passe e calcula-se um <i>hash</i> PBKDF2-SHA256 (150 000 voltas). Ao entrar, faz-se a mesma conta e comparam-se os resultados. Mesmo quem vê esta tabela não consegue descobrir a palavra-passe.</p>
     </div>
     <div class="table-wrap">
       <table class="data">
-        <thead><tr><th>Nome</th><th>Email</th><th>Criada</th><th>Salt</th><th>Hash guardado</th><th>Encomendas</th></tr></thead>
+        <thead><tr><th data-en="Name">Nome</th><th>Email</th><th data-en="Created">Criada</th><th>Salt</th><th data-en="Stored hash">Hash guardado</th><th data-en="Orders">Encomendas</th></tr></thead>
         <tbody id="tb-contas"></tbody>
       </table>
     </div>
-    <h3 class="sub">Registo de eventos das contas</h3>
+    <h3 class="sub" data-en="Account event log">Registo de eventos das contas</h3>
     <ol class="log" id="log-contas"></ol>
   </section>
 
-  <p class="admin-foot muted">Numa loja real, esta página estaria protegida por login de administrador e os dados viriam do servidor (no original: ASP.NET em VB.NET com uma base de dados SQL). Aqui é uma demonstração para o portfólio de <a href="../../index.html">Matheus Elias de Toledo</a>.</p>
+  <p class="admin-foot muted" data-en="In a real shop, this page would be protected by an admin login and the data would come from the server (in the original: ASP.NET in VB.NET with a SQL database). Here it is a demo for the portfolio of &lt;a href=&quot;../../index.html&quot;&gt;Matheus Elias de Toledo&lt;/a&gt;.">Numa loja real, esta página estaria protegida por login de administrador e os dados viriam do servidor (no original: ASP.NET em VB.NET com uma base de dados SQL). Aqui é uma demonstração para o portfólio de <a href="../../index.html">Matheus Elias de Toledo</a>.</p>
 </main>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

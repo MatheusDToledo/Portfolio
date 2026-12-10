@@ -7,30 +7,41 @@
 
 <div class="cabeca-painel">
     <div>
-        <p class="sobretitulo">@Dados.Projetos.Count projetos · horas contadas até @Formato.Data(Hoje)</p>
-        <h2>Projetos</h2>
+        <p class="sobretitulo">@T($"{Dados.Projetos.Count} projetos · horas contadas até {Formato.Data(Hoje)}", $"{Dados.Projetos.Count} projects · hours counted up to {Formato.Data(Hoje)}")</p>
+        <h2>@T("Projetos", "Projects")</h2>
     </div>
     <label class="interruptor">
         <input type="checkbox" @bind="SoAtencao" />
-        <span>Só os que precisam de atenção</span>
+        <span>@T("Só os que precisam de atenção", "Only those that need attention")</span>
     </label>
 </div>
 
-<p class="explica">
-    <strong>Como sei se um projeto está em risco?</strong> Comparo a percentagem de horas já gastas com a percentagem de trabalho feito.
-    Se as horas vão mais de @Analise.MargemRisco pontos à frente, ou se faltam 10 dias úteis ou menos e ainda não chegou aos 80%, fica <span class="nivel risco"><span aria-hidden="true">▲</span> Em risco</span>.
-    Na barra das horas, o traço roxo mostra onde está o progresso.
-</p>
+@if (Ingles)
+{
+    <p class="explica">
+        <strong>How do I know a project is at risk?</strong> I compare the share of hours already used with the share of work done.
+        If the hours are more than @Analise.MargemRisco points ahead, or there are 10 working days or fewer left and it hasn’t reached 80%, it becomes <span class="nivel risco"><span aria-hidden="true">▲</span> At risk</span>.
+        On the hours bar, the purple mark shows where progress is.
+    </p>
+}
+else
+{
+    <p class="explica">
+        <strong>Como sei se um projeto está em risco?</strong> Comparo a percentagem de horas já gastas com a percentagem de trabalho feito.
+        Se as horas vão mais de @Analise.MargemRisco pontos à frente, ou se faltam 10 dias úteis ou menos e ainda não chegou aos 80%, fica <span class="nivel risco"><span aria-hidden="true">▲</span> Em risco</span>.
+        Na barra das horas, o traço roxo mostra onde está o progresso.
+    </p>
+}
 
 <div class="quadro">
     @foreach (var coluna in Colunas)
     {
         var nesta = visiveis.Where(p => p.Estado == coluna).OrderBy(p => p.Entrega).ToList();
         <section class="coluna" aria-labelledby="col-@Id(coluna)">
-            <h3 id="col-@Id(coluna)">@coluna <span class="conta">@nesta.Count</span></h3>
+            <h3 id="col-@Id(coluna)">@D(coluna) <span class="conta">@nesta.Count</span></h3>
             @if (nesta.Count == 0)
             {
-                <p class="vazio">Nenhum projeto.</p>
+                <p class="vazio">@T("Nenhum projeto.", "No projects.")</p>
             }
             <ul>
                 @foreach (var p in nesta)
@@ -42,17 +53,17 @@
                             <span class="mono projeto-id">@p.Id</span>
                             <span class="nivel @Ajuda.ClasseNivel(e.Nivel)"><span aria-hidden="true">@Ajuda.IconeNivel(e.Nivel)</span> @Ajuda.NomeNivel(e.Nivel)</span>
                         </div>
-                        <h4>@p.Nome</h4>
-                        <p class="cliente">@p.Cliente</p>
+                        <h4>@D(p.Nome)</h4>
+                        <p class="cliente">@D(p.Cliente)</p>
 
                         @if (p.Estado != "Planeado")
                         {
                             <div class="medidor">
-                                <div class="medidor-rotulo"><span>Feito</span><b>@p.Progresso%</b></div>
+                                <div class="medidor-rotulo"><span>@T("Feito", "Done")</span><b>@p.Progresso%</b></div>
                                 <div class="barra-fundo" aria-hidden="true"><div class="barra-cheia feito" style="width:@Ajuda.Pct(p.Progresso)"></div></div>
                             </div>
                             <div class="medidor">
-                                <div class="medidor-rotulo"><span>Horas gastas</span><b>@Formato.Numero(e.HorasGastas) de @Formato.Numero(p.HorasOrcadas) h</b></div>
+                                <div class="medidor-rotulo"><span>@T("Horas gastas", "Hours used")</span><b>@Formato.Numero(e.HorasGastas) @T("de", "of") @Formato.Numero(p.HorasOrcadas) h</b></div>
                                 <div class="barra-fundo" aria-hidden="true">
                                     <div class="barra-cheia horas @(e.PercentagemHoras > 100 ? "excedido" : "")" style="width:@Ajuda.Pct(e.PercentagemHoras)"></div>
                                     <span class="marca-progresso" style="left:@Ajuda.Pct(p.Progresso)"></span>
@@ -61,7 +72,7 @@
                         }
                         else
                         {
-                            <p class="orcamento">Orçamento: <b>@Formato.Numero(p.HorasOrcadas) h</b></p>
+                            <p class="orcamento">@T("Orçamento:", "Budget:") <b>@Formato.Numero(p.HorasOrcadas) h</b></p>
                         }
 
                         <p class="motivo">@e.Motivo</p>
@@ -77,13 +88,13 @@
                                     }
                                 }
                             </div>
-                            <p class="sr-only">Equipa: @string.Join(", ", p.Equipa.Select(id => Analise.PessoaPorId(id)?.Nome ?? id)). Responsável: @resp?.Nome.</p>
+                            <p class="sr-only">@T("Equipa:", "Team:") @string.Join(", ", p.Equipa.Select(id => Analise.PessoaPorId(id)?.Nome ?? id)). @T("Responsável:", "Lead:") @resp?.Nome.</p>
                             <p class="prazo">
-                                <span>Entrega</span>
+                                <span>@T("Entrega", "Due")</span>
                                 <b>@Formato.Data(p.Entrega)</b>
                                 @if (p.Estado != "Concluído" && p.Entrega >= Hoje)
                                 {
-                                    <small>@(e.DiasUteisAteEntrega == 0 ? "é hoje" : (e.DiasUteisAteEntrega == 1 ? "falta 1 dia útil" : $"faltam {Formato.DiasUteis(e.DiasUteisAteEntrega)}"))</small>
+                                    <small>@(e.DiasUteisAteEntrega == 0 ? T("é hoje", "today") : T(e.DiasUteisAteEntrega == 1 ? "falta 1 dia útil" : $"faltam {Formato.DiasUteis(e.DiasUteisAteEntrega)}", $"{Formato.DiasUteis(e.DiasUteisAteEntrega)} left"))</small>
                                 }
                             </p>
                         </div>

@@ -385,3 +385,11 @@ dialog::backdrop { background: rgb(20 22 26 / .55); backdrop-filter: blur(2px); 
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+/* Botão PT / EN da página de gestão (vem de ../../assets/js/idioma.js) */
+.idioma-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 100%; min-height: 44px; padding: 0 14px;
+  border: 2px solid currentColor; border-radius: 12px; background: transparent; color: inherit;
+  font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: .04em; cursor: pointer;
+}
+.idioma-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

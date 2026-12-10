@@ -153,4 +153,26 @@ public class AnaliseTestes
         Assert.Equal("quinta-feira, 10 de dezembro de 2026", Formato.DataLonga(D(2026, 12, 10)));
         Assert.Equal("RF", Dados().Pessoas[0].Iniciais);
     }
+
+    [Fact]
+    public void Em_ingles_as_datas_os_numeros_e_os_dados_mudam()
+    {
+        Lingua.Traducoes = new Dictionary<string, string> { ["Gestão"] = "Management" };
+        Lingua.Ingles = true;
+        try
+        {
+            Assert.Equal("10 Dec 2026", Formato.Data(D(2026, 12, 10)));
+            Assert.Equal("Thursday, 10 December 2026", Formato.DataLonga(D(2026, 12, 10)));
+            Assert.Equal("1,234.5", Formato.Numero(1234.5, 1));
+            Assert.Equal("1 working day", Formato.DiasUteis(1));
+            Assert.Equal("Management", Lingua.D("Gestão"));
+            Assert.Equal("Design", Lingua.D("Design"));   // sem tradução: fica igual
+        }
+        finally
+        {
+            Lingua.Ingles = false;
+        }
+        Assert.Equal("Gestão", Lingua.D("Gestão"));
+        Assert.Equal("1\u202F234,5", Formato.Numero(1234.5, 1));
+    }
 }

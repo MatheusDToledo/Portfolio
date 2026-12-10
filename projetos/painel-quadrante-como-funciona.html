@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Quadrante: como funciona — Matheus Elias de Toledo</title>
-  <meta name="description" content="Painel interno de uma empresa fictícia, feito em C# com Blazor WebAssembly e dados preparados em Python. Como está feito, por dentro.">
+  <title data-en="Quadrante: how it works — Matheus Elias de Toledo">Quadrante: como funciona — Matheus Elias de Toledo</title>
+  <meta name="description" data-en-content="Internal dashboard for a fictional company, built in C# with Blazor WebAssembly and data prepared in Python. How it is built, inside." content="Painel interno de uma empresa fictícia, feito em C# com Blazor WebAssembly e dados preparados em Python. Como está feito, por dentro.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/idioma.js"></script>
 </head>
 <body>
 
@@ -16,15 +17,16 @@
     <div class="wrap">
       <a class="brand" href="../index.html">Matheus<span>.</span></a>
       <nav class="nav">
-        <a href="../index.html#experiencia">Experiência</a>
-        <a href="../index.html#projetos">Projetos</a>
-        <a href="../index.html#sobre">Sobre</a>
-        <a href="../index.html#contacto">Contacto</a>
+        <a href="../index.html#experiencia" data-en="Experience">Experiência</a>
+        <a href="../index.html#projetos" data-en="Projects">Projetos</a>
+        <a href="../index.html#sobre" data-en="About">Sobre</a>
+        <a href="../index.html#contacto" data-en="Contact">Contacto</a>
       </nav>
+      <span data-idioma-botao></span>
     </div>
   </header>
 
-  <main>
+  <main data-lang="pt">
     <div class="case-hero">
       <div class="wrap">
         <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
@@ -40,7 +42,7 @@
         <ul class="facts">
           <li><strong>2</strong><span>linguagens: C# no site, Python nos dados</span></li>
           <li><strong>4</strong><span>secções: visão geral, equipa, projetos e ausências</span></li>
-          <li><strong>24</strong><span>testes automáticos (14 em C#, 10 em Python)</span></li>
+          <li><strong>28</strong><span>testes automáticos (15 em C#, 13 em Python)</span></li>
           <li><strong>0</strong><span>bibliotecas de gráficos: o SVG é desenhado em C#</span></li>
         </ul>
 
@@ -71,6 +73,7 @@
           <li><strong>Risco dos projetos:</strong> se as horas gastas vão mais de 15 pontos à frente do progresso, ou se faltam 10 dias úteis ou menos e o projeto ainda não chegou aos 80%, fica "Em risco".</li>
           <li><strong>Pesquisa na equipa:</strong> procura no nome, no cargo e nas competências, e encontra "Inês" ao escrever "ines".</li>
           <li><strong>Gráfico de horas:</strong> barras empilhadas em SVG, geradas a partir dos dados, com uma caixa de detalhe ao passar o rato (ou com o teclado) e uma tabela com os mesmos valores.</li>
+          <li><strong>Duas línguas:</strong> o botão PT/EN muda o painel todo. Os textos dos dados (cargos, projetos, avisos, feriados) são traduzidos por um ficheiro <code>traducoes.csv</code>, e o Python avisa se faltar algum.</li>
           <li><strong>Separadores com endereço:</strong> <code>#projetos</code> ou <code>#ausencias</code> no fim do endereço abrem logo essa secção.</li>
         </ul>
       </div>
@@ -163,7 +166,7 @@
           <li>copia o resultado para a pasta do portfólio e muda o endereço base (<code>&lt;base href&gt;</code>) para <code>/Portfolio/projetos/painel-quadrante/</code>.</li>
         </ul>
         <p>O GitHub Pages esconde as pastas que começam por <code>_</code>, e o Blazor precisa da pasta <code>_framework</code>. A solução é um ficheiro vazio chamado <code>.nojekyll</code> na raiz do repositório.</p>
-        <p>Para o site ficar mais leve, usei a "globalização invariante" do .NET: os nomes dos meses e dos dias da semana em português estão escritos à mão numa classe <code>Formato</code>, e os números usam a vírgula e o espaço dos milhares.</p>
+        <p>Para o site ficar mais leve, usei a "globalização invariante" do .NET: os nomes dos meses e dos dias da semana estão escritos à mão numa classe <code>Formato</code>, em português e em inglês, e os números usam os separadores certos de cada língua.</p>
       </div>
       <div class="wrap">
         <figure class="shot">
@@ -178,8 +181,8 @@
       <div class="wrap prose">
         <h2>5. Como testei</h2>
         <ul>
-          <li><strong>14 testes em C# (xUnit)</strong> para os dias úteis, o saldo de férias, os conflitos, o risco dos projetos e a formatação das datas.</li>
-          <li><strong>10 testes em Python (unittest)</strong> para a Páscoa e os feriados, e para os erros nos dados: cada teste copia os CSV para uma pasta temporária e estraga-os de propósito.</li>
+          <li><strong>15 testes em C# (xUnit)</strong> para os dias úteis, o saldo de férias, os conflitos, o risco dos projetos e a formatação das datas e dos números nas duas línguas.</li>
+          <li><strong>13 testes em Python (unittest)</strong> para a Páscoa e os feriados, as traduções, e para os erros nos dados: cada teste copia os CSV para uma pasta temporária e estraga-os de propósito.</li>
           <li>Testei o site publicado no meu computador, no Apache do XAMPP, com o mesmo endereço que tem no GitHub Pages. Depois testei no site publicado.</li>
           <li>Vi-o em ecrã grande, no telemóvel e no modo escuro, e usei-o só com o teclado (os separadores mudam com as setas).</li>
           <li>As cores do gráfico foram verificadas para pessoas com daltonismo, e o gráfico tem sempre legenda e uma tabela com os valores.</li>
@@ -207,8 +210,187 @@
     </section>
   </main>
 
+  <main data-lang="en">
+    <div class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#projetos">← Back to projects</a>
+        <p class="eyebrow" style="margin-top:24px">Personal project · C#, Blazor WebAssembly, Python</p>
+        <h1>Quadrante: a company’s internal dashboard</h1>
+        <p class="lead">A dashboard for the team of an IT company (fictional): who is away today, which projects are at risk, how many hours each department has logged and a holiday request simulator. The site is written in C# and runs in the browser. The data is checked and prepared by a Python script.</p>
+
+        <div class="btns" style="margin-top:28px">
+          <a class="btn primary" href="painel-quadrante/index.html">Open the dashboard</a>
+          <a class="btn" href="https://github.com/MatheusDToledo/Portfolio/tree/main/projetos/painel-quadrante/codigo" target="_blank" rel="noopener">See the code on GitHub</a>
+        </div>
+
+        <ul class="facts">
+          <li><strong>2</strong><span>languages: C# for the site, Python for the data</span></li>
+          <li><strong>4</strong><span>sections: overview, team, projects and absences</span></li>
+          <li><strong>28</strong><span>automated tests (15 in C#, 13 in Python)</span></li>
+          <li><strong>0</strong><span>chart libraries: the SVG is drawn in C#</span></li>
+        </ul>
+
+        <p class="notice"><strong>Note:</strong> Quadrante, Lda. is a <em>fictional</em> company, made up for this project. The people, clients, holidays and hours are sample data. I built this project with AI support (Claude). The holiday simulator does not send anything: it only does the maths.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap prose">
+        <h2>1. What the team sees</h2>
+        <p>When the dashboard opens, it shows today: how many people are available, the active projects, the hours for the month and the projects at risk. At the top there is a <strong>"View the dashboard on"</strong> field: changing the date recalculates the whole dashboard for that day.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/painel-quadrante.png" alt="Overview of the Quadrante dashboard with four indicators, the list of who is away today, the upcoming deadlines and the next public holiday">
+          <figcaption>Overview: the day’s figures, who is away and when they are back, upcoming deadlines with each project’s status, the next public holiday and the notices.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/painel-quadrante-projetos.png" alt="Project board in four columns: Planned, In progress, In review and Done, with progress bars and hours spent">
+          <figcaption>Projects on a board by status. Each card compares the work done with the hours spent and says why it is "Watch" or "At risk".</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>Details I built in C#</h3>
+        <ul>
+          <li><strong>Working days:</strong> every deadline and holiday calculation skips weekends, national public holidays and the company’s extra days off.</li>
+          <li><strong>Project risk:</strong> if the hours spent are more than 15 points ahead of the progress, or if there are 10 working days or fewer left and the project has not reached 80%, it is "At risk".</li>
+          <li><strong>Team search:</strong> searches names, roles and skills, and finds "Inês" when you type "ines".</li>
+          <li><strong>Hours chart:</strong> stacked SVG bars, generated from the data, with a detail box on mouse hover (or with the keyboard) and a table with the same values.</li>
+          <li><strong>Two languages:</strong> the PT/EN button switches the whole dashboard. The texts from the data (roles, projects, notices, holidays) are translated by a <code>traducoes.csv</code> file, and Python warns if one is missing.</li>
+          <li><strong>Tabs with an address:</strong> <code>#projetos</code> or <code>#ausencias</code> at the end of the address open that section straight away.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>2. The data: from Excel to the site, with Python</h2>
+        <p>The data is in CSV files, which open and can be edited in Excel or Google Sheets: the team, the projects, the absences, each week’s hours and the notices. The site does not read the CSV files directly. Before publishing, the <code>gerar_dados.py</code> script does this:</p>
+      </div>
+      <div class="wrap">
+        <ol class="flow">
+          <li><strong>CSV</strong><span>The team edits the files in the <code>dados/</code> folder</span></li>
+          <li><strong>Python</strong><span>Checks for errors, works out the holidays and adds up the hours</span></li>
+          <li><strong>painel.json</strong><span>A single file, ready to use</span></li>
+          <li><strong>Blazor (C#)</strong><span>The browser reads the JSON and does the maths for the chosen day</span></li>
+        </ol>
+      </div>
+      <div class="wrap prose">
+        <h3>Check before publishing</h3>
+        <p>If someone mistypes a date, gives holidays to a person who does not exist or books two absences on the same day, the script stops and says where the error is, for example: <code>ausencias.csv, linha 30: a pessoa 'zeca' não existe na equipa</code>. That way, a mistake in the data never reaches the site.</p>
+
+        <h3>The holidays that move every year</h3>
+        <p>Good Friday, Easter and Corpus Christi depend on the date of Easter. The script calculates it with a well-known algorithm (Meeus/Jones/Butcher) and works out the others from it:</p>
+        <pre><code>def feriados_nacionais(ano):
+    p = pascoa(ano)
+    lista = [
+        (date(ano, 1, 1), "Ano Novo"),
+        (p - timedelta(days=2), "Sexta-feira Santa"),
+        (p, "Páscoa"),
+        (date(ano, 4, 25), "Dia da Liberdade"),
+        (p + timedelta(days=60), "Corpo de Deus"),
+        ...</code></pre>
+
+        <h3>Adding up the hours</h3>
+        <p>Hours are logged per week. Since a week can start in one month and end in the next, the script spreads the hours over the 5 working days before adding them up by month and by department. At the end it shows a short report, with the projects that are using up hours faster than they progress.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>3. Absences and the holiday simulator</h2>
+        <p>The calendar shows who is away on each day (holidays, training or events) and the public holidays. Next to it, the simulator answers the question "can I take these days off?".</p>
+      </div>
+      <div class="wrap">
+        <div class="shots-2">
+          <figure class="shot">
+            <img src="../assets/img/painel-quadrante-ausencias.png" alt="December calendar with the initials of who is away each day and the simulator with 3 working days, the balance going from 12 to 9 days and a clash warning with a colleague">
+            <figcaption>From 28 December to 1 January there are only 3 working days: the 31st is a company day off and the 1st is a public holiday. The simulator warns that a colleague from the same department is also on holiday.</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/img/painel-quadrante-telemovel.png" alt="The absences calendar on a phone, with the number of people away each day">
+            <figcaption>On phones, each day only shows how many people are away.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="wrap prose">
+        <h3>What the simulator checks</h3>
+        <ul>
+          <li>The dates are not swapped and the holiday starts after today.</li>
+          <li>The person has no other absence on those days.</li>
+          <li>There are enough days left in each year’s balance (a holiday from December to January uses days from both years).</li>
+          <li>The request is made 10 working days in advance.</li>
+          <li>Who in the same department is also away, and whether the department would be left with fewer than half its people.</li>
+        </ul>
+        <p>This logic lives in a separate C# library (<code>Quadrante.Logica</code>), apart from the pages. That way it can be tested without opening the browser:</p>
+        <pre><code>public EstadoProjeto EstadoDe(Projeto p, DateOnly hoje)
+{
+    var gastas = p.HorasGastasAte(hoje);
+    var pct = p.HorasOrcadas &gt; 0 ? gastas / p.HorasOrcadas * 100 : 0;
+    var faltam = Calendario.DiasUteisAte(hoje, p.Entrega);
+    ...
+    if (pct - p.Progresso &gt; MargemRisco)
+        return new(Nivel.Risco, $"Já gastou {pct:0}% das horas, mas só tem {p.Progresso}% feito", ...);
+    if (faltam &lt;= 10 &amp;&amp; p.Progresso &lt; 80)
+        return new(Nivel.Risco, $"Faltam {Formato.DiasUteis(faltam)} e tem {p.Progresso}% feito", ...);</code></pre>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>4. C# in the browser and on GitHub Pages</h2>
+        <p><strong>Blazor WebAssembly</strong> compiles C# to run inside the browser. There is no server: that is why the dashboard can live on GitHub Pages, like the rest of the portfolio. To publish, another Python script (<code>publicar.py</code>) does everything in one go:</p>
+        <ul>
+          <li>runs <code>gerar_dados.py</code>;</li>
+          <li>builds the site with <code>dotnet publish -c Release</code>;</li>
+          <li>copies the result to the portfolio folder and changes the base address (<code>&lt;base href&gt;</code>) to <code>/Portfolio/projetos/painel-quadrante/</code>.</li>
+        </ul>
+        <p>GitHub Pages hides folders that start with <code>_</code>, and Blazor needs the <code>_framework</code> folder. The fix is an empty file called <code>.nojekyll</code> at the root of the repository.</p>
+        <p>To keep the site lighter, I used .NET’s "invariant globalization": the names of the months and weekdays are written by hand in a <code>Formato</code> class, in Portuguese and English, and numbers use the right separators for each language.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/painel-quadrante-equipa.png" alt="Team directory filtered by the word python, with two people and the Python skill highlighted">
+          <figcaption>Team search: typing "python" leaves only the people with that skill, and the tag is highlighted.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>5. How I tested it</h2>
+        <ul>
+          <li><strong>15 C# tests (xUnit)</strong> for working days, holiday balances, clashes, project risk and date and number formatting in both languages.</li>
+          <li><strong>13 Python tests (unittest)</strong> for Easter and the public holidays, the translations, and for errors in the data: each test copies the CSV files to a temporary folder and breaks them on purpose.</li>
+          <li>I tested the published site on my computer, on XAMPP’s Apache, at the same address it has on GitHub Pages. Then I tested it on the live site.</li>
+          <li>I checked it on a large screen, on a phone and in dark mode, and used it with the keyboard only (the tabs change with the arrow keys).</li>
+          <li>The chart colours were checked for people with colour blindness, and the chart always has a legend and a table with the values.</li>
+        </ul>
+
+        <h3>Bugs I found</h3>
+        <p><strong>The SVG would not compile.</strong> Razor (Blazor’s pages) gave error <code>RZ1023</code> on a <code>&lt;text&gt;</code> tag in the chart. <strong>Cause:</strong> in Razor, <code>&lt;text&gt;</code> is a special word when it appears directly inside a code block. <strong>Fix:</strong> put the labels inside an SVG group <code>&lt;g&gt;</code>.</p>
+        <p><strong>"Falta 1 dia úteis".</strong> The deadline sentences joined "dia" or "dias" with the word "úteis" (working). I made a function of its own, <code>DiasUteis(n)</code>, that writes "1 dia útil" or "5 dias úteis", and a test so it does not happen again.</p>
+        <p><strong>On phones the calendar was misleading.</strong> With 4 people away, only one label fitted and it showed "+1". Now, on small screens, each day shows the total number of people away.</p>
+
+        <h2 style="margin-top:48px">What I learned</h2>
+        <ul>
+          <li>How C# can run in the browser with Blazor WebAssembly, and how to publish it on a static site.</li>
+          <li>To separate the logic (a C# library with tests) from the pages.</li>
+          <li>To use Python to check and prepare data before publishing it.</li>
+          <li>To do maths with dates: working days, moving holidays and holiday balances that carry from one year to the next.</li>
+          <li>To draw an accessible chart: tested colours, a legend, a table and keyboard support.</li>
+        </ul>
+
+        <h2 style="margin-top:48px">Tools</h2>
+        <ul class="tags" style="margin-top:8px">
+          <li>C#</li><li>.NET 8</li><li>Blazor WebAssembly</li><li>Python</li><li>xUnit</li><li>HTML</li><li>CSS</li><li>SVG</li><li>XAMPP</li><li>Git and GitHub</li><li>Visual Studio Code</li><li>AI assistant (Claude)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="wrap">© 2026 Matheus Elias de Toledo. A Quadrante, Lda. é uma empresa fictícia.</div>
+    <div class="wrap" data-en="© 2026 Matheus Elias de Toledo. Quadrante, Lda. is a fictional company.">© 2026 Matheus Elias de Toledo. A Quadrante, Lda. é uma empresa fictícia.</div>
   </footer>
 
 </body>

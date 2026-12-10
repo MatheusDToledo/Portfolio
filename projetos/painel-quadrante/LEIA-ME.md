@@ -22,6 +22,7 @@ painel-quadrante/
     │   ├── ausencias.csv      férias, formações e eventos
     │   ├── horas.csv          horas registadas por semana, pessoa e projeto
     │   ├── avisos.csv         avisos da página inicial
+    │   ├── traducoes.csv      os textos dos dados em inglês (colunas pt,en) para o botão PT/EN
     │   └── empresa.json       nome, anos e tolerâncias de ponto
     ├── scripts/
     │   ├── gerar_dados.py     verifica os CSV, calcula feriados e somas → painel.json
@@ -48,6 +49,8 @@ dotnet run --project Quadrante.Painel
 ```
 
 Abre http://localhost:5013. Depois de mudares um CSV, corre outra vez o `gerar_dados.py` e recarrega a página.
+
+O painel tem um botão PT/EN. Os textos do próprio painel estão no código, com `T("português", "english")`. Os textos que vêm dos dados (cargos, projetos, avisos, feriados...) são traduzidos pelo `dados/traducoes.csv`. Se acrescentares um aviso ou um projeto e te esqueceres do inglês, o `gerar_dados.py` avisa, e no modo EN esse texto aparece em português.
 
 Se houver um erro nos dados (uma pessoa que não existe, datas trocadas, férias sobrepostas...),
 o `gerar_dados.py` diz em que ficheiro e linha está e não escreve nada.

@@ -77,6 +77,21 @@ class TestDados(unittest.TestCase):
         _, alertas = g.processar(self.pasta)
         self.assertTrue(any("tiago registou" in a for a in alertas))
 
+    def test_traducoes_no_json(self):
+        painel, alertas = g.processar(self.pasta)
+        self.assertEqual(painel["traducoes"]["Gestão"], "Management")
+        self.assertFalse(any("sem tradução" in a for a in alertas))
+
+    def test_aviso_sem_traducao(self):
+        self.acrescentar("avisos.csv", "2026-12-02,Aviso novo,Texto sem inglês")
+        _, alertas = g.processar(self.pasta)
+        self.assertTrue(any("sem tradução" in a and "Aviso novo" in a for a in alertas))
+
+    def test_traducao_vazia(self):
+        self.acrescentar("traducoes.csv", "Só português,")
+        with self.assertRaisesRegex(g.ErroDados, "traducoes.csv, linha"):
+            g.processar(self.pasta)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KoPoMart: como funciona — Matheus Elias de Toledo</title>
-  <meta name="description" content="Redesign da loja online KoPoMart, com contas, referências Multibanco e uma área de gestão que mostra o que acontece por trás. Como está feito, por dentro.">
+  <title data-en="KoPoMart: how it works — Matheus Elias de Toledo">KoPoMart: como funciona — Matheus Elias de Toledo</title>
+  <meta name="description" data-en-content="Redesign of the KoPoMart online shop, with accounts, Multibanco references and a management area that shows what happens behind the scenes. How it is built, inside." content="Redesign da loja online KoPoMart, com contas, referências Multibanco e uma área de gestão que mostra o que acontece por trás. Como está feito, por dentro.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/idioma.js"></script>
 </head>
 <body>
 
@@ -16,15 +17,16 @@
     <div class="wrap">
       <a class="brand" href="../index.html">Matheus<span>.</span></a>
       <nav class="nav">
-        <a href="../index.html#experiencia">Experiência</a>
-        <a href="../index.html#projetos">Projetos</a>
-        <a href="../index.html#sobre">Sobre</a>
-        <a href="../index.html#contacto">Contacto</a>
+        <a href="../index.html#experiencia" data-en="Experience">Experiência</a>
+        <a href="../index.html#projetos" data-en="Projects">Projetos</a>
+        <a href="../index.html#sobre" data-en="About">Sobre</a>
+        <a href="../index.html#contacto" data-en="Contact">Contacto</a>
       </nav>
+      <span data-idioma-botao></span>
     </div>
   </header>
 
-  <main>
+  <main data-lang="pt">
     <div class="case-hero">
       <div class="wrap">
         <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
@@ -194,8 +196,173 @@ const hash = await crypto.subtle.deriveBits(
     </section>
   </main>
 
+  <main data-lang="en">
+    <div class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#projetos">← Back to projects</a>
+        <p class="eyebrow" style="margin-top:24px">Personal project · HTML, CSS, JavaScript</p>
+        <h1>KoPoMart: the shop and what happens behind it</h1>
+        <p class="lead">The online shop of the first Korean supermarket in Portugal, which I made with a colleague a few years ago. This is my version, redesigned: customers can create an account and pay by Multibanco, MB WAY or card, and a management area shows the payment references, the notices from the payment provider and the account log.</p>
+
+        <div class="btns" style="margin-top:28px">
+          <a class="btn primary" href="kopomart/index.html">Open the shop</a>
+          <a class="btn" href="kopomart/gestao.html">Open behind the scenes</a>
+          <a class="btn" href="https://github.com/MatheusDToledo/Portfolio/tree/main/projetos/kopomart" target="_blank" rel="noopener">See the code on GitHub</a>
+        </div>
+
+        <ul class="facts">
+          <li><strong>2</strong><span>parts: the shop and the management area</span></li>
+          <li><strong>3</strong><span>simulated payment methods</span></li>
+          <li><strong>2</strong><span>languages: Portuguese and English</span></li>
+          <li><strong>0</strong><span>libraries: all written by hand</span></li>
+        </ul>
+
+        <p class="notice"><strong>Note:</strong> the original KoPoMart was made by me and a colleague: I handled the design and the pages. This version is a redesign for my portfolio, made with permission. The AI (Claude) only helped me with the redesign. It is not the official shop. GitHub Pages only serves static pages, so here the accounts, orders and payments are <em>simulated</em> in the browser: the Multibanco entity 99999 is fictional and no money is charged. The screenshots use fictional customers.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap prose">
+        <h2>1. What the customer sees</h2>
+        <p>A shop with the catalogue, search, basket and checkout. I kept the original’s content (logo, photos, address and opening hours) and redid the design and the code.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/kopomart.png" alt="KoPoMart home page with search, categories and a banner with shelves of ramen">
+          <figcaption>Home page: search with suggestions, categories, a rotating banner and the account button next to the basket.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>Details I built in JavaScript</h3>
+        <ul>
+          <li><strong>Search:</strong> shows suggestions as you type, in Portuguese, English or Korean, and works with the arrow keys.</li>
+          <li><strong>Basket:</strong> adds up the weight, works out the shipping and shows how much is left for free shipping. It is saved in the browser.</li>
+          <li><strong>Alcoholic drinks:</strong> before adding a beer to the basket, the shop asks whether the customer is 18, like the original.</li>
+          <li><strong>Two languages:</strong> every text is in a list in PT and EN and switches with one click.</li>
+          <li><strong>"Open now":</strong> compares the current time with the shop’s opening hours, including the lunch break.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>2. Paying by Multibanco: what happens behind the scenes</h2>
+        <p>A shop does not create Multibanco references on its own: it uses a <strong>payment provider</strong>. In the original it was Easypay. In my version I simulated that role in a file of its own, <code>bastidores.js</code>. When the customer picks Multibanco, this happens:</p>
+      </div>
+      <div class="wrap">
+        <ol class="flow">
+          <li><strong>Shop</strong><span>Saves the order and asks the provider for a payment</span></li>
+          <li><strong>Provider</strong><span>Creates the entity, reference and amount, valid for 3 days</span></li>
+          <li><strong>Customer</strong><span>Pays at an ATM or through online banking</span></li>
+          <li><strong>Webhook</strong><span>The provider notifies the shop and the order becomes "Paid"</span></li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <figure class="shot" style="max-width:560px">
+          <img src="../assets/img/kopomart-multibanco.png" alt="Order received window with entity 99999, a 9-digit reference, an amount of 18.30 euros and an expiry date">
+          <figcaption>What the customer sees at the end of the purchase: the details to pay. The reference has 9 digits and the last one is a check digit.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/kopomart-operadora.png" alt="Payment provider panel with four payments: two Multibanco, one MB WAY and one card, and the event log with the data in JSON">
+          <figcaption>Behind the scenes, the provider’s panel. The buttons simulate the customer paying at an ATM or accepting MB WAY. Each step goes into the event log, with the data that would be sent to the server.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>The provider’s notice (webhook)</h3>
+        <p>When the money arrives, the provider does not wait for the shop to ask: it sends a notice to the shop’s server itself, and the order changes state. That is the moment the "Simulate ATM payment" button reproduces:</p>
+        <pre><code>function mudarEstado(num, estadoPagamento, tipoEvento) {
+  const enc = encomendas.find((e) =&gt; e.num === num);
+  if (!enc || enc.pagamento.estado !== "pendente") return false;  // só se ainda não foi pago
+  enc.pagamento.estado = estadoPagamento;
+  enc.estado = estadoPagamento === "pago" ? "paga" : "cancelada";
+  registoOperadora(tipoEvento, { encomenda: num, valor: enc.pagamento.valor });
+  registoOperadora("loja.notificada", { encomenda: num, novo_estado: enc.estado });
+}</code></pre>
+
+        <h3>MB WAY and card</h3>
+        <ul>
+          <li><strong>MB WAY:</strong> the checkout asks for the mobile number and validates it (<code>9[1236]XXXXXXX</code>). It is only stored masked, as <code>9•• ••• 678</code>. Behind the scenes, the request can be accepted or declined.</li>
+          <li><strong>Card:</strong> it is authorised straight away, with an authorisation code, and the order is paid. There are no fields for card details: it is a simulation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>3. Accounts: how a password is stored</h2>
+        <p>Customers can create an account, log in and see their orders. The most important thing is that the password is <strong>never stored</strong>. Only a <em>hash</em> is stored: the result of a calculation that cannot be undone.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/kopomart-contas.png" alt="Account log with three fictional customers, the salt and the stored hash of each one, and the event log with logins and one failed attempt">
+          <figcaption>The account log behind the scenes: for each customer there is only the <em>salt</em> and the <em>hash</em>. Below, the event log shows the accounts created, the logins and the failed attempts.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>The code</h3>
+        <p>When an account is created, a random <em>salt</em> is added to the password and a PBKDF2-SHA256 hash is computed with 150,000 rounds, using the browser’s own Web Crypto:</p>
+        <pre><code>const salt = crypto.getRandomValues(new Uint8Array(16));
+const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
+const hash = await crypto.subtle.deriveBits(
+  { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, key, 256);</code></pre>
+        <p>When logging in, the same calculation is done with the same salt and the two results are compared.</p>
+
+        <h3>Security</h3>
+        <ul>
+          <li><strong>A different salt for each account:</strong> two people with the same password end up with different hashes.</li>
+          <li><strong>Many rounds:</strong> the 150,000 rounds make trying millions of passwords slow.</li>
+          <li><strong>The same answer for everything:</strong> with an email that does not exist, the hash is still computed, and the message is always "Wrong email or password". That way nobody can find out which emails have an account.</li>
+          <li><strong>Repeated email:</strong> it is rejected, even when written in capitals.</li>
+          <li><strong>XSS:</strong> everything the customer types is escaped before it appears on the page.</li>
+        </ul>
+        <p>In a real shop, this is done on the server, not in the browser. The original KoPoMart did it on the server, in VB.NET, with <strong>BCrypt</strong>.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>4. The original and my version</h2>
+        <ul>
+          <li><strong>The original:</strong> an ASP.NET WebForms application in VB.NET (.NET Framework), with about 40 pages: catalogue, basket, checkout, accounts, password recovery, SMS sending and admin pages. Payments were real, through Easypay, and the data lived in a SQL database.</li>
+          <li><strong>My version:</strong> HTML, CSS and JavaScript, with no libraries, so it works on GitHub Pages. The server, the provider and the database are simulated in the browser, but the path is the same: order, reference, payment, notice and shipping.</li>
+          <li><strong>What I did not publish:</strong> the original code had the payment provider’s keys, the shop’s email password and bank details. None of that is in this version. The original code stays private.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>5. How I tested it</h2>
+        <ul>
+          <li>Creating an account, logging out and logging in again all work. A wrong password, a short one or one with no numbers is rejected.</li>
+          <li>A Multibanco order shows the reference to the customer and appears as "Pending" behind the scenes. After simulating the payment, it becomes "Paid" and the total received goes up.</li>
+          <li>MB WAY without a mobile number is rejected, and the number is never stored in full.</li>
+          <li>Each account only sees its own orders.</li>
+          <li>I tested on my computer (with XAMPP) and then on the site published on GitHub Pages.</li>
+        </ul>
+
+        <h3>Bugs I found</h3>
+        <p><strong>The cookie notice would not close.</strong> When clicking "Got it", the choice was saved, but the notice stayed on screen. <strong>Cause:</strong> the CSS gave it <code>display: flex</code>, which won over the <code>hidden</code> attribute the JavaScript set. <strong>Fix:</strong> a general rule, <code>[hidden] { display: none !important; }</code>.</p>
+        <p><strong>The headings lost their accents.</strong> The first font I chose had no "ç" or "õ", and "refeições" showed up with letters from another font. I swapped it for a font with the Portuguese characters.</p>
+
+        <h2 style="margin-top:48px">What I learned</h2>
+        <ul>
+          <li>How a Multibanco payment works in an online shop: reference, payment and the provider’s notice (<em>webhook</em>).</li>
+          <li>Why a password is never stored, and what the <em>salt</em> and the <em>hash</em> are for.</li>
+          <li>To remove secrets (keys, passwords, bank details) from code before publishing it.</li>
+          <li>To also test the cases that go wrong, not only the ones that work.</li>
+        </ul>
+
+        <h2 style="margin-top:48px">Tools</h2>
+        <ul class="tags" style="margin-top:8px">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Crypto</li><li>XAMPP</li><li>Git and GitHub</li><li>Visual Studio Code</li><li>AI assistant (Claude)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="wrap">© 2026 Matheus Elias de Toledo. KoPoMart é usado com autorização; este redesign não é a loja oficial.</div>
+    <div class="wrap" data-en="© 2026 Matheus Elias de Toledo. KoPoMart is used with permission; this redesign is not the official shop.">© 2026 Matheus Elias de Toledo. KoPoMart é usado com autorização; este redesign não é a loja oficial.</div>
   </footer>
 
 </body>

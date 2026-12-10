@@ -4,40 +4,40 @@
 
 <div class="cabeca-painel">
     <div>
-        <p class="sobretitulo">@Dados.Pessoas.Count pessoas · @Dados.Departamentos.Count departamentos</p>
-        <h2>Equipa</h2>
+        <p class="sobretitulo">@T($"{Dados.Pessoas.Count} pessoas · {Dados.Departamentos.Count} departamentos", $"{Dados.Pessoas.Count} people · {Dados.Departamentos.Count} departments")</p>
+        <h2>@T("Equipa", "Team")</h2>
     </div>
 </div>
 
 <div class="filtros">
     <div class="pesquisa">
-        <label for="pesquisa-equipa">Procurar</label>
-        <input id="pesquisa-equipa" type="search" placeholder="Nome, cargo ou competência (ex.: Python)"
+        <label for="pesquisa-equipa">@T("Procurar", "Search")</label>
+        <input id="pesquisa-equipa" type="search" placeholder="@T("Nome, cargo ou competência (ex.: Python)", "Name, role or skill (e.g. Python)")"
                @bind="Texto" @bind:event="oninput" autocomplete="off" />
     </div>
-    <div class="chips" role="group" aria-label="Filtrar por departamento">
-        <button type="button" class="chip" aria-pressed="@(Depto is null ? "true" : "false")" @onclick="() => Depto = null">Todos</button>
+    <div class="chips" role="group" aria-label="@T("Filtrar por departamento", "Filter by department")">
+        <button type="button" class="chip" aria-pressed="@(Depto is null ? "true" : "false")" @onclick="() => Depto = null">@T("Todos", "All")</button>
         @foreach (var d in Dados.Departamentos)
         {
             var nome = d;
             <button type="button" class="chip" aria-pressed="@(Depto == nome ? "true" : "false")" @onclick="() => Depto = nome">
-                <span class="amostra @Ajuda.ClasseDepto(Dados, nome)" aria-hidden="true"></span>@nome
+                <span class="amostra @Ajuda.ClasseDepto(Dados, nome)" aria-hidden="true"></span>@D(nome)
             </button>
         }
     </div>
     <label class="interruptor">
         <input type="checkbox" @bind="SoDisponiveis" />
-        <span>Só quem está disponível neste dia</span>
+        <span>@T("Só quem está disponível neste dia", "Only people available on this day")</span>
     </label>
 </div>
 
-<p class="resultado" role="status">@(lista.Count == 1 ? "1 pessoa" : $"{lista.Count} pessoas")</p>
+<p class="resultado" role="status">@(lista.Count == 1 ? T("1 pessoa", "1 person") : T($"{lista.Count} pessoas", $"{lista.Count} people"))</p>
 
 @if (lista.Count == 0)
 {
     <div class="vazio-grande">
-        <p>Ninguém corresponde à pesquisa.</p>
-        <button type="button" class="btn" @onclick="Limpar">Limpar filtros</button>
+        <p>@T("Ninguém corresponde à pesquisa.", "Nobody matches the search.")</p>
+        <button type="button" class="btn" @onclick="Limpar">@T("Limpar filtros", "Clear filters")</button>
     </div>
 }
 else
@@ -53,31 +53,31 @@ else
                     <Avatar Dados="Dados" Pessoa="p" />
                     <div>
                         <h3>@p.Nome</h3>
-                        <p>@p.Cargo</p>
+                        <p>@D(p.Cargo)</p>
                     </div>
                 </div>
                 @if (agora is not null)
                 {
-                    <p class="estado-pessoa fora"><span aria-hidden="true">●</span> @agora.Tipo até @Formato.DataCurta(agora.Fim)</p>
+                    <p class="estado-pessoa fora"><span aria-hidden="true">●</span> @D(agora.Tipo) @T("até", "until") @Formato.DataCurta(agora.Fim)</p>
                 }
                 else if (proxima is not null && proxima.Inicio.DayNumber - Hoje.DayNumber <= 14)
                 {
-                    <p class="estado-pessoa breve"><span aria-hidden="true">●</span> Disponível · @proxima.Tipo.ToLowerInvariant() a partir de @Formato.DataCurta(proxima.Inicio)</p>
+                    <p class="estado-pessoa breve"><span aria-hidden="true">●</span> @T("Disponível", "Available") · @D(proxima.Tipo).ToLowerInvariant() @T("a partir de", "from") @Formato.DataCurta(proxima.Inicio)</p>
                 }
                 else
                 {
-                    <p class="estado-pessoa livre"><span aria-hidden="true">●</span> Disponível</p>
+                    <p class="estado-pessoa livre"><span aria-hidden="true">●</span> @T("Disponível", "Available")</p>
                 }
                 <dl class="pessoa-dados">
-                    <div><dt>Departamento</dt><dd>@p.Departamento</dd></div>
-                    <div><dt>Onde trabalha</dt><dd>@p.Local</dd></div>
-                    <div><dt>Extensão</dt><dd class="mono">@p.Extensao</dd></div>
-                    <div><dt>Férias @Hoje.Year</dt><dd>@(saldo.Restantes) de @saldo.Direito por marcar</dd></div>
+                    <div><dt>@T("Departamento", "Department")</dt><dd>@D(p.Departamento)</dd></div>
+                    <div><dt>@T("Onde trabalha", "Works from")</dt><dd>@D(p.Local)</dd></div>
+                    <div><dt>@T("Extensão", "Extension")</dt><dd class="mono">@p.Extensao</dd></div>
+                    <div><dt>@T("Férias", "Holiday") @Hoje.Year</dt><dd>@T($"{saldo.Restantes} de {saldo.Direito} por marcar", $"{saldo.Restantes} of {saldo.Direito} left to book")</dd></div>
                 </dl>
-                <ul class="etiquetas" aria-label="Competências">
+                <ul class="etiquetas" aria-label="@T("Competências", "Skills")">
                     @foreach (var c in p.Competencias)
                     {
-                        <li class="@(Corresponde(c) ? "marcada" : "")">@c</li>
+                        <li class="@(Corresponde(c) ? "marcada" : "")">@D(c)</li>
                     }
                 </ul>
             </li>
@@ -99,13 +99,14 @@ else
             .Where(p => Depto is null || p.Departamento == Depto)
             .Where(p => !SoDisponiveis || Analise.AusenciaEm(p.Id, Hoje) is null)
             .Where(p => string.IsNullOrWhiteSpace(Texto)
-                        || Contem(p.Nome) || Contem(p.Cargo) || p.Competencias.Any(Contem))
+                        || Contem(p.Nome) || Contem(p.Cargo) || Contem(D(p.Cargo))
+                        || p.Competencias.Any(c => Contem(c) || Contem(D(c))))
             .OrderBy(p => Dados.Departamentos.IndexOf(p.Departamento))
             .ThenBy(p => p.Nome);
 
     private bool Contem(string s) => SemAcentos(s).Contains(SemAcentos(Texto.Trim()), StringComparison.OrdinalIgnoreCase);
 
-    private bool Corresponde(string competencia) => !string.IsNullOrWhiteSpace(Texto) && Contem(competencia);
+    private bool Corresponde(string competencia) => !string.IsNullOrWhiteSpace(Texto) && (Contem(competencia) || Contem(D(competencia)));
 
     // "Inês" encontra-se ao escrever "ines". Feito à mão porque o site usa globalização invariante.
     private static string SemAcentos(string s)

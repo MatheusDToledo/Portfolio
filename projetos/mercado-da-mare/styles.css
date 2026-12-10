@@ -291,3 +291,16 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
   .sd-list li { grid-template-columns: 1fr auto; }
   .sd-list li > :last-child { grid-column: 1 / -1; justify-self: start; }
 }
+
+/* Botão PT / EN (vem de ../../assets/js/idioma.js) */
+.idioma-btn {
+  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
+  border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink);
+  font: 700 14px var(--body); letter-spacing: .04em; cursor: pointer;
+}
+.idioma-btn:hover { color: var(--tomato); border-color: var(--tomato); }
+.idioma-btn:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+@media (max-width: 520px) {
+  .idioma-btn { padding: 0 10px; }
+  .idioma-btn svg { display: none; }
+}

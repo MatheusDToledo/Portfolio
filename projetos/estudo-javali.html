@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Estudo de caso: javali.pt — Matheus Elias de Toledo</title>
-  <meta name="description" content="Exercício de estudo: reprodução local do site javali.pt para aprender como um site Drupal é construído.">
+  <title data-en="Case study: javali.pt — Matheus Elias de Toledo">Estudo de caso: javali.pt — Matheus Elias de Toledo</title>
+  <meta name="description" data-en-content="Study exercise: a local rebuild of the javali.pt website to learn how a Drupal site is built." content="Exercício de estudo: reprodução local do site javali.pt para aprender como um site Drupal é construído.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/css/style.css">
+  <script src="../assets/js/idioma.js"></script>
 </head>
 <body>
 
@@ -16,15 +17,16 @@
     <div class="wrap">
       <a class="brand" href="../index.html">Matheus<span>.</span></a>
       <nav class="nav">
-        <a href="../index.html#experiencia">Experiência</a>
-        <a href="../index.html#projetos">Projetos</a>
-        <a href="../index.html#sobre">Sobre</a>
-        <a href="../index.html#contacto">Contacto</a>
+        <a href="../index.html#experiencia" data-en="Experience">Experiência</a>
+        <a href="../index.html#projetos" data-en="Projects">Projetos</a>
+        <a href="../index.html#sobre" data-en="About">Sobre</a>
+        <a href="../index.html#contacto" data-en="Contact">Contacto</a>
       </nav>
+      <span data-idioma-botao></span>
     </div>
   </header>
 
-  <main>
+  <main data-lang="pt">
     <div class="case-hero">
       <div class="wrap">
         <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
@@ -139,8 +141,123 @@
     </section>
   </main>
 
+  <main data-lang="en">
+    <div class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#projetos">← Back to projects</a>
+        <p class="eyebrow" style="margin-top:24px">Study exercise set during my internship</p>
+        <h1>How is a professional Drupal website built?</h1>
+        <p class="lead">During my 600-hour internship at JAVALI, my supervisor asked me to rebuild the company’s website locally, as an exercise, so I could study it from the inside: how the code is organised, where the styles come from and how the site adapts to phones.</p>
+
+        <ul class="facts">
+          <li><strong>23</strong><span>pages rebuilt</span></li>
+          <li><strong>~320</strong><span>files (CSS, JS, images, fonts)</span></li>
+          <li><strong>22 MB</strong><span>total size</span></li>
+          <li><strong>0</strong><span>errors when opened offline</span></li>
+        </ul>
+
+        <p class="notice"><strong>Note:</strong> the design, the texts and the brand belong to <a href="https://www.javali.pt/en" target="_blank" rel="noopener">JAVALI</a>. I copied the website <strong>only as a learning exercise, at the request of my supervisor at JAVALI</strong>, during the internship. I did not make the website, and the copy is not published online: it is for study only.</p>
+      </div>
+    </div>
+
+    <section>
+      <div class="wrap">
+        <div class="shots-2">
+          <figure class="shot">
+            <img src="../assets/img/javali-hero.png" alt="Home page of the local copy: dark background with a video, a title and the company’s figures">
+            <figcaption>Home page, running on my computer (with no internet).</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="../assets/img/javali-mobile.png" alt="The same home page on a phone screen">
+            <figcaption>The same page at phone width.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>Goal</h2>
+        <p>I did a 600-hour internship at JAVALI, from 23 March to 16 July 2026. During the internship, my supervisor gave me this exercise: understand how the company’s own website is built. It is a real website, made with Drupal 11, with a modern design and built with phones in mind.</p>
+        <p>The idea was to have the website working on my computer, with no internet, so I could open it, inspect it and change things freely.</p>
+
+        <h2 style="margin-top:48px">What I did</h2>
+        <ol>
+          <li><strong>I analysed the home page</strong> with the browser DevTools to see which files the site loads: CSS, JavaScript, images, fonts and video.</li>
+          <li><strong>I automated the copy with a Python script</strong> (<a href="mirror.py"><code>mirror.py</code></a>). The script downloads the HTML, finds every resource (<code>src</code>, <code>href</code>, <code>srcset</code>, <code>url()</code> in the CSS) and saves them, keeping the folder structure.</li>
+          <li><strong>I rewrote the paths.</strong> The original site uses absolute paths (<code>/themes/...</code>). I changed them to relative paths (<code>../themes/...</code>) so they work from any folder.</li>
+          <li><strong>I also copied the pages linked</strong> from the home page (projects, news, about us, contacts…) and linked them to each other.</li>
+          <li><strong>I tested it</strong> on a local server, at desktop and phone sizes, and checked that no file was missing.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/javali-projetos.png" alt="Projects page of the local copy, with tabs by sector and cards with images">
+          <figcaption>Projects page: tabs by sector and a grid of cards.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>What I learned</h2>
+
+        <h3>1. Drupal combines the CSS and JS files</h3>
+        <p>Instead of dozens of CSS files, the site loads only two, with names like <code>css_1MDCEZ...css</code>. Drupal joins and compresses all the styles into a single file so the page loads faster (<em>aggregation</em>).</p>
+
+        <h3>2. CSS variables for the colours</h3>
+        <p>The colours are defined once in <code>:root</code> and reused across the whole site:</p>
+        <pre><code>:root {
+  --ccColor: var(--Black, #333);
+  --ccButtonsBorderRadius: 21px;
+}</code></pre>
+        <p>That way, changing a colour means changing a single place. I used the same technique in this portfolio.</p>
+
+        <h3>3. A different logo for each screen</h3>
+        <p>The site uses the <code>&lt;picture&gt;</code> tag to show a different logo on phones and on desktop:</p>
+        <pre><code>&lt;picture&gt;
+  &lt;source media="(width &lt; 1090px)" srcset="logo_inverted.svg"&gt;
+  &lt;source media="(width &gt;= 1090px)" srcset="logo.svg"&gt;
+  &lt;img src="logo.svg" alt="JAVALI logo"&gt;
+&lt;/picture&gt;</code></pre>
+        <p>I also learned the new media query syntax, <code>(width &gt;= 1090px)</code>, which is easier to read than <code>min-width</code>.</p>
+
+        <h3>4. Images resized automatically</h3>
+        <p>The client logos are in folders such as <code>styles/clients_slideshow/</code>. Drupal creates smaller versions of the images for each place they appear (<em>image styles</em>), so it never loads images bigger than needed.</p>
+
+        <h3>5. Other details</h3>
+        <ul>
+          <li>The home page background is a looping <code>.webm</code> video, not an image.</li>
+          <li>The font is Poppins, loaded from Google Fonts.</li>
+          <li>It has a cookie banner (the <em>cookiesjsr</em> library) and uses jQuery.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap prose">
+        <h2>A problem I found</h2>
+        <p>After moving the copy to another folder, the logo stopped showing on desktop. On phones it still showed.</p>
+        <p><strong>Cause:</strong> my script looked for HTML tags with a regular expression that stopped at the first <code>&gt;</code>. But the tag <code>&lt;source media="(width &gt;= 1090px)"&gt;</code> has a <code>&gt;</code> inside the attribute. The script cut the tag in half and did not fix the logo’s path.</p>
+        <p><strong>Fix:</strong> I corrected the missing paths on every page.</p>
+        <p><strong>Lesson:</strong> parsing HTML with regular expressions is fragile. Next time I will use a real HTML <em>parser</em>, such as <code>BeautifulSoup</code> in Python.</p>
+
+        <h2 style="margin-top:48px">Next step</h2>
+        <p>Use what I learned to make a website of my own, from scratch, with a similar structure (introduction, services, project grid, footer) but with my own design and content.</p>
+
+        <h2 style="margin-top:48px">Tools</h2>
+        <ul class="tags" style="margin-top:8px">
+          <li>DevTools</li><li>Python</li><li>HTML</li><li>CSS</li><li>Local server</li><li>AI assistant (Claude)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
   <footer class="site-footer">
-    <div class="wrap">© 2026 Matheus Elias de Toledo. Site original © JAVALI, usado apenas para estudo.</div>
+    <div class="wrap" data-en="© 2026 Matheus Elias de Toledo. Original website © JAVALI, used for study only.">© 2026 Matheus Elias de Toledo. Site original © JAVALI, usado apenas para estudo.</div>
   </footer>
 
 </body>

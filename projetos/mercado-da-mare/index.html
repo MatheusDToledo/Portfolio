@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mercado da Maré — Frescos da terra e do mar</title>
-  <meta name="description" content="Mercado da Maré: peixe da lota, fruta da época, pão de forno a lenha e produtores locais. Monte o seu cesto e levante no mercado.">
+  <title data-en="Mercado da Maré — Fresh from the land and the sea">Mercado da Maré — Frescos da terra e do mar</title>
+  <meta name="description" data-en-content="Mercado da Maré: fish from the auction, seasonal fruit, wood-fired bread and local producers. Build your basket and pick it up at the market." content="Mercado da Maré: peixe da lota, fruta da época, pão de forno a lenha e produtores locais. Monte o seu cesto e levante no mercado.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="../../assets/js/idioma.js"></script>
 </head>
 <body>
 
@@ -28,19 +29,20 @@
 
 <header class="top">
   <div class="wrap top-row">
-    <a class="logo" href="#inicio" aria-label="Mercado da Maré, início">
+    <a class="logo" href="#inicio" aria-label="Mercado da Maré, início" data-en-aria-label="Mercado da Maré, home">
       <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="var(--sea)"/><path d="M6 24c4-4 8-4 12 0s8 4 12 0 6-3 6-3" stroke="var(--cream)" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="20" cy="13" r="5" fill="var(--mustard)"/></svg>
       <span>Mercado da Maré</span>
     </a>
     <p class="status" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">A verificar o horário…</span></p>
-    <nav class="menu" id="menu" aria-label="Principal">
+    <nav class="menu" id="menu" aria-label="Principal" data-en-aria-label="Main">
       <div class="menu-links" id="menu-links">
-        <a href="#bancas">Bancas</a>
-        <a href="#epoca">Da época</a>
-        <a href="#agenda">Agenda</a>
-        <a href="#visitar">Visitar</a>
+        <a href="#bancas" data-en="Stalls">Bancas</a>
+        <a href="#epoca" data-en="In season">Da época</a>
+        <a href="#agenda" data-en="Events">Agenda</a>
+        <a href="#visitar" data-en="Visit">Visitar</a>
       </div>
-      <a class="menu-cta" href="#cesto"><svg aria-hidden="true"><use href="#i-cesto"/></svg><span class="cta-label">Cesto</span> <b id="cart-count">0</b></a>
+      <span data-idioma-botao></span>
+      <a class="menu-cta" href="#cesto"><svg aria-hidden="true"><use href="#i-cesto"/></svg><span class="cta-label" data-en="Basket">Cesto</span> <b id="cart-count">0</b></a>
       <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-links" aria-label="Abrir menu"><span></span></button>
     </nav>
   </div>
@@ -51,12 +53,12 @@
   <section class="hero">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <p class="kicker">Caparica · Terça a domingo, desde as 6h</p>
-        <h1>Do mar e da terra, <em>direto</em> para a sua mesa.</h1>
-        <p class="lead">42 bancas, produtores da região e peixe que chega da lota antes de o sol nascer. Monte o seu cesto online e levante-o no mercado, sem filas.</p>
+        <p class="kicker" data-en="Caparica · Tuesday to Sunday, from 6 am">Caparica · Terça a domingo, desde as 6h</p>
+        <h1 data-en="From the sea and the land, &lt;em&gt;straight&lt;/em&gt; to your table.">Do mar e da terra, <em>direto</em> para a sua mesa.</h1>
+        <p class="lead" data-en="42 stalls, local producers and fish that arrives from the auction before sunrise. Build your basket online and pick it up at the market, with no queues.">42 bancas, produtores da região e peixe que chega da lota antes de o sol nascer. Monte o seu cesto online e levante-o no mercado, sem filas.</p>
         <div class="hero-btns">
-          <a class="btn btn-main" href="#cesto">Montar o meu cesto</a>
-          <a class="btn btn-ghost" href="#bancas">Conhecer as bancas</a>
+          <a class="btn btn-main" href="#cesto" data-en="Build my basket">Montar o meu cesto</a>
+          <a class="btn btn-ghost" href="#bancas" data-en="Meet the stalls">Conhecer as bancas</a>
         </div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -71,7 +73,7 @@
         <svg class="stamp" viewBox="0 0 200 200">
           <defs><path id="circle" d="M100 100m-74 0a74 74 0 1 1 148 0a74 74 0 1 1-148 0"/></defs>
           <circle cx="100" cy="100" r="96" fill="var(--tomato)"/>
-          <g class="ring"><text><textPath href="#circle" textLength="460" lengthAdjust="spacing">frescos todos os dias · desde 1952 ·</textPath></text></g>
+          <g class="ring"><text><textPath href="#circle" textLength="460" lengthAdjust="spacing" data-en="fresh every day · since 1952 ·">frescos todos os dias · desde 1952 ·</textPath></text></g>
           <text class="stamp-mid" x="100" y="112" text-anchor="middle">70+</text>
         </svg>
       </div>
@@ -79,37 +81,37 @@
   </section>
 
   <!-- ===== Preços de hoje (fita a correr) ===== -->
-  <div class="ticker" aria-label="Preços de hoje">
+  <div class="ticker" aria-label="Preços de hoje" data-en-aria-label="Today’s prices">
     <div class="ticker-track" id="ticker"></div>
   </div>
 
   <!-- ===== Números ===== -->
-  <section class="numbers wrap" aria-label="O mercado em números">
-    <div><strong>42</strong><span>bancas</span></div>
-    <div><strong>70+</strong><span>anos de mercado</span></div>
-    <div><strong>6h</strong><span>abrimos as portas</span></div>
-    <div><strong>100%</strong><span>produtores da região</span></div>
+  <section class="numbers wrap" aria-label="O mercado em números" data-en-aria-label="The market in numbers">
+    <div><strong>42</strong><span data-en="stalls">bancas</span></div>
+    <div><strong>70+</strong><span data-en="years of market">anos de mercado</span></div>
+    <div><strong>6h</strong><span data-en="we open the doors">abrimos as portas</span></div>
+    <div><strong>100%</strong><span data-en="local producers">produtores da região</span></div>
   </section>
 
   <!-- ===== Bancas ===== -->
   <section id="bancas" class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">As nossas bancas</p>
-        <h2>Gente que conhece o que vende.</h2>
+        <p class="kicker" data-en="Our stalls">As nossas bancas</p>
+        <h2 data-en="People who know what they sell.">Gente que conhece o que vende.</h2>
       </div>
-      <div class="chips" role="group" aria-label="Filtrar bancas">
-        <button class="chip is-on" type="button" aria-pressed="true" data-filter="todas">Todas</button>
-        <button class="chip" type="button" aria-pressed="false" data-filter="peixe">Peixe e marisco</button>
-        <button class="chip" type="button" aria-pressed="false" data-filter="fruta">Fruta e legumes</button>
-        <button class="chip" type="button" aria-pressed="false" data-filter="talho">Talho</button>
-        <button class="chip" type="button" aria-pressed="false" data-filter="padaria">Padaria</button>
-        <button class="chip" type="button" aria-pressed="false" data-filter="queijos">Queijos e enchidos</button>
-        <button class="chip" type="button" aria-pressed="false" data-filter="flores">Flores</button>
+      <div class="chips" role="group" aria-label="Filtrar bancas" data-en-aria-label="Filter stalls">
+        <button class="chip is-on" type="button" aria-pressed="true" data-filter="todas" data-en="All">Todas</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="peixe" data-en="Fish and seafood">Peixe e marisco</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="fruta" data-en="Fruit and vegetables">Fruta e legumes</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="talho" data-en="Butcher">Talho</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="padaria" data-en="Bakery">Padaria</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="queijos" data-en="Cheese and cured meats">Queijos e enchidos</button>
+        <button class="chip" type="button" aria-pressed="false" data-filter="flores" data-en="Flowers">Flores</button>
       </div>
       <figure class="floor">
-        <figcaption><strong>Planta do mercado</strong> <span class="muted">· passe o rato ou toque numa banca</span></figcaption>
-        <div class="floor-scroll"><svg class="floor-map" id="floor-map" viewBox="0 0 760 305" role="group" aria-label="Planta do mercado com as bancas"></svg></div>
+        <figcaption data-en="&lt;strong&gt;Market floor plan&lt;/strong&gt; &lt;span class=&quot;muted&quot;&gt;· hover over or tap a stall&lt;/span&gt;"><strong>Planta do mercado</strong> <span class="muted">· passe o rato ou toque numa banca</span></figcaption>
+        <div class="floor-scroll"><svg class="floor-map" id="floor-map" viewBox="0 0 760 305" role="group" aria-label="Planta do mercado com as bancas" data-en-aria-label="Market floor plan with the stalls"></svg></div>
       </figure>
       <div class="stalls" id="stalls"></div>
     </div>
@@ -119,10 +121,10 @@
   <section id="epoca" class="section season">
     <div class="wrap season-grid">
       <div>
-        <p class="kicker">Calendário da época</p>
+        <p class="kicker" data-en="Seasonal calendar">Calendário da época</p>
         <h2 id="season-title">Este mês está no ponto:</h2>
-        <p class="muted">Comprar na época é mais saboroso, mais barato e ajuda os produtores daqui. Escolha um mês para ver o que há.</p>
-        <div class="months" id="months" role="group" aria-label="Escolher mês"></div>
+        <p class="muted" data-en="Buying in season is tastier, cheaper and helps the local producers. Pick a month to see what’s available.">Comprar na época é mais saboroso, mais barato e ajuda os produtores daqui. Escolha um mês para ver o que há.</p>
+        <div class="months" id="months" role="group" aria-label="Escolher mês" data-en-aria-label="Choose a month"></div>
       </div>
       <ul class="season-list" id="season-list"></ul>
     </div>
@@ -132,32 +134,32 @@
   <section id="cesto" class="section">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Encomenda para levantar</p>
-        <h2>Monte o seu cesto. Nós preparamos.</h2>
+        <p class="kicker" data-en="Order for pick-up">Encomenda para levantar</p>
+        <h2 data-en="Build your basket. We’ll get it ready.">Monte o seu cesto. Nós preparamos.</h2>
       </div>
       <div class="cart-grid">
         <ul class="products" id="products"></ul>
         <aside class="summary" aria-labelledby="sum-title">
-          <h3 id="sum-title"><svg aria-hidden="true"><use href="#i-cesto"/></svg>O seu cesto</h3>
+          <h3 id="sum-title"><svg aria-hidden="true"><use href="#i-cesto"/></svg><span data-en="Your basket">O seu cesto</span></h3>
           <ul class="sum-lines" id="sum-lines"><li class="muted">Ainda está vazio. Junte produtos à esquerda.</li></ul>
-          <p class="sum-total">Total estimado <strong id="total">0,00 €</strong></p>
-          <p class="tiny muted">Produtos ao quilo são pesados na hora: o valor final pode variar ligeiramente.</p>
+          <p class="sum-total"><span data-en="Estimated total">Total estimado</span> <strong id="total">0,00 €</strong></p>
+          <p class="tiny muted" data-en="Products sold by the kilo are weighed on the spot: the final amount may vary slightly.">Produtos ao quilo são pesados na hora: o valor final pode variar ligeiramente.</p>
           <form id="order" novalidate>
-            <label>Nome<input name="nome" autocomplete="name" required></label>
-            <label>Telemóvel<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required pattern="9[1236][0-9]{7}" placeholder="9XX XXX XXX"></label>
-            <label>Quando levanta?
+            <label><span data-en="Name">Nome</span><input name="nome" autocomplete="name" required></label>
+            <label><span data-en="Mobile">Telemóvel</span><input name="tel" type="tel" inputmode="tel" autocomplete="tel" required pattern="9[1236][0-9]{7}" placeholder="9XX XXX XXX"></label>
+            <label><span data-en="When will you pick it up?">Quando levanta?</span>
               <select name="hora" id="slots" required>
                 <option value="">Escolher horário</option>
               </select>
             </label>
             <p class="form-error" id="form-error" role="alert"></p>
-            <button class="btn btn-main btn-block" type="submit">Enviar encomenda</button>
+            <button class="btn btn-main btn-block" type="submit" data-en="Send order">Enviar encomenda</button>
           </form>
           <div class="done" id="done" hidden>
-            <p class="done-num">Encomenda <strong id="order-num"></strong></p>
-            <p>Obrigado! O seu cesto fica pronto na <strong>Banca de Levantamentos</strong> à entrada do mercado.</p>
-            <p class="tiny muted" id="demo-note" hidden>Demonstração: aqui no GitHub Pages a encomenda não é gravada. Com PHP + MySQL (pasta <code>api/</code>) fica guardada numa base de dados.</p>
-            <button class="btn btn-ghost btn-block" id="new-order" type="button">Fazer nova encomenda</button>
+            <p class="done-num"><span data-en="Order">Encomenda</span> <strong id="order-num"></strong></p>
+            <p data-en="Thank you! Your basket will be ready at the &lt;strong&gt;Pick-up Stall&lt;/strong&gt; at the market entrance.">Obrigado! O seu cesto fica pronto na <strong>Banca de Levantamentos</strong> à entrada do mercado.</p>
+            <p class="tiny muted" id="demo-note" hidden data-en="Demo: here on GitHub Pages the order is not saved. With PHP + MySQL (the &lt;code&gt;api/&lt;/code&gt; folder) it is stored in a database.">Demonstração: aqui no GitHub Pages a encomenda não é gravada. Com PHP + MySQL (pasta <code>api/</code>) fica guardada numa base de dados.</p>
+            <button class="btn btn-ghost btn-block" id="new-order" type="button" data-en="Place a new order">Fazer nova encomenda</button>
           </div>
         </aside>
       </div>
@@ -168,24 +170,24 @@
   <section id="agenda" class="section agenda">
     <div class="wrap">
       <div class="section-head">
-        <p class="kicker">Agenda</p>
-        <h2>O mercado também é ponto de encontro.</h2>
+        <p class="kicker" data-en="Events">Agenda</p>
+        <h2 data-en="The market is also a meeting place.">O mercado também é ponto de encontro.</h2>
       </div>
       <div class="events">
         <article class="event">
-          <p class="event-date"><span>Sáb</span>9h30</p>
-          <h3>Showcooking do peixe do dia</h3>
-          <p>Um chef da zona cozinha ao vivo com o que chegou da lota. Prova grátis.</p>
+          <p class="event-date" data-en="&lt;span&gt;Sat&lt;/span&gt;9:30"><span>Sáb</span>9h30</p>
+          <h3 data-en="Catch-of-the-day cooking show">Showcooking do peixe do dia</h3>
+          <p data-en="A local chef cooks live with whatever came from the auction. Free tasting.">Um chef da zona cozinha ao vivo com o que chegou da lota. Prova grátis.</p>
         </article>
         <article class="event">
-          <p class="event-date"><span>Dom</span>10h</p>
-          <h3>Manhã das flores</h3>
-          <p>Bancas de viveiristas da região e oficina de arranjos para crianças.</p>
+          <p class="event-date" data-en="&lt;span&gt;Sun&lt;/span&gt;10:00"><span>Dom</span>10h</p>
+          <h3 data-en="Flower morning">Manhã das flores</h3>
+          <p data-en="Stalls from local nurseries and a flower-arranging workshop for children.">Bancas de viveiristas da região e oficina de arranjos para crianças.</p>
         </article>
         <article class="event">
-          <p class="event-date"><span>1.º sáb</span>11h</p>
-          <h3>Música no mercado</h3>
-          <p>Concerto acústico entre as bancas, no primeiro sábado de cada mês.</p>
+          <p class="event-date" data-en="&lt;span&gt;1st Sat&lt;/span&gt;11:00"><span>1.º sáb</span>11h</p>
+          <h3 data-en="Music at the market">Música no mercado</h3>
+          <p data-en="An acoustic concert among the stalls, on the first Saturday of every month.">Concerto acústico entre as bancas, no primeiro sábado de cada mês.</p>
         </article>
       </div>
     </div>
@@ -195,20 +197,20 @@
   <section id="visitar" class="section">
     <div class="wrap visit-grid">
       <div>
-        <p class="kicker">Visitar</p>
-        <h2>Venha cedo. O melhor peixe não espera.</h2>
-        <p class="muted">Largo do Mercado, Caparica<br>Estacionamento gratuito até às 14h · Paragem de autocarro à porta</p>
+        <p class="kicker" data-en="Visit">Visitar</p>
+        <h2 data-en="Come early. The best fish doesn’t wait.">Venha cedo. O melhor peixe não espera.</h2>
+        <p class="muted" data-en="Largo do Mercado, Caparica&lt;br&gt;Free parking until 2 pm · Bus stop at the door">Largo do Mercado, Caparica<br>Estacionamento gratuito até às 14h · Paragem de autocarro à porta</p>
       </div>
       <table class="hours" id="hours">
-        <caption>Horário</caption>
+        <caption data-en="Opening hours">Horário</caption>
         <tbody>
-          <tr data-day="2"><th scope="row">Terça</th><td>6h – 14h</td></tr>
-          <tr data-day="3"><th scope="row">Quarta</th><td>6h – 14h</td></tr>
-          <tr data-day="4"><th scope="row">Quinta</th><td>6h – 14h</td></tr>
-          <tr data-day="5"><th scope="row">Sexta</th><td>6h – 14h</td></tr>
-          <tr data-day="6"><th scope="row">Sábado</th><td>6h – 14h</td></tr>
-          <tr data-day="0"><th scope="row">Domingo</th><td>7h – 13h</td></tr>
-          <tr data-day="1"><th scope="row">Segunda</th><td>Fechado</td></tr>
+          <tr data-day="2"><th scope="row" data-en="Tuesday">Terça</th><td>6h – 14h</td></tr>
+          <tr data-day="3"><th scope="row" data-en="Wednesday">Quarta</th><td>6h – 14h</td></tr>
+          <tr data-day="4"><th scope="row" data-en="Thursday">Quinta</th><td>6h – 14h</td></tr>
+          <tr data-day="5"><th scope="row" data-en="Friday">Sexta</th><td>6h – 14h</td></tr>
+          <tr data-day="6"><th scope="row" data-en="Saturday">Sábado</th><td>6h – 14h</td></tr>
+          <tr data-day="0"><th scope="row" data-en="Sunday">Domingo</th><td>7h – 13h</td></tr>
+          <tr data-day="1"><th scope="row" data-en="Monday">Segunda</th><td data-en="Closed">Fechado</td></tr>
         </tbody>
       </table>
     </div>
@@ -216,15 +218,15 @@
 
   <!-- Janela com os produtos de cada banca (abre ao clicar numa banca) -->
   <dialog class="stall-dialog" id="stall-dialog" aria-labelledby="sd-title">
-    <button class="sd-close" type="button" id="sd-close" aria-label="Fechar">×</button>
+    <button class="sd-close" type="button" id="sd-close" aria-label="Fechar" data-en-aria-label="Close">×</button>
     <div id="sd-body"></div>
   </dialog>
 </main>
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <p><strong>Mercado da Maré</strong> · Projeto fictício criado para portfólio.</p>
-    <p>Projeto de portfólio de <a href="../../index.html">Matheus Elias de Toledo</a> · <span id="year"></span></p>
+    <p data-en="&lt;strong&gt;Mercado da Maré&lt;/strong&gt; · A fictional project made for a portfolio."><strong>Mercado da Maré</strong> · Projeto fictício criado para portfólio.</p>
+    <p><span data-en="Portfolio project by">Projeto de portfólio de</span> <a href="../../index.html">Matheus Elias de Toledo</a> · <span id="year"></span></p>
   </div>
 </footer>
 

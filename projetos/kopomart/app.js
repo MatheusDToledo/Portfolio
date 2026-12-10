@@ -181,7 +181,17 @@ const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&
 const byId = (id) => PRODUTOS.find((p) => p.id === id);
 const horas = (h) => `${Math.floor(h)}h${h % 1 ? String(Math.round((h % 1) * 60)).padStart(2, "0") : ""}`;
 
-let lang = store.get("kopo-lang", "pt");
+// A língua é partilhada com o resto do portfólio (chave "idioma", ver assets/js/idioma.js).
+// ?lang=en no endereço também funciona.
+const lerLingua = () => {
+  const m = /[?&]lang=(pt|en)/.exec(location.search);
+  if (m) return m[1];
+  try { const l = localStorage.getItem("idioma"); if (l === "pt" || l === "en") return l; } catch { /* sem armazenamento */ }
+  return store.get("kopo-lang", "pt");
+};
+const gravarLingua = (l) => { store.set("kopo-lang", l); try { localStorage.setItem("idioma", l); } catch { /* sem armazenamento */ } };
+let lang = lerLingua();
+gravarLingua(lang);
 let cart = store.get("kopo-cesto", {});
 let estado = { cat: "todas", q: "", sort: "pop" };
 const t = (k, ...a) => { const v = T[lang][k]; return typeof v === "function" ? v(...a) : v; };
@@ -208,7 +218,7 @@ function applyLang() {
   renderCats(); renderGrid(); renderCart(); renderRecipe(); renderHours(); renderAccount();
 }
 function initLang() {
-  $$(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("kopo-lang", lang); applyLang(); }));
+  $$(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; gravarLingua(lang); applyLang(); }));
 }
 
 // ---------- Banner rotativo ----------

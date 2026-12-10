@@ -16,6 +16,9 @@ public sealed class PainelDados
     public List<Feriado> Feriados { get; set; } = [];
     public List<Aviso> Avisos { get; set; } = [];
     public List<HorasMes> HorasPorMes { get; set; } = [];
+
+    /// <summary>Textos dos dados em inglês: português → inglês (de dados/traducoes.csv).</summary>
+    public Dictionary<string, string> Traducoes { get; set; } = [];
 }
 
 public sealed class Empresa

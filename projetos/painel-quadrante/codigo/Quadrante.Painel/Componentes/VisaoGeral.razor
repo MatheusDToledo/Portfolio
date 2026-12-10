@@ -14,55 +14,55 @@
 <div class="cabeca-painel">
     <div>
         <p class="sobretitulo">@Formato.DataLonga(Hoje)</p>
-        <h2>Visão geral</h2>
+        <h2>@T("Visão geral", "Overview")</h2>
     </div>
     @if (!diaUtil)
     {
-        <p class="etiqueta-dia">@(feriadoHoje is not null ? $"Feriado: {feriadoHoje.Nome}" : "Fim de semana")</p>
+        <p class="etiqueta-dia">@(feriadoHoje is not null ? T($"Feriado: {feriadoHoje.Nome}", $"Public holiday: {D(feriadoHoje.Nome)}") : T("Fim de semana", "Weekend"))</p>
     }
 </div>
 
 <ul class="kpis">
     <li class="kpi">
-        <span class="kpi-nome">Pessoas disponíveis</span>
+        <span class="kpi-nome">@T("Pessoas disponíveis", "People available")</span>
         @if (diaUtil)
         {
-            <strong class="kpi-valor">@(Dados.Pessoas.Count - fora.Count)<small> de @Dados.Pessoas.Count</small></strong>
-            <span class="kpi-nota">@(fora.Count == 0 ? "Está toda a gente" : $"{fora.Count} fora hoje")</span>
+            <strong class="kpi-valor">@(Dados.Pessoas.Count - fora.Count)<small> @T("de", "of") @Dados.Pessoas.Count</small></strong>
+            <span class="kpi-nota">@(fora.Count == 0 ? T("Está toda a gente", "Everyone is in") : T($"{fora.Count} fora hoje", $"{fora.Count} away today"))</span>
         }
         else
         {
             <strong class="kpi-valor">—</strong>
-            <span class="kpi-nota">Hoje não é dia útil</span>
+            <span class="kpi-nota">@T("Hoje não é dia útil", "Today is not a working day")</span>
         }
     </li>
     <li class="kpi">
-        <span class="kpi-nome">Projetos ativos</span>
+        <span class="kpi-nome">@T("Projetos ativos", "Active projects")</span>
         <strong class="kpi-valor">@ativos</strong>
-        <span class="kpi-nota">de @Dados.Projetos.Count no total</span>
+        <span class="kpi-nota">@T($"de {Dados.Projetos.Count} no total", $"of {Dados.Projetos.Count} in total")</span>
     </li>
     <li class="kpi">
-        <span class="kpi-nome">Horas em @Formato.Meses[Hoje.Month - 1]</span>
+        <span class="kpi-nome">@T("Horas em", "Hours in") @Formato.Meses[Hoje.Month - 1]</span>
         <strong class="kpi-valor">@(horasMes is { } h ? Formato.Numero(h) : "—")</strong>
-        <span class="kpi-nota">@(horasMes is null ? "Ainda sem registos" : "registadas pela equipa")</span>
+        <span class="kpi-nota">@(horasMes is null ? T("Ainda sem registos", "Nothing logged yet") : T("registadas pela equipa", "logged by the team"))</span>
     </li>
     <li class="kpi @(emRisco > 0 ? "kpi-alerta" : "")">
-        <span class="kpi-nome">Projetos em risco</span>
+        <span class="kpi-nome">@T("Projetos em risco", "Projects at risk")</span>
         <strong class="kpi-valor">@if (emRisco > 0) { <span class="icone-nivel" aria-hidden="true">▲</span> }@emRisco</strong>
-        <button type="button" class="kpi-link" @onclick='() => IrPara.InvokeAsync("projetos")'>Ver os projetos →</button>
+        <button type="button" class="kpi-link" @onclick='() => IrPara.InvokeAsync("projetos")'>@T("Ver os projetos →", "See the projects →")</button>
     </li>
 </ul>
 
 <div class="grelha-geral">
     <article class="cartao cartao-fora">
-        <h3>Fora hoje</h3>
+        <h3>@T("Fora hoje", "Away today")</h3>
         @if (!diaUtil)
         {
-            <p class="vazio">Hoje não é dia útil.</p>
+            <p class="vazio">@T("Hoje não é dia útil.", "Today is not a working day.")</p>
         }
         else if (fora.Count == 0)
         {
-            <p class="vazio">Ninguém está fora hoje.</p>
+            <p class="vazio">@T("Ninguém está fora hoje.", "Nobody is away today.")</p>
         }
         else
         {
@@ -73,9 +73,9 @@
                         <Avatar Dados="Dados" Pessoa="p" />
                         <div>
                             <strong>@p.Nome</strong>
-                            <span>@a.Tipo@(string.IsNullOrEmpty(a.Nota) ? "" : $": {a.Nota}")</span>
+                            <span>@D(a.Tipo)@(string.IsNullOrEmpty(a.Nota) ? "" : $": {D(a.Nota)}")</span>
                         </div>
-                        <span class="volta">Volta a @Formato.DataCurta(Regresso(a.Fim))</span>
+                        <span class="volta">@T("Volta a", "Back on") @Formato.DataCurta(Regresso(a.Fim))</span>
                     </li>
                 }
             </ul>
@@ -83,10 +83,10 @@
     </article>
 
     <article class="cartao">
-        <h3>Próximas entregas</h3>
+        <h3>@T("Próximas entregas", "Upcoming deadlines")</h3>
         @if (entregas.Count == 0)
         {
-            <p class="vazio">Não há entregas marcadas.</p>
+            <p class="vazio">@T("Não há entregas marcadas.", "No deadlines scheduled.")</p>
         }
         else
         {
@@ -100,8 +100,8 @@
                             <span>@Formato.MesesCurtos[p.Entrega.Month - 1]</span>
                         </div>
                         <div>
-                            <strong>@p.Nome</strong>
-                            <span>@p.Cliente · @Formato.Relativa(p.Entrega, Hoje)</span>
+                            <strong>@D(p.Nome)</strong>
+                            <span>@D(p.Cliente) · @Formato.Relativa(p.Entrega, Hoje)</span>
                         </div>
                         <span class="nivel @Ajuda.ClasseNivel(e.Nivel)"><span aria-hidden="true">@Ajuda.IconeNivel(e.Nivel)</span> @Ajuda.NomeNivel(e.Nivel)</span>
                     </li>
@@ -113,27 +113,27 @@
 
     <div class="coluna-lado">
         <article class="cartao cartao-feriado">
-            <h3>Próximo feriado</h3>
+            <h3>@T("Próximo feriado", "Next public holiday")</h3>
             @if (proximoFeriado is null)
             {
-                <p class="vazio">Sem feriados nos dados.</p>
+                <p class="vazio">@T("Sem feriados nos dados.", "No public holidays in the data.")</p>
             }
             else
             {
                 <p class="feriado-data">@Formato.DataCurta(proximoFeriado.Data)</p>
-                <p><strong>@proximoFeriado.Nome</strong><br />
-                    <span>@Formato.DiasSemana[(int)proximoFeriado.Data.DayOfWeek] · @Formato.Relativa(proximoFeriado.Data, Hoje)@(proximoFeriado.Tipo == "Empresa" ? " · dado pela empresa" : "")</span></p>
+                <p><strong>@D(proximoFeriado.Nome)</strong><br />
+                    <span>@Formato.DiasSemana[(int)proximoFeriado.Data.DayOfWeek] · @Formato.Relativa(proximoFeriado.Data, Hoje)@(proximoFeriado.Tipo == "Empresa" ? T(" · dado pela empresa", " · given by the company") : "")</span></p>
             }
         </article>
         <article class="cartao">
-            <h3>Avisos</h3>
+            <h3>@T("Avisos", "Notices")</h3>
             <ul class="lista-avisos">
                 @foreach (var a in Dados.Avisos.Where(a => a.Data <= Hoje).Take(3))
                 {
                     <li>
                         <time datetime="@a.Data.ToString("yyyy-MM-dd")">@Formato.Data(a.Data)</time>
-                        <strong>@a.Titulo</strong>
-                        <p>@a.Texto</p>
+                        <strong>@D(a.Titulo)</strong>
+                        <p>@D(a.Texto)</p>
                     </li>
                 }
             </ul>
@@ -141,8 +141,8 @@
     </div>
 
     <article class="cartao cartao-largo">
-        <h3>Horas registadas por departamento</h3>
-        <p class="cartao-sub">Últimos 6 meses até @Formato.MesLongo(mes). Somadas pelo script em Python a partir das folhas de horas.</p>
+        <h3>@T("Horas registadas por departamento", "Hours logged by department")</h3>
+        <p class="cartao-sub">@T($"Últimos 6 meses até {Formato.MesLongo(mes)}. Somadas pelo script em Python a partir das folhas de horas.", $"Last 6 months up to {Formato.MesLongo(mes)}. Added up by the Python script from the timesheets.")</p>
         <GraficoHoras Dados="Dados" Meses="Analise.UltimosMeses(Hoje, 6)" />
     </article>
 

@@ -8,29 +8,29 @@
 
 <div class="cabeca-painel">
     <div>
-        <p class="sobretitulo">Férias, formações e eventos</p>
-        <h2>Ausências</h2>
+        <p class="sobretitulo">@T("Férias, formações e eventos", "Holidays, training and events")</p>
+        <h2>@T("Ausências", "Absences")</h2>
     </div>
 </div>
 
 <div class="grelha-ausencias">
     <article class="cartao calendario-cartao">
         <div class="cal-cabeca">
-            <button type="button" class="btn-icone" @onclick="() => Mudar(-1)" aria-label="Mês anterior">‹</button>
+            <button type="button" class="btn-icone" @onclick="() => Mudar(-1)" aria-label="@T("Mês anterior", "Previous month")">‹</button>
             <h3 aria-live="polite">@Formato.Meses[MesVisto.Month - 1] @MesVisto.Year</h3>
-            <button type="button" class="btn-icone" @onclick="() => Mudar(1)" aria-label="Mês seguinte">›</button>
+            <button type="button" class="btn-icone" @onclick="() => Mudar(1)" aria-label="@T("Mês seguinte", "Next month")">›</button>
         </div>
 
-        <ul class="legenda legenda-tipos" aria-label="Legenda">
-            <li><span class="chip-tipo tipo-ferias" aria-hidden="true">AB</span>Férias</li>
-            <li><span class="chip-tipo tipo-formacao" aria-hidden="true">AB</span>Formação</li>
-            <li><span class="chip-tipo tipo-evento" aria-hidden="true">AB</span>Evento</li>
-            <li><span class="dia-feriado-amostra" aria-hidden="true"></span>Feriado</li>
+        <ul class="legenda legenda-tipos" aria-label="@T("Legenda", "Legend")">
+            <li><span class="chip-tipo tipo-ferias" aria-hidden="true">AB</span>@T("Férias", "Holiday")</li>
+            <li><span class="chip-tipo tipo-formacao" aria-hidden="true">AB</span>@T("Formação", "Training")</li>
+            <li><span class="chip-tipo tipo-evento" aria-hidden="true">AB</span>@T("Evento", "Event")</li>
+            <li><span class="dia-feriado-amostra" aria-hidden="true"></span>@T("Feriado", "Public holiday")</li>
         </ul>
 
         <div class="calendario">
             <div class="cal-semana cal-nomes" aria-hidden="true">
-                @foreach (var n in new[] { "seg", "ter", "qua", "qui", "sex", "sáb", "dom" })
+                @foreach (var n in new[] { 1, 2, 3, 4, 5, 6, 0 }.Select(i => Formato.DiasCurtos[i]))
                 {
                     <span>@n</span>
                 }
@@ -56,7 +56,7 @@
                                     <span class="cal-num">@dia.Day</span>
                                     @if (feriado is not null)
                                     {
-                                        <span class="cal-feriado">@feriado.Nome</span>
+                                        <span class="cal-feriado">@D(feriado.Nome)</span>
                                     }
                                     @if (util && fora.Count > 0)
                                     {
@@ -84,15 +84,15 @@
             <h4>@Formato.DataLonga(DiaEscolhido)</h4>
             @if (feriadoEscolhido is not null)
             {
-                <p class="vazio">Feriado: @feriadoEscolhido.Nome.</p>
+                <p class="vazio">@T("Feriado:", "Public holiday:") @D(feriadoEscolhido.Nome).</p>
             }
             else if (Calendario.FimDeSemana(DiaEscolhido))
             {
-                <p class="vazio">Fim de semana.</p>
+                <p class="vazio">@T("Fim de semana.", "Weekend.")</p>
             }
             else if (foraNoDia.Count == 0)
             {
-                <p class="vazio">Toda a equipa está disponível.</p>
+                <p class="vazio">@T("Toda a equipa está disponível.", "The whole team is available.")</p>
             }
             else
             {
@@ -101,7 +101,7 @@
                     {
                         <li>
                             <Avatar Dados="Dados" Pessoa="p" Pequeno="true" />
-                            <div><strong>@p.Nome</strong><span>@a.Tipo · @Formato.DataCurta(a.Inicio) a @Formato.DataCurta(a.Fim)</span></div>
+                            <div><strong>@p.Nome</strong><span>@D(a.Tipo) · @Formato.DataCurta(a.Inicio) @T("a", "to") @Formato.DataCurta(a.Fim)</span></div>
                         </li>
                     }
                 </ul>
@@ -110,16 +110,16 @@
     </article>
 
     <article class="cartao simulador">
-        <h3>Simular um pedido de férias</h3>
-        <p class="cartao-sub">Conta os dias úteis (sem fins de semana nem feriados), mostra o saldo e avisa se alguém do mesmo departamento também está fora. <strong>Nada é enviado.</strong></p>
+        <h3>@T("Simular um pedido de férias", "Simulate a holiday request")</h3>
+        <p class="cartao-sub">@T("Conta os dias úteis (sem fins de semana nem feriados), mostra o saldo e avisa se alguém do mesmo departamento também está fora.", "Counts the working days (no weekends or public holidays), shows the balance and warns if someone from the same department is also away.") <strong>@T("Nada é enviado.", "Nothing is sent.")</strong></p>
 
         <form @onsubmit="Verificar" @onsubmit:preventDefault>
             <div class="campo">
-                <label for="sim-pessoa">Pessoa</label>
+                <label for="sim-pessoa">@T("Pessoa", "Person")</label>
                 <select id="sim-pessoa" @bind="PedidoPessoa" @bind:after="Verificar">
                     @foreach (var grupo in Dados.Pessoas.GroupBy(p => p.Departamento).OrderBy(g => Dados.Departamentos.IndexOf(g.Key)))
                     {
-                        <optgroup label="@grupo.Key">
+                        <optgroup label="@D(grupo.Key)">
                             @foreach (var p in grupo.OrderBy(p => p.Nome))
                             {
                                 <option value="@p.Id">@p.Nome</option>
@@ -130,27 +130,27 @@
             </div>
             <div class="campos-lado">
                 <div class="campo">
-                    <label for="sim-inicio">Primeiro dia</label>
+                    <label for="sim-inicio">@T("Primeiro dia", "First day")</label>
                     <input id="sim-inicio" type="date" @bind="PedidoInicio" @bind:after="Verificar" />
                 </div>
                 <div class="campo">
-                    <label for="sim-fim">Último dia</label>
+                    <label for="sim-fim">@T("Último dia", "Last day")</label>
                     <input id="sim-fim" type="date" @bind="PedidoFim" @bind:after="Verificar" />
                 </div>
             </div>
-            <p class="dica-form">O resultado atualiza-se sozinho quando mudas a pessoa ou as datas.</p>
+            <p class="dica-form">@T("O resultado atualiza-se sozinho quando mudas a pessoa ou as datas.", "The result updates on its own when you change the person or the dates.")</p>
         </form>
 
         <div class="resultado-pedido" aria-live="polite">
             @if (Resultado is { } r)
             {
                 <div class="res-numeros">
-                    <div><span>Dias úteis</span><strong>@r.DiasUteis</strong></div>
-                    <div><span>Por marcar em @PedidoInicio.Year</span><strong>@r.SaldoAntes.Restantes <small>→</small> @r.RestantesDepois</strong></div>
+                    <div><span>@T("Dias úteis", "Working days")</span><strong>@r.DiasUteis</strong></div>
+                    <div><span>@T("Por marcar em", "Left to book in") @PedidoInicio.Year</span><strong>@r.SaldoAntes.Restantes <small>→</small> @r.RestantesDepois</strong></div>
                 </div>
                 @if (r.Possivel && r.Alertas.Count == 0 && r.Conflitos.Count == 0)
                 {
-                    <p class="msg msg-ok"><span aria-hidden="true">✓</span> Pode pedir. Ninguém do departamento está fora nesses dias.</p>
+                    <p class="msg msg-ok"><span aria-hidden="true">✓</span> @T("Pode pedir. Ninguém do departamento está fora nesses dias.", "You can request it. Nobody from the department is away on those days.")</p>
                 }
                 @foreach (var e in r.Erros)
                 {
@@ -162,13 +162,13 @@
                 }
                 @if (r.Conflitos.Count > 0)
                 {
-                    <p class="msg msg-alerta"><span aria-hidden="true">!</span> Também estão fora, do mesmo departamento:</p>
+                    <p class="msg msg-alerta"><span aria-hidden="true">!</span> @T("Também estão fora, do mesmo departamento:", "Also away, from the same department:")</p>
                     <ul class="lista-pessoas compacta">
                         @foreach (var c in r.Conflitos)
                         {
                             <li>
                                 <Avatar Dados="Dados" Pessoa="c.Colega" Pequeno="true" />
-                                <div><strong>@c.Colega.Nome</strong><span>@c.Ausencia.Tipo · @Formato.DataCurta(c.Ausencia.Inicio) a @Formato.DataCurta(c.Ausencia.Fim)</span></div>
+                                <div><strong>@c.Colega.Nome</strong><span>@D(c.Ausencia.Tipo) · @Formato.DataCurta(c.Ausencia.Inicio) @T("a", "to") @Formato.DataCurta(c.Ausencia.Fim)</span></div>
                             </li>
                         }
                     </ul>
@@ -218,14 +218,14 @@
 
     private static string RotuloDia(DateOnly dia, Feriado? feriado, int fora)
     {
-        var texto = $"{dia.Day} de {Formato.Meses[dia.Month - 1]}, {Formato.DiasSemana[(int)dia.DayOfWeek]}";
-        if (feriado is not null) return $"{texto}, feriado: {feriado.Nome}";
+        var texto = $"{Formato.DiaEMes(dia)}, {Formato.DiasSemana[(int)dia.DayOfWeek]}";
+        if (feriado is not null) return T($"{texto}, feriado: {feriado.Nome}", $"{texto}, public holiday: {D(feriado.Nome)}");
         if (Calendario.FimDeSemana(dia)) return texto;
         return fora switch
         {
-            0 => $"{texto}, ninguém fora",
-            1 => $"{texto}, 1 pessoa fora",
-            _ => $"{texto}, {fora} pessoas fora",
+            0 => T($"{texto}, ninguém fora", $"{texto}, nobody away"),
+            1 => T($"{texto}, 1 pessoa fora", $"{texto}, 1 person away"),
+            _ => T($"{texto}, {fora} pessoas fora", $"{texto}, {fora} people away"),
         };
     }
 }

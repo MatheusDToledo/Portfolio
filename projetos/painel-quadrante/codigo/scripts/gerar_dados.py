@@ -1,7 +1,7 @@
 """Lê os ficheiros da pasta dados/, verifica-os e cria o painel.json que o site usa.
 
 O que faz:
-  1. lê equipa.csv, projetos.csv, ausencias.csv, horas.csv, avisos.csv e empresa.json;
+  1. lê equipa.csv, projetos.csv, ausencias.csv, horas.csv, avisos.csv, traducoes.csv e empresa.json;
   2. procura erros (pessoas ou projetos que não existem, datas trocadas, horas a mais...);
   3. calcula os feriados nacionais de cada ano (incluindo os que dependem da Páscoa);
   4. soma as horas por projeto, por semana e por departamento, mês a mês;
@@ -72,6 +72,22 @@ def feriados_nacionais(ano):
 
 
 # ---------- Leitura ----------
+
+def ler_traducoes(pasta, erros):
+    """traducoes.csv: colunas pt,en. Devolve {texto em português: texto em inglês}."""
+    if not (pasta / "traducoes.csv").exists():
+        return {}
+    traducoes = {}
+    for n, linha in enumerate(ler_csv("traducoes.csv", pasta), start=2):
+        pt, en = (linha.get("pt") or "").strip(), (linha.get("en") or "").strip()
+        if not pt or not en:
+            erros.append(f"traducoes.csv, linha {n}: falta o texto em português ou em inglês")
+        elif pt in traducoes and traducoes[pt] != en:
+            erros.append(f"traducoes.csv, linha {n}: '{pt}' já tem outra tradução")
+        else:
+            traducoes[pt] = en
+    return traducoes
+
 
 def ler_csv(nome, pasta=PASTA_DADOS):
     caminho = pasta / nome
@@ -264,6 +280,20 @@ def processar(pasta=PASTA_DADOS):
          for a in ler_csv("avisos.csv", pasta)),
         key=lambda a: a["data"], reverse=True)
 
+    traducoes = ler_traducoes(pasta, erros)
+    if erros:
+        raise ErroDados("\n".join(erros))
+    # Textos que aparecem no painel e precisam de inglês. As competências ficam de fora:
+    # muitas são nomes de tecnologias (C#, Python...) que são iguais nas duas línguas.
+    textos = {empresa["descricao"], *DEPARTAMENTOS, *ESTADOS, *TIPOS_AUSENCIA}
+    textos |= {x for p in pessoas for x in (p["cargo"], p["local"])}
+    textos |= {x for p in projetos for x in (p["nome"],)}
+    textos |= {a["nota"] for a in ausencias if a["nota"]}
+    textos |= {f["nome"] for f in feriados} | {x for a in avisos for x in (a["titulo"], a["texto"])}
+    sem = sorted(t for t in textos if t not in traducoes)
+    if sem:
+        alertas.append(f"{len(sem)} texto(s) sem tradução em traducoes.csv (aparecem em português no modo EN): " + "; ".join(sem))
+
     painel = {
         "empresa": {k: empresa[k] for k in ("nome", "descricao", "local")},
         "gerado_em": datetime.now().replace(microsecond=0).isoformat(),
@@ -275,6 +305,7 @@ def processar(pasta=PASTA_DADOS):
         "feriados": feriados,
         "avisos": avisos,
         "horas_por_mes": horas_por_mes,
+        "traducoes": traducoes,
     }
     return painel, alertas
 

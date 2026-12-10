@@ -1,44 +1,53 @@
-﻿@page "/"
+@page "/"
 @page "/index.html"
 @inject HttpClient Http
 @inject NavigationManager Nav
 @inject IJSRuntime JS
 
-<PageTitle>Quadrante · Painel interno (projeto fictício)</PageTitle>
+<PageTitle>@T("Quadrante · Painel interno (projeto fictício)", "Quadrante · Internal dashboard (fictional project)")</PageTitle>
 
-<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+<a class="saltar" href="#conteudo">@T("Saltar para o conteúdo", "Skip to content")</a>
 
 <header class="topo">
     <div class="topo-linha">
-        <a class="marca" href="./" aria-label="Quadrante, início do painel">
+        <a class="marca" href="./" aria-label="@T("Quadrante, início do painel", "Quadrante, dashboard home")">
             <svg viewBox="0 0 32 32" aria-hidden="true">
                 <rect x="2" y="2" width="13" height="13" rx="3" />
                 <rect x="17" y="2" width="13" height="13" rx="3" />
                 <rect x="2" y="17" width="13" height="13" rx="3" />
                 <rect class="marca-cor" x="17" y="17" width="13" height="13" rx="3" />
             </svg>
-            <span>Quadrante<small>painel interno</small></span>
+            <span>Quadrante<small>@T("painel interno", "internal dashboard")</small></span>
         </a>
-        <span class="selo-ficticio">Empresa fictícia</span>
+        <span class="selo-ficticio">@T("Empresa fictícia", "Fictional company")</span>
 
         <div class="topo-dia">
-            <label for="dia">Ver o painel no dia</label>
+            <label for="dia">@T("Ver o painel no dia", "View the dashboard on")</label>
             <div class="dia-controlos">
-                <button type="button" class="btn-icone" @onclick="() => MudarDia(-1)" aria-label="Dia anterior">‹</button>
+                <button type="button" class="btn-icone" @onclick="() => MudarDia(-1)" aria-label="@T("Dia anterior", "Previous day")">‹</button>
                 <input id="dia" type="date" @bind="Hoje" min="2026-06-01" max="2027-12-31" />
-                <button type="button" class="btn-icone" @onclick="() => MudarDia(1)" aria-label="Dia seguinte">›</button>
+                <button type="button" class="btn-icone" @onclick="() => MudarDia(1)" aria-label="@T("Dia seguinte", "Next day")">›</button>
                 @if (Hoje != HojeReal)
                 {
-                    <button type="button" class="btn-texto" @onclick="VoltarAHoje">Hoje</button>
+                    <button type="button" class="btn-texto" @onclick="VoltarAHoje">@T("Hoje", "Today")</button>
                 }
             </div>
         </div>
 
-        <a class="voltar" href="../painel-quadrante-como-funciona.html">Como funciona</a>
+        <div class="topo-acoes">
+        <a class="voltar" href="../painel-quadrante-como-funciona.html">@T("Como funciona", "How it works")</a>
+        <button type="button" class="lingua" @onclick="MudarLingua"
+                lang="@(Ingles ? "pt-PT" : "en")" aria-label="@(Ingles ? "Ver em português" : "View in English")">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z" />
+            </svg>
+            <span>@(Ingles ? "PT" : "EN")</span>
+        </button>
+        </div>
     </div>
 
-    <nav class="separadores" aria-label="Secções do painel">
-        <div role="tablist" aria-label="Secções do painel">
+    <nav class="separadores" aria-label="@T("Secções do painel", "Dashboard sections")">
+        <div role="tablist" aria-label="@T("Secções do painel", "Dashboard sections")">
             @for (var i = 0; i < Separadores.Length; i++)
             {
                 var indice = i;
@@ -49,10 +58,10 @@
                         @ref="Botoes[indice]"
                         @onclick="() => Escolher(indice)"
                         @onkeydown="e => Teclas(e, indice)">
-                    <span class="sep-icone" aria-hidden="true">@s.Icone</span>@s.Nome
+                    <span class="sep-icone" aria-hidden="true">@s.Icone</span>@T(s.Pt, s.En)
                     @if (s.Id == "projetos" && Analise is not null && EmRisco > 0)
                     {
-                        <span class="contador" title="Projetos em risco"><span class="sr-only">, </span>@EmRisco<span class="sr-only"> em risco</span></span>
+                        <span class="contador" title="@T("Projetos em risco", "Projects at risk")"><span class="sr-only">, </span>@EmRisco<span class="sr-only"> @T("em risco", "at risk")</span></span>
                     }
                 </button>
             }
@@ -64,19 +73,19 @@
     @if (Erro is not null)
     {
         <div class="caixa-erro" role="alert">
-            <h1>Não consegui abrir os dados</h1>
+            <h1>@T("Não consegui abrir os dados", "I couldn’t open the data")</h1>
             <p>@Erro</p>
-            <p>Se estás a correr o projeto no teu computador, corre primeiro <code>python scripts/gerar_dados.py</code>.</p>
+            <p>@T("Se estás a correr o projeto no teu computador, corre primeiro", "If you’re running the project on your computer, first run") <code>python scripts/gerar_dados.py</code>.</p>
         </div>
     }
     else if (Dados is null || Analise is null)
     {
-        <p class="a-carregar" role="status">A carregar os dados…</p>
+        <p class="a-carregar" role="status">@T("A carregar os dados…", "Loading the data…")</p>
     }
     else
     {
-        <h1 class="sr-only">Painel interno da @Dados.Empresa.Nome</h1>
-        <p class="sr-only" aria-live="polite">A mostrar o dia @Formato.DataLonga(Hoje).</p>
+        <h1 class="sr-only">@T("Painel interno da", "Internal dashboard of") @Dados.Empresa.Nome</h1>
+        <p class="sr-only" aria-live="polite">@T("A mostrar o dia", "Showing") @Formato.DataLonga(Hoje).</p>
 
         <section role="tabpanel" id="painel-@Separadores[Atual].Id" aria-labelledby="sep-@Separadores[Atual].Id" class="painel">
             @switch (Separadores[Atual].Id)
@@ -100,24 +109,24 @@
 
 <footer class="rodape">
     <p>
-        <strong>A Quadrante, Lda. é uma empresa fictícia.</strong> As pessoas, os clientes e os números foram inventados para este projeto.
+        <strong>@T("A Quadrante, Lda. é uma empresa fictícia.", "Quadrante, Lda. is a fictional company.")</strong> @T("As pessoas, os clientes e os números foram inventados para este projeto.", "The people, clients and figures were made up for this project.")
         @if (Dados?.HorasAte is { } ate)
         {
-            <span> Horas registadas até @Formato.Data(ate).</span>
+            <span> @T("Horas registadas até", "Hours logged up to") @Formato.Data(ate).</span>
         }
     </p>
-    <p>Feito por <a href="../../index.html">Matheus Elias de Toledo</a> em C# (Blazor WebAssembly) e Python, com apoio de IA (Claude).</p>
+    <p>@T("Feito por", "Made by") <a href="../../index.html">Matheus Elias de Toledo</a> @T("em C# (Blazor WebAssembly) e Python, com apoio de IA (Claude).", "in C# (Blazor WebAssembly) and Python, with AI support (Claude).")</p>
 </footer>
 
 @code {
-    private record Separador(string Id, string Nome, string Icone);
+    private record Separador(string Id, string Pt, string En, string Icone);
 
     private static readonly Separador[] Separadores =
     [
-        new("geral", "Visão geral", "◰"),
-        new("equipa", "Equipa", "◉"),
-        new("projetos", "Projetos", "▤"),
-        new("ausencias", "Ausências", "▦"),
+        new("geral", "Visão geral", "Overview", "◰"),
+        new("equipa", "Equipa", "Team", "◉"),
+        new("projetos", "Projetos", "Projects", "▤"),
+        new("ausencias", "Ausências", "Absences", "▦"),
     ];
 
     private readonly ElementReference[] Botoes = new ElementReference[Separadores.Length];
@@ -137,16 +146,26 @@
         var inicial = Array.FindIndex(Separadores, s => s.Id == hash);
         if (inicial >= 0) Atual = inicial;
 
+        // A língua é a mesma do resto do portfólio (ver o script em wwwroot/index.html).
+        Ingles = await JS.InvokeAsync<string>("quadranteLingua.ler") == "en";
+
         try
         {
             Dados = await Http.GetFromJsonAsync("data/painel.json", PainelJson.Default.PainelDados)
-                    ?? throw new InvalidOperationException("O ficheiro painel.json está vazio.");
+                    ?? throw new InvalidOperationException(T("O ficheiro painel.json está vazio.", "The painel.json file is empty."));
+            Traducoes = Dados.Traducoes;
             Analise = new Analise(Dados);
         }
         catch (Exception e)
         {
             Erro = e.Message;
         }
+    }
+
+    private async Task MudarLingua()
+    {
+        Ingles = !Ingles;
+        await JS.InvokeVoidAsync("quadranteLingua.gravar", Ingles ? "en" : "pt");
     }
 
     private void MudarDia(int dias) => Hoje = Hoje.AddDays(dias);

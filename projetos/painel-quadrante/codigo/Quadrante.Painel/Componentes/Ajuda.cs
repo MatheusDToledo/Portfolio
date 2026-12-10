@@ -23,11 +23,11 @@ public static class Ajuda
 
     public static string NomeNivel(Nivel n) => n switch
     {
-        Nivel.Ok => "No bom caminho",
-        Nivel.Atencao => "Atenção",
-        Nivel.Risco => "Em risco",
-        Nivel.Concluido => "Concluído",
-        _ => "Planeado",
+        Nivel.Ok => Lingua.T("No bom caminho", "On track"),
+        Nivel.Atencao => Lingua.T("Atenção", "Watch"),
+        Nivel.Risco => Lingua.T("Em risco", "At risk"),
+        Nivel.Concluido => Lingua.T("Concluído", "Done"),
+        _ => Lingua.T("Planeado", "Planned"),
     };
 
     public static string IconeNivel(Nivel n) => n switch

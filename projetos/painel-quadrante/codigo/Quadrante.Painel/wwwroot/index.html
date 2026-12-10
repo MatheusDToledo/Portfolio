@@ -14,6 +14,22 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="css/app.css" />
+    <script>
+        // Português ou inglês: a mesma escolha do resto do portfólio (chave "idioma").
+        // ?lang=en no endereço também funciona. O C# chama ler() e gravar().
+        window.quadranteLingua = {
+            ler: function () {
+                var m = /[?&]lang=(pt|en)\b/.exec(location.search);
+                if (m) { this.gravar(m[1]); return m[1]; }
+                try { return localStorage.getItem("idioma") === "en" ? "en" : "pt"; } catch (e) { return "pt"; }
+            },
+            gravar: function (l) {
+                try { localStorage.setItem("idioma", l); } catch (e) { }
+                document.documentElement.lang = l === "en" ? "en" : "pt-PT";
+            }
+        };
+        document.documentElement.lang = quadranteLingua.ler() === "en" ? "en" : "pt-PT";
+    </script>
 </head>
 
 <body>
@@ -25,16 +41,23 @@
                 <rect x="17" y="17" width="13" height="13" rx="3" />
                 <rect x="2" y="17" width="13" height="13" rx="3" />
             </svg>
-            <p>A abrir o painel da Quadrante…</p>
+            <p id="arranque-texto">A abrir o painel da Quadrante…</p>
             <noscript><p>Este painel precisa de JavaScript para funcionar.</p></noscript>
         </div>
     </div>
 
     <div id="blazor-error-ui" role="alert">
-        Aconteceu um erro inesperado.
-        <a href="" class="reload">Recarregar</a>
+        <span id="erro-texto">Aconteceu um erro inesperado.</span>
+        <a href="" class="reload" id="erro-recarregar">Recarregar</a>
         <a class="dismiss" aria-label="Fechar">✕</a>
     </div>
+    <script>
+        if (document.documentElement.lang === "en") {
+            document.getElementById("arranque-texto").textContent = "Opening the Quadrante dashboard…";
+            document.getElementById("erro-texto").textContent = "An unexpected error happened.";
+            document.getElementById("erro-recarregar").textContent = "Reload";
+        }
+    </script>
     <script src="_framework/blazor.webassembly.js"></script>
 </body>
 
