@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KoPoMart: como funciona — Matheus Elias de Toledo</title>
+  <meta name="description" content="Redesign da loja online KoPoMart, com contas, referências Multibanco e uma área de gestão que mostra o que acontece por trás. Como está feito, por dentro.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Matheus<span>.</span></a>
+      <nav class="nav">
+        <a href="../index.html#experiencia">Experiência</a>
+        <a href="../index.html#projetos">Projetos</a>
+        <a href="../index.html#sobre">Sobre</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="case-hero">
+      <div class="wrap">
+        <a class="back" href="../index.html#projetos">← Voltar aos projetos</a>
+        <p class="eyebrow" style="margin-top:24px">Projeto pessoal · HTML, CSS, JavaScript</p>
+        <h1>KoPoMart: a loja e o que acontece por trás</h1>
+        <p class="lead">A loja online do primeiro supermercado coreano em Portugal, que fiz com o meu pai há uns anos. Aqui está a minha versão, redesenhada: o cliente pode criar conta e pagar por Multibanco, MB WAY ou cartão, e uma área de gestão mostra as referências, os avisos da operadora de pagamentos e o registo das contas.</p>
+
+        <div class="btns" style="margin-top:28px">
+          <a class="btn primary" href="kopomart/index.html">Abrir a loja</a>
+          <a class="btn" href="kopomart/gestao.html">Abrir os bastidores</a>
+          <a class="btn" href="https://github.com/MatheusDToledo/Portfolio/tree/main/projetos/kopomart" target="_blank" rel="noopener">Ver o código no GitHub</a>
+        </div>
+
+        <ul class="facts">
+          <li><strong>2</strong><span>partes: a loja e a gestão</span></li>
+          <li><strong>3</strong><span>formas de pagamento simuladas</span></li>
+          <li><strong>2</strong><span>línguas: português e inglês</span></li>
+          <li><strong>0</strong><span>bibliotecas: tudo escrito à mão</span></li>
+        </ul>
+
+        <p class="notice"><strong>Nota:</strong> o KoPoMart original foi feito por mim e pelo meu pai: eu tratei do design e das páginas. Esta versão é um redesign para o portfólio, feito com autorização e com apoio de um assistente de IA (Claude). Não é a loja oficial. O GitHub Pages só mostra páginas estáticas, por isso aqui as contas, as encomendas e os pagamentos são <em>simulados</em> no navegador: a entidade Multibanco 99999 é fictícia e nenhum dinheiro é cobrado. As capturas usam clientes fictícios.</p>
+      </div>
+    </div>
+
+    <!-- ===== A loja ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>1. O que o cliente vê</h2>
+        <p>Uma loja com o catálogo, a pesquisa, o cesto e o checkout. Mantive o conteúdo do original (logótipo, fotografias, morada e horário) e refiz o design e o código.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/kopomart.png" alt="Página inicial do KoPoMart com pesquisa, categorias e um banner com prateleiras de ramen">
+          <figcaption>Página inicial: pesquisa com sugestões, categorias, banner rotativo e o botão da conta ao lado do cesto.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>Detalhes que fiz no JavaScript</h3>
+        <ul>
+          <li><strong>Pesquisa:</strong> mostra sugestões enquanto se escreve, em português, inglês ou coreano, e funciona com as setas do teclado.</li>
+          <li><strong>Cesto:</strong> soma o peso, calcula os portes e mostra quanto falta para os portes grátis. Fica guardado no navegador.</li>
+          <li><strong>Bebidas alcoólicas:</strong> antes de juntar uma cerveja ao cesto, a loja pergunta se o cliente tem 18 anos, como no original.</li>
+          <li><strong>Duas línguas:</strong> todos os textos estão numa lista em PT e em EN e mudam com um clique.</li>
+          <li><strong>"Aberto agora":</strong> compara a hora atual com o horário da loja, incluindo a pausa para almoço.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Pagamentos ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>2. Pagar por Multibanco: o que acontece por trás</h2>
+        <p>Uma loja não cria as referências Multibanco sozinha: usa uma <strong>operadora de pagamentos</strong>. No original era a Easypay. Na minha versão simulei esse papel num ficheiro próprio, <code>bastidores.js</code>. Quando o cliente escolhe Multibanco, acontece isto:</p>
+      </div>
+      <div class="wrap">
+        <ol class="flow">
+          <li><strong>Loja</strong><span>Grava a encomenda e pede um pagamento à operadora</span></li>
+          <li><strong>Operadora</strong><span>Cria a entidade, a referência e o valor, válidos por 3 dias</span></li>
+          <li><strong>Cliente</strong><span>Paga no multibanco ou no homebanking</span></li>
+          <li><strong>Webhook</strong><span>A operadora avisa a loja e a encomenda passa a "Paga"</span></li>
+        </ol>
+      </div>
+      <div class="wrap">
+        <figure class="shot" style="max-width:560px">
+          <img src="../assets/img/kopomart-multibanco.png" alt="Janela de encomenda recebida com entidade 99999, referência de 9 algarismos, valor de 18,30 euros e validade">
+          <figcaption>O que o cliente vê no fim da compra: os dados para pagar. A referência tem 9 algarismos e o último é um dígito de controlo.</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="../assets/img/kopomart-operadora.png" alt="Painel da operadora com quatro pagamentos: dois Multibanco, um MB WAY e um cartão, e o registo de eventos com os dados em JSON">
+          <figcaption>Nos bastidores, o painel da operadora. Os botões simulam o cliente a pagar no multibanco ou a aceitar o MB WAY. Cada passo fica no registo de eventos, com os dados que seriam enviados ao servidor.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>O aviso da operadora (webhook)</h3>
+        <p>Quando o dinheiro chega, a operadora não espera que a loja pergunte: envia ela própria um aviso ao servidor da loja, e a encomenda muda de estado. É o momento que o botão "Simular pagamento no multibanco" reproduz:</p>
+        <pre><code>function mudarEstado(num, estadoPagamento, tipoEvento) {
+  const enc = encomendas.find((e) =&gt; e.num === num);
+  if (!enc || enc.pagamento.estado !== "pendente") return false;  // só se ainda não foi pago
+  enc.pagamento.estado = estadoPagamento;
+  enc.estado = estadoPagamento === "pago" ? "paga" : "cancelada";
+  registoOperadora(tipoEvento, { encomenda: num, valor: enc.pagamento.valor });
+  registoOperadora("loja.notificada", { encomenda: num, novo_estado: enc.estado });
+}</code></pre>
+
+        <h3>MB WAY e cartão</h3>
+        <ul>
+          <li><strong>MB WAY:</strong> o checkout pede o número de telemóvel e valida-o (<code>9[1236]XXXXXXX</code>). Só fica guardado escondido, como <code>9•• ••• 678</code>. Nos bastidores, o pedido pode ser aceite ou recusado.</li>
+          <li><strong>Cartão:</strong> é autorizado logo, com um código de autorização, e a encomenda fica paga. Não há campos para dados de cartão: é uma simulação.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Contas ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>3. Contas: como se guarda uma palavra-passe</h2>
+        <p>O cliente pode criar conta, entrar e ver as suas encomendas. O mais importante é a palavra-passe <strong>nunca ser guardada</strong>. Guarda-se apenas um <em>hash</em>: o resultado de uma conta que não se consegue desfazer.</p>
+      </div>
+      <div class="wrap">
+        <figure class="shot">
+          <img src="../assets/img/kopomart-contas.png" alt="Registo de contas com três clientes fictícios, o salt e o hash guardado de cada um, e o registo de eventos com sessões iniciadas e uma tentativa falhada">
+          <figcaption>O registo de contas nos bastidores: para cada cliente só existe o <em>salt</em> e o <em>hash</em>. Por baixo, o registo de eventos mostra as contas criadas, as entradas e as tentativas falhadas.</figcaption>
+        </figure>
+      </div>
+      <div class="wrap prose">
+        <h3>O código</h3>
+        <p>Ao criar conta, junta-se à palavra-passe um <em>salt</em> aleatório e calcula-se um hash PBKDF2-SHA256 com 150 000 voltas, usando a Web Crypto do próprio navegador:</p>
+        <pre><code>const salt = crypto.getRandomValues(new Uint8Array(16));
+const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
+const hash = await crypto.subtle.deriveBits(
+  { name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, key, 256);</code></pre>
+        <p>Ao entrar, faz-se a mesma conta com o mesmo salt e comparam-se os dois resultados.</p>
+
+        <h3>Segurança</h3>
+        <ul>
+          <li><strong>Salt diferente para cada conta:</strong> duas pessoas com a mesma palavra-passe ficam com hashes diferentes.</li>
+          <li><strong>Muitas voltas:</strong> as 150 000 voltas tornam lento tentar milhões de palavras-passe.</li>
+          <li><strong>A mesma resposta para tudo:</strong> com um email que não existe, o hash é calculado na mesma, e a mensagem é sempre "Email ou palavra-passe errados". Assim não se descobre que emails têm conta.</li>
+          <li><strong>Email repetido:</strong> é recusado, mesmo escrito com maiúsculas.</li>
+          <li><strong>XSS:</strong> tudo o que o cliente escreve é escapado antes de aparecer na página.</li>
+        </ul>
+        <p>Numa loja real, isto é feito no servidor e não no navegador. O KoPoMart original fazia-o no servidor, em VB.NET, com <strong>BCrypt</strong>.</p>
+      </div>
+    </section>
+
+    <!-- ===== Original ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>4. O original e a minha versão</h2>
+        <ul>
+          <li><strong>O original:</strong> uma aplicação ASP.NET WebForms em VB.NET (.NET Framework), com cerca de 40 páginas: catálogo, cesto, checkout, contas, recuperação de palavra-passe, envio de SMS e páginas de administração. Os pagamentos eram reais, através da Easypay, e os dados ficavam numa base de dados SQL.</li>
+          <li><strong>A minha versão:</strong> HTML, CSS e JavaScript, sem bibliotecas, para funcionar no GitHub Pages. O servidor, a operadora e a base de dados são simulados no navegador, mas o caminho é o mesmo: encomenda, referência, pagamento, aviso e envio.</li>
+          <li><strong>O que não publiquei:</strong> o código original tinha chaves da operadora de pagamentos, a palavra-passe do email da loja e dados bancários. Nada disso está nesta versão. O código original continua privado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Testes ===== -->
+    <section>
+      <div class="wrap prose">
+        <h2>5. Como testei</h2>
+        <ul>
+          <li>Criar conta, sair e entrar outra vez funcionam. Uma palavra-passe errada, curta ou sem números é recusada.</li>
+          <li>Uma encomenda por Multibanco mostra a referência ao cliente e aparece "Pendente" nos bastidores. Depois de simular o pagamento, passa a "Paga" e o total recebido sobe.</li>
+          <li>O MB WAY sem número de telemóvel é recusado, e o número nunca fica guardado completo.</li>
+          <li>Cada conta só vê as suas encomendas.</li>
+          <li>Testei no meu computador (com o XAMPP) e depois no site publicado no GitHub Pages.</li>
+        </ul>
+
+        <h3>Erros que encontrei</h3>
+        <p><strong>O aviso de cookies não fechava.</strong> Ao clicar em "Percebi", a escolha ficava guardada, mas o aviso continuava no ecrã. <strong>Causa:</strong> o CSS dava-lhe <code>display: flex</code>, e isso ganhava ao atributo <code>hidden</code> que o JavaScript punha. <strong>Solução:</strong> uma regra geral, <code>[hidden] { display: none !important; }</code>.</p>
+        <p><strong>Os títulos perdiam os acentos.</strong> A primeira fonte que escolhi não tinha "ç" nem "õ", e "refeições" aparecia com letras de outra fonte. Troquei-a por uma fonte com os caracteres portugueses.</p>
+
+        <h2 style="margin-top:48px">O que aprendi</h2>
+        <ul>
+          <li>Como funciona um pagamento por Multibanco numa loja online: referência, pagamento e aviso da operadora (<em>webhook</em>).</li>
+          <li>Porque nunca se guarda uma palavra-passe, e para que servem o <em>salt</em> e o <em>hash</em>.</li>
+          <li>A tirar segredos (chaves, palavras-passe, dados bancários) do código antes de o publicar.</li>
+          <li>A testar também os casos errados, não só os que correm bem.</li>
+        </ul>
+
+        <h2 style="margin-top:48px">Ferramentas</h2>
+        <ul class="tags" style="margin-top:8px">
+          <li>HTML</li><li>CSS</li><li>JavaScript</li><li>Web Crypto</li><li>XAMPP</li><li>Git e GitHub</li><li>Visual Studio Code</li><li>Assistente de IA (Claude)</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">© 2026 Matheus Elias de Toledo. KoPoMart é usado com autorização; este redesign não é a loja oficial.</div>
+  </footer>
+
+</body>
+</html>
