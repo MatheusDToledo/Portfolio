@@ -60,15 +60,18 @@ a { color: var(--accent); }
 /* Botão PT / EN (assets/js/idioma.js) */
 .site-header .wrap { gap: 20px; }
 .nav { margin-left: auto; }
-.idioma-btn {
-  display: inline-flex; align-items: center; gap: 6px;
-  padding: 6px 12px; border-radius: 999px; cursor: pointer;
-  font: 600 13px/1 var(--font); letter-spacing: .04em;
-  color: var(--text); background: var(--surface); border: 1px solid var(--line);
+.idioma {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--muted);
 }
-.idioma-btn:hover { border-color: var(--accent); color: var(--accent); }
-.idioma-btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-.idioma-btn svg { flex: none; }
+.idioma svg { flex: none; margin: 0 3px 0 6px; }
+.idioma button {
+  min-height: 30px; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--muted); font: 600 13px/1 var(--font); letter-spacing: .04em;
+}
+.idioma button:hover { color: var(--text); }
+.idioma button[aria-pressed="true"] { background: var(--accent); color: var(--surface); }
+.idioma button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 /* ---------- Hero ---------- */
 .hero { padding: 96px 0 72px; }
@@ -210,8 +213,12 @@ pre code { background: none; padding: 0; }
   .site-header .wrap { gap: 12px; }
   .nav { gap: 12px; }
   .nav a:nth-child(3) { display: none; }
-  .idioma-btn { padding: 6px 9px; }
-  .idioma-btn svg { display: none; }
+  .idioma button { padding: 0 8px; }
+  .idioma svg { display: none; }
+  /* Ecrãs muito estreitos: os links passam para uma segunda linha */
+  .site-header .wrap { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
+  .idioma-sitio, [data-idioma-botao] { margin-left: auto; }
+  .nav { order: 3; flex-basis: 100%; margin-left: 0; gap: 20px; }
 }
 
 /* Diagrama em passos (página "como funciona") */

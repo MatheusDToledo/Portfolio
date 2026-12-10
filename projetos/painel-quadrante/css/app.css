@@ -175,11 +175,18 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .voltar:hover { background: var(--destaque-suave); }
 .topo-acoes { display: flex; align-items: center; gap: 8px; }
 .lingua {
-  display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px;
-  border: 2px solid var(--linha); border-radius: 999px; background: var(--superficie); color: var(--tinta);
-  font: 600 .85rem var(--letra); letter-spacing: .04em; cursor: pointer; box-shadow: var(--sombra-p);
+  display: inline-flex; align-items: center; gap: 2px; min-height: 40px; padding: 3px;
+  border: 2px solid var(--linha); border-radius: 999px; background: var(--superficie); color: var(--tinta-2);
+  box-shadow: var(--sombra-p);
 }
-.lingua:hover { background: var(--destaque-suave); }
+.lingua svg { flex: none; margin: 0 3px 0 6px; }
+.lingua button {
+  align-self: stretch; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--tinta-2); font: 600 .85rem var(--letra); letter-spacing: .04em;
+}
+.lingua button:hover { color: var(--tinta); }
+.lingua button[aria-pressed="true"] { background: var(--destaque); color: #fff; }
+@media (prefers-color-scheme: dark) { .lingua button[aria-pressed="true"] { color: #14102e; } }
 
 .separadores { border-top: 2px solid var(--linha); background: var(--superficie-2); }
 .separadores [role="tablist"] {

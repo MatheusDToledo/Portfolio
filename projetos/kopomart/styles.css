@@ -314,7 +314,7 @@ dialog::backdrop { background: rgb(20 22 26 / .55); backdrop-filter: blur(2px); 
 .explain h2 { font-size: 22px; margin-bottom: 6px; }
 .explain p { margin: 0; max-width: 820px; }
 .panel h3.sub { font: 800 15px var(--body); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 24px 0 10px; }
-.table-wrap { overflow-x: auto; }
+.table-wrap { overflow-x: auto; position: relative; }
 .data { width: 100%; border-collapse: collapse; font-size: 14px; }
 .data th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding: 8px 10px; border-bottom: 2px solid var(--line); white-space: nowrap; }
 .data td { padding: 12px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -386,10 +386,15 @@ dialog::backdrop { background: rgb(20 22 26 / .55); backdrop-filter: blur(2px); 
   html { scroll-behavior: auto; }
 }
 
-/* Botão PT / EN da página de gestão (vem de ../../assets/js/idioma.js) */
-.idioma-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 100%; min-height: 44px; padding: 0 14px;
-  border: 2px solid currentColor; border-radius: 12px; background: transparent; color: inherit;
-  font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: .04em; cursor: pointer;
+/* Seletor PT | EN da página de gestão (vem de ../../assets/js/idioma.js): a língua atual fica preenchida */
+.idioma {
+  display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 3px;
+  border: 2px solid currentColor; border-radius: 12px;
 }
-.idioma-btn:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.idioma svg { flex: none; margin: 0 3px 0 6px; }
+.idioma button {
+  align-self: stretch; padding: 0 10px; border: 0; border-radius: 8px; cursor: pointer;
+  background: transparent; color: inherit; font-family: inherit; font-weight: 800; font-size: 14px; letter-spacing: .04em;
+}
+.idioma button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.idioma button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }

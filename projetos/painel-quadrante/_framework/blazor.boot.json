@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Quadrante.Painel",
   "resources": {
-    "hash": "sha256-vihdY44+O2dSO1juDpQPTIqmU6yD4Hz5Mr7pW08cMPY=",
+    "hash": "sha256-Qu2Ork9ye8LtBzNRfV44FZ64FTTC8NJtwdXquAZElrY=",
     "jsModuleNative": {
       "dotnet.native.8.0.34.jxwrwbgm6e.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -26,8 +26,8 @@
       "Microsoft.Extensions.Primitives.wasm": "sha256-6187ynEahDlSLMBvD4vAmiLpZ3clRb5xu6rM7O8AxNo=",
       "Microsoft.JSInterop.wasm": "sha256-WQ5NWch1AFNRI13YxqJqTaWPiNcfS2KYYx+m7JuaoSc=",
       "Microsoft.JSInterop.WebAssembly.wasm": "sha256-/lsOP1Xr4zN1/3sCSzSUeBsAyCAk7Wx+h3mW0CntFic=",
-      "Quadrante.Logica.wasm": "sha256-c9xsIAdmRIDmcYtffP47SA/pWzznYE9wPRCwZjqVOng=",
-      "Quadrante.Painel.wasm": "sha256-Te+URiZknjQJC3nUT/ZTgDctU/vIbqOi6+zl6jsfBaI=",
+      "Quadrante.Logica.wasm": "sha256-rJt7B+JQwt6EEoc2qLHY6pBrmUVTPn1IAnZX9YgPFlo=",
+      "Quadrante.Painel.wasm": "sha256-2wRrW7+x9tkqdiSiOjVaqDnRsNAmDuuHUmRGA4oIKkA=",
       "System.Collections.Concurrent.wasm": "sha256-YeQkw38yk36hmoZtmthXa46GrwB8r57KLv9HqtwYgxo=",
       "System.Collections.wasm": "sha256-au6erYdAmAG5pnMIbt5Zz3NtmO8DezwSs1GneY4EnRY=",
       "System.ComponentModel.wasm": "sha256-ZB4bImKkC9sEoRj/GiMH3Ha2qf3wrvv1mWoU74SO1kw=",

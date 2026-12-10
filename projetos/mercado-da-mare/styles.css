@@ -292,15 +292,20 @@ h2 { font-size: clamp(32px, 4.4vw, 52px); }
   .sd-list li > :last-child { grid-column: 1 / -1; justify-self: start; }
 }
 
-/* Botão PT / EN (vem de ../../assets/js/idioma.js) */
-.idioma-btn {
-  display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px;
-  border: 2px solid var(--ink); border-radius: 999px; background: transparent; color: var(--ink);
-  font: 700 14px var(--body); letter-spacing: .04em; cursor: pointer;
+/* Seletor PT | EN (vem de ../../assets/js/idioma.js): a língua atual fica preenchida */
+.idioma {
+  display: inline-flex; align-items: center; gap: 2px; height: 40px; padding: 3px;
+  border: 2px solid var(--ink); border-radius: 999px; color: var(--ink);
 }
-.idioma-btn:hover { color: var(--tomato); border-color: var(--tomato); }
-.idioma-btn:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
+.idioma svg { flex: none; margin: 0 3px 0 6px; }
+.idioma button {
+  height: 100%; padding: 0 10px; border: 0; border-radius: 999px; cursor: pointer;
+  background: transparent; color: var(--ink); font: 700 14px var(--body); letter-spacing: .04em;
+}
+.idioma button:hover { color: var(--tomato); }
+.idioma button[aria-pressed="true"] { background: var(--ink); color: var(--cream); }
+.idioma button:focus-visible { outline: 3px solid var(--sea); outline-offset: 2px; }
 @media (max-width: 520px) {
-  .idioma-btn { padding: 0 10px; }
-  .idioma-btn svg { display: none; }
+  .idioma button { padding: 0 8px; }
+  .idioma svg { display: none; }
 }

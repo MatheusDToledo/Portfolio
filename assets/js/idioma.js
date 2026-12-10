@@ -59,16 +59,27 @@
   var GLOBO = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">' +
     '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>';
 
+  // Seletor com as duas opções visíveis: a língua atual fica destacada (aria-pressed="true").
+  var OPCOES = [
+    { l: "pt", lang: "pt-PT", texto: "PT", nome: "Português" },
+    { l: "en", lang: "en", texto: "EN", nome: "English" }
+  ];
+
   function desenharBotoes() {
     document.querySelectorAll("[data-idioma-botao]").forEach(function (sitio) {
-      var outra = atual === "en" ? "pt" : "en";
       sitio.innerHTML =
-        '<button type="button" class="idioma-btn" lang="' + (outra === "en" ? "en" : "pt-PT") + '" aria-label="' +
-        (outra === "en" ? "View in English" : "Ver em português") + '">' + GLOBO + "<span>" + outra.toUpperCase() + "</span></button>";
-      sitio.firstChild.addEventListener("click", function () {
-        mudar(outra);
-        var novo = sitio.querySelector("button");
-        if (novo) novo.focus();
+        '<div class="idioma" role="group" aria-label="Idioma / Language">' + GLOBO +
+        OPCOES.map(function (o) {
+          return '<button type="button" data-l="' + o.l + '" lang="' + o.lang + '" aria-label="' + o.nome +
+            '" aria-pressed="' + (o.l === atual) + '">' + o.texto + "</button>";
+        }).join("") + "</div>";
+      sitio.querySelectorAll("button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          var l = b.dataset.l;
+          mudar(l);
+          var novo = sitio.querySelector('button[data-l="' + l + '"]');
+          if (novo) novo.focus();
+        });
       });
     });
   }
