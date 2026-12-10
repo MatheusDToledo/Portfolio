@@ -1,0 +1,165 @@
+@{
+    var fora = Analise.ForaNoDia(Hoje);
+    var diaUtil = Analise.Calendario.DiaUtil(Hoje);
+    var feriadoHoje = Analise.Calendario.FeriadoEm(Hoje);
+    var ativos = Dados.Projetos.Count(p => p.Estado is "Em curso" or "Em revisão" && p.Inicio <= Hoje && p.Entrega >= Hoje);
+    var estados = Dados.Projetos.Select(p => Analise.EstadoDe(p, Hoje)).ToList();
+    var emRisco = estados.Count(e => e.Nivel == Nivel.Risco);
+    var mes = $"{Hoje.Year:0000}-{Hoje.Month:00}";
+    var horasMes = Dados.HorasPorMes.FirstOrDefault(m => m.Mes == mes)?.Valores.Sum();
+    var proximoFeriado = Dados.Feriados.FirstOrDefault(f => f.Data >= Hoje);
+    var entregas = Analise.ProximasEntregas(Hoje, 4);
+}
+
+<div class="cabeca-painel">
+    <div>
+        <p class="sobretitulo">@Formato.DataLonga(Hoje)</p>
+        <h2>Visão geral</h2>
+    </div>
+    @if (!diaUtil)
+    {
+        <p class="etiqueta-dia">@(feriadoHoje is not null ? $"Feriado: {feriadoHoje.Nome}" : "Fim de semana")</p>
+    }
+</div>
+
+<ul class="kpis">
+    <li class="kpi">
+        <span class="kpi-nome">Pessoas disponíveis</span>
+        @if (diaUtil)
+        {
+            <strong class="kpi-valor">@(Dados.Pessoas.Count - fora.Count)<small> de @Dados.Pessoas.Count</small></strong>
+            <span class="kpi-nota">@(fora.Count == 0 ? "Está toda a gente" : $"{fora.Count} fora hoje")</span>
+        }
+        else
+        {
+            <strong class="kpi-valor">—</strong>
+            <span class="kpi-nota">Hoje não é dia útil</span>
+        }
+    </li>
+    <li class="kpi">
+        <span class="kpi-nome">Projetos ativos</span>
+        <strong class="kpi-valor">@ativos</strong>
+        <span class="kpi-nota">de @Dados.Projetos.Count no total</span>
+    </li>
+    <li class="kpi">
+        <span class="kpi-nome">Horas em @Formato.Meses[Hoje.Month - 1]</span>
+        <strong class="kpi-valor">@(horasMes is { } h ? Formato.Numero(h) : "—")</strong>
+        <span class="kpi-nota">@(horasMes is null ? "Ainda sem registos" : "registadas pela equipa")</span>
+    </li>
+    <li class="kpi @(emRisco > 0 ? "kpi-alerta" : "")">
+        <span class="kpi-nome">Projetos em risco</span>
+        <strong class="kpi-valor">@if (emRisco > 0) { <span class="icone-nivel" aria-hidden="true">▲</span> }@emRisco</strong>
+        <button type="button" class="kpi-link" @onclick='() => IrPara.InvokeAsync("projetos")'>Ver os projetos →</button>
+    </li>
+</ul>
+
+<div class="grelha-geral">
+    <article class="cartao cartao-fora">
+        <h3>Fora hoje</h3>
+        @if (!diaUtil)
+        {
+            <p class="vazio">Hoje não é dia útil.</p>
+        }
+        else if (fora.Count == 0)
+        {
+            <p class="vazio">Ninguém está fora hoje.</p>
+        }
+        else
+        {
+            <ul class="lista-pessoas">
+                @foreach (var (p, a) in fora)
+                {
+                    <li>
+                        <Avatar Dados="Dados" Pessoa="p" />
+                        <div>
+                            <strong>@p.Nome</strong>
+                            <span>@a.Tipo@(string.IsNullOrEmpty(a.Nota) ? "" : $": {a.Nota}")</span>
+                        </div>
+                        <span class="volta">Volta a @Formato.DataCurta(Regresso(a.Fim))</span>
+                    </li>
+                }
+            </ul>
+        }
+    </article>
+
+    <article class="cartao">
+        <h3>Próximas entregas</h3>
+        @if (entregas.Count == 0)
+        {
+            <p class="vazio">Não há entregas marcadas.</p>
+        }
+        else
+        {
+            <ol class="lista-entregas">
+                @foreach (var p in entregas)
+                {
+                    var e = Analise.EstadoDe(p, Hoje);
+                    <li>
+                        <div class="entrega-data">
+                            <strong>@p.Entrega.Day</strong>
+                            <span>@Formato.MesesCurtos[p.Entrega.Month - 1]</span>
+                        </div>
+                        <div>
+                            <strong>@p.Nome</strong>
+                            <span>@p.Cliente · @Formato.Relativa(p.Entrega, Hoje)</span>
+                        </div>
+                        <span class="nivel @Ajuda.ClasseNivel(e.Nivel)"><span aria-hidden="true">@Ajuda.IconeNivel(e.Nivel)</span> @Ajuda.NomeNivel(e.Nivel)</span>
+                    </li>
+                }
+            </ol>
+        }
+    </article>
+
+
+    <div class="coluna-lado">
+        <article class="cartao cartao-feriado">
+            <h3>Próximo feriado</h3>
+            @if (proximoFeriado is null)
+            {
+                <p class="vazio">Sem feriados nos dados.</p>
+            }
+            else
+            {
+                <p class="feriado-data">@Formato.DataCurta(proximoFeriado.Data)</p>
+                <p><strong>@proximoFeriado.Nome</strong><br />
+                    <span>@Formato.DiasSemana[(int)proximoFeriado.Data.DayOfWeek] · @Formato.Relativa(proximoFeriado.Data, Hoje)@(proximoFeriado.Tipo == "Empresa" ? " · dado pela empresa" : "")</span></p>
+            }
+        </article>
+        <article class="cartao">
+            <h3>Avisos</h3>
+            <ul class="lista-avisos">
+                @foreach (var a in Dados.Avisos.Where(a => a.Data <= Hoje).Take(3))
+                {
+                    <li>
+                        <time datetime="@a.Data.ToString("yyyy-MM-dd")">@Formato.Data(a.Data)</time>
+                        <strong>@a.Titulo</strong>
+                        <p>@a.Texto</p>
+                    </li>
+                }
+            </ul>
+        </article>
+    </div>
+
+    <article class="cartao cartao-largo">
+        <h3>Horas registadas por departamento</h3>
+        <p class="cartao-sub">Últimos 6 meses até @Formato.MesLongo(mes). Somadas pelo script em Python a partir das folhas de horas.</p>
+        <GraficoHoras Dados="Dados" Meses="Analise.UltimosMeses(Hoje, 6)" />
+    </article>
+
+
+</div>
+
+@code {
+    [Parameter, EditorRequired] public PainelDados Dados { get; set; } = default!;
+    [Parameter, EditorRequired] public Analise Analise { get; set; } = default!;
+    [Parameter] public DateOnly Hoje { get; set; }
+    [Parameter] public EventCallback<string> IrPara { get; set; }
+
+    /// <summary>Primeiro dia útil depois do fim da ausência.</summary>
+    private DateOnly Regresso(DateOnly fim)
+    {
+        var d = fim.AddDays(1);
+        while (!Analise.Calendario.DiaUtil(d)) d = d.AddDays(1);
+        return d;
+    }
+}

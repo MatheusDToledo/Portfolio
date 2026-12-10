@@ -1,0 +1,231 @@
+@{
+    var primeiro = new DateOnly(MesVisto.Year, MesVisto.Month, 1);
+    var inicioGrelha = Calendario.InicioDaSemana(primeiro);
+    var semanas = (int)Math.Ceiling((primeiro.AddMonths(1).DayNumber - inicioGrelha.DayNumber) / 7.0);
+    var foraNoDia = Analise.ForaNoDia(DiaEscolhido);
+    var feriadoEscolhido = Analise.Calendario.FeriadoEm(DiaEscolhido);
+}
+
+<div class="cabeca-painel">
+    <div>
+        <p class="sobretitulo">Férias, formações e eventos</p>
+        <h2>Ausências</h2>
+    </div>
+</div>
+
+<div class="grelha-ausencias">
+    <article class="cartao calendario-cartao">
+        <div class="cal-cabeca">
+            <button type="button" class="btn-icone" @onclick="() => Mudar(-1)" aria-label="Mês anterior">‹</button>
+            <h3 aria-live="polite">@Formato.Meses[MesVisto.Month - 1] @MesVisto.Year</h3>
+            <button type="button" class="btn-icone" @onclick="() => Mudar(1)" aria-label="Mês seguinte">›</button>
+        </div>
+
+        <ul class="legenda legenda-tipos" aria-label="Legenda">
+            <li><span class="chip-tipo tipo-ferias" aria-hidden="true">AB</span>Férias</li>
+            <li><span class="chip-tipo tipo-formacao" aria-hidden="true">AB</span>Formação</li>
+            <li><span class="chip-tipo tipo-evento" aria-hidden="true">AB</span>Evento</li>
+            <li><span class="dia-feriado-amostra" aria-hidden="true"></span>Feriado</li>
+        </ul>
+
+        <div class="calendario">
+            <div class="cal-semana cal-nomes" aria-hidden="true">
+                @foreach (var n in new[] { "seg", "ter", "qua", "qui", "sex", "sáb", "dom" })
+                {
+                    <span>@n</span>
+                }
+            </div>
+            @for (var s = 0; s < semanas; s++)
+            {
+                <div class="cal-semana">
+                    @for (var d = 0; d < 7; d++)
+                    {
+                        var dia = inicioGrelha.AddDays(s * 7 + d);
+                        var doMes = dia.Month == MesVisto.Month;
+                        var feriado = Analise.Calendario.FeriadoEm(dia);
+                        var fora = doMes ? Analise.ForaNoDia(dia) : new();
+                        var util = Analise.Calendario.DiaUtil(dia);
+                        <div class="cal-celula">
+                            @if (doMes)
+                            {
+                                <button type="button"
+                                        class="cal-dia @(util ? "" : "nao-util") @(feriado is not null ? "feriado" : "") @(dia == Hoje ? "hoje" : "") @(dia == DiaEscolhido ? "escolhido" : "")"
+                                        aria-pressed="@(dia == DiaEscolhido ? "true" : "false")"
+                                        aria-label="@RotuloDia(dia, feriado, fora.Count)"
+                                        @onclick="() => DiaEscolhido = dia">
+                                    <span class="cal-num">@dia.Day</span>
+                                    @if (feriado is not null)
+                                    {
+                                        <span class="cal-feriado">@feriado.Nome</span>
+                                    }
+                                    @if (util && fora.Count > 0)
+                                    {
+                                        <span class="cal-fora" aria-hidden="true">
+                                            @foreach (var (p, a) in fora.Take(3))
+                                            {
+                                                <span class="chip-tipo @ClasseTipo(a.Tipo)">@p.Iniciais</span>
+                                            }
+                                            @if (fora.Count > 3)
+                                            {
+                                                <span class="chip-mais">+@(fora.Count - 3)</span>
+                                            }
+                                            <span class="cal-total">@fora.Count</span>
+                                        </span>
+                                    }
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+
+        <div class="dia-detalhe" aria-live="polite">
+            <h4>@Formato.DataLonga(DiaEscolhido)</h4>
+            @if (feriadoEscolhido is not null)
+            {
+                <p class="vazio">Feriado: @feriadoEscolhido.Nome.</p>
+            }
+            else if (Calendario.FimDeSemana(DiaEscolhido))
+            {
+                <p class="vazio">Fim de semana.</p>
+            }
+            else if (foraNoDia.Count == 0)
+            {
+                <p class="vazio">Toda a equipa está disponível.</p>
+            }
+            else
+            {
+                <ul class="lista-pessoas compacta">
+                    @foreach (var (p, a) in foraNoDia)
+                    {
+                        <li>
+                            <Avatar Dados="Dados" Pessoa="p" Pequeno="true" />
+                            <div><strong>@p.Nome</strong><span>@a.Tipo · @Formato.DataCurta(a.Inicio) a @Formato.DataCurta(a.Fim)</span></div>
+                        </li>
+                    }
+                </ul>
+            }
+        </div>
+    </article>
+
+    <article class="cartao simulador">
+        <h3>Simular um pedido de férias</h3>
+        <p class="cartao-sub">Conta os dias úteis (sem fins de semana nem feriados), mostra o saldo e avisa se alguém do mesmo departamento também está fora. <strong>Nada é enviado.</strong></p>
+
+        <form @onsubmit="Verificar" @onsubmit:preventDefault>
+            <div class="campo">
+                <label for="sim-pessoa">Pessoa</label>
+                <select id="sim-pessoa" @bind="PedidoPessoa" @bind:after="Verificar">
+                    @foreach (var grupo in Dados.Pessoas.GroupBy(p => p.Departamento).OrderBy(g => Dados.Departamentos.IndexOf(g.Key)))
+                    {
+                        <optgroup label="@grupo.Key">
+                            @foreach (var p in grupo.OrderBy(p => p.Nome))
+                            {
+                                <option value="@p.Id">@p.Nome</option>
+                            }
+                        </optgroup>
+                    }
+                </select>
+            </div>
+            <div class="campos-lado">
+                <div class="campo">
+                    <label for="sim-inicio">Primeiro dia</label>
+                    <input id="sim-inicio" type="date" @bind="PedidoInicio" @bind:after="Verificar" />
+                </div>
+                <div class="campo">
+                    <label for="sim-fim">Último dia</label>
+                    <input id="sim-fim" type="date" @bind="PedidoFim" @bind:after="Verificar" />
+                </div>
+            </div>
+            <p class="dica-form">O resultado atualiza-se sozinho quando mudas a pessoa ou as datas.</p>
+        </form>
+
+        <div class="resultado-pedido" aria-live="polite">
+            @if (Resultado is { } r)
+            {
+                <div class="res-numeros">
+                    <div><span>Dias úteis</span><strong>@r.DiasUteis</strong></div>
+                    <div><span>Por marcar em @PedidoInicio.Year</span><strong>@r.SaldoAntes.Restantes <small>→</small> @r.RestantesDepois</strong></div>
+                </div>
+                @if (r.Possivel && r.Alertas.Count == 0 && r.Conflitos.Count == 0)
+                {
+                    <p class="msg msg-ok"><span aria-hidden="true">✓</span> Pode pedir. Ninguém do departamento está fora nesses dias.</p>
+                }
+                @foreach (var e in r.Erros)
+                {
+                    <p class="msg msg-erro"><span aria-hidden="true">✕</span> @e</p>
+                }
+                @foreach (var a in r.Alertas)
+                {
+                    <p class="msg msg-alerta"><span aria-hidden="true">!</span> @a</p>
+                }
+                @if (r.Conflitos.Count > 0)
+                {
+                    <p class="msg msg-alerta"><span aria-hidden="true">!</span> Também estão fora, do mesmo departamento:</p>
+                    <ul class="lista-pessoas compacta">
+                        @foreach (var c in r.Conflitos)
+                        {
+                            <li>
+                                <Avatar Dados="Dados" Pessoa="c.Colega" Pequeno="true" />
+                                <div><strong>@c.Colega.Nome</strong><span>@c.Ausencia.Tipo · @Formato.DataCurta(c.Ausencia.Inicio) a @Formato.DataCurta(c.Ausencia.Fim)</span></div>
+                            </li>
+                        }
+                    </ul>
+                }
+            }
+        </div>
+    </article>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public PainelDados Dados { get; set; } = default!;
+    [Parameter, EditorRequired] public Analise Analise { get; set; } = default!;
+    [Parameter] public DateOnly Hoje { get; set; }
+
+    private DateOnly MesVisto;
+    private DateOnly DiaEscolhido;
+    private DateOnly? HojeAnterior;
+
+    private string PedidoPessoa = "tiago";
+    private DateOnly PedidoInicio;
+    private DateOnly PedidoFim;
+    private ResultadoPedido? Resultado;
+
+    protected override void OnParametersSet()
+    {
+        // Quando o dia do painel muda, o calendário salta para esse mês.
+        if (HojeAnterior == Hoje) return;
+        HojeAnterior = Hoje;
+        MesVisto = new DateOnly(Hoje.Year, Hoje.Month, 1);
+        DiaEscolhido = Hoje;
+        var segunda = Calendario.InicioDaSemana(Hoje.AddDays(21));
+        PedidoInicio = segunda;
+        PedidoFim = segunda.AddDays(4);
+        Verificar();
+    }
+
+    private void Mudar(int meses) => MesVisto = MesVisto.AddMonths(meses);
+
+    private void Verificar() => Resultado = Analise.SimularFerias(PedidoPessoa, PedidoInicio, PedidoFim, Hoje);
+
+    private static string ClasseTipo(string tipo) => tipo switch
+    {
+        "Férias" => "tipo-ferias",
+        "Formação" => "tipo-formacao",
+        _ => "tipo-evento",
+    };
+
+    private static string RotuloDia(DateOnly dia, Feriado? feriado, int fora)
+    {
+        var texto = $"{dia.Day} de {Formato.Meses[dia.Month - 1]}, {Formato.DiasSemana[(int)dia.DayOfWeek]}";
+        if (feriado is not null) return $"{texto}, feriado: {feriado.Nome}";
+        if (Calendario.FimDeSemana(dia)) return texto;
+        return fora switch
+        {
+            0 => $"{texto}, ninguém fora",
+            1 => $"{texto}, 1 pessoa fora",
+            _ => $"{texto}, {fora} pessoas fora",
+        };
+    }
+}

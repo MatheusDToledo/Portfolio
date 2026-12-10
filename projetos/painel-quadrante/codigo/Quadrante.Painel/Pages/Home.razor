@@ -1,0 +1,184 @@
+﻿@page "/"
+@page "/index.html"
+@inject HttpClient Http
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+
+<PageTitle>Quadrante · Painel interno (projeto fictício)</PageTitle>
+
+<a class="saltar" href="#conteudo">Saltar para o conteúdo</a>
+
+<header class="topo">
+    <div class="topo-linha">
+        <a class="marca" href="./" aria-label="Quadrante, início do painel">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+                <rect x="2" y="2" width="13" height="13" rx="3" />
+                <rect x="17" y="2" width="13" height="13" rx="3" />
+                <rect x="2" y="17" width="13" height="13" rx="3" />
+                <rect class="marca-cor" x="17" y="17" width="13" height="13" rx="3" />
+            </svg>
+            <span>Quadrante<small>painel interno</small></span>
+        </a>
+        <span class="selo-ficticio">Empresa fictícia</span>
+
+        <div class="topo-dia">
+            <label for="dia">Ver o painel no dia</label>
+            <div class="dia-controlos">
+                <button type="button" class="btn-icone" @onclick="() => MudarDia(-1)" aria-label="Dia anterior">‹</button>
+                <input id="dia" type="date" @bind="Hoje" min="2026-06-01" max="2027-12-31" />
+                <button type="button" class="btn-icone" @onclick="() => MudarDia(1)" aria-label="Dia seguinte">›</button>
+                @if (Hoje != HojeReal)
+                {
+                    <button type="button" class="btn-texto" @onclick="VoltarAHoje">Hoje</button>
+                }
+            </div>
+        </div>
+
+        <a class="voltar" href="../painel-quadrante-como-funciona.html">Como funciona</a>
+    </div>
+
+    <nav class="separadores" aria-label="Secções do painel">
+        <div role="tablist" aria-label="Secções do painel">
+            @for (var i = 0; i < Separadores.Length; i++)
+            {
+                var indice = i;
+                var s = Separadores[i];
+                <button type="button" role="tab" id="sep-@s.Id" aria-controls="painel-@s.Id"
+                        aria-selected="@(Atual == indice ? "true" : "false")"
+                        tabindex="@(Atual == indice ? 0 : -1)"
+                        @ref="Botoes[indice]"
+                        @onclick="() => Escolher(indice)"
+                        @onkeydown="e => Teclas(e, indice)">
+                    <span class="sep-icone" aria-hidden="true">@s.Icone</span>@s.Nome
+                    @if (s.Id == "projetos" && Analise is not null && EmRisco > 0)
+                    {
+                        <span class="contador" title="Projetos em risco"><span class="sr-only">, </span>@EmRisco<span class="sr-only"> em risco</span></span>
+                    }
+                </button>
+            }
+        </div>
+    </nav>
+</header>
+
+<main id="conteudo" tabindex="-1">
+    @if (Erro is not null)
+    {
+        <div class="caixa-erro" role="alert">
+            <h1>Não consegui abrir os dados</h1>
+            <p>@Erro</p>
+            <p>Se estás a correr o projeto no teu computador, corre primeiro <code>python scripts/gerar_dados.py</code>.</p>
+        </div>
+    }
+    else if (Dados is null || Analise is null)
+    {
+        <p class="a-carregar" role="status">A carregar os dados…</p>
+    }
+    else
+    {
+        <h1 class="sr-only">Painel interno da @Dados.Empresa.Nome</h1>
+        <p class="sr-only" aria-live="polite">A mostrar o dia @Formato.DataLonga(Hoje).</p>
+
+        <section role="tabpanel" id="painel-@Separadores[Atual].Id" aria-labelledby="sep-@Separadores[Atual].Id" class="painel">
+            @switch (Separadores[Atual].Id)
+            {
+                case "geral":
+                    <VisaoGeral Dados="Dados" Analise="Analise" Hoje="Hoje" IrPara="IrPara" />
+                    break;
+                case "equipa":
+                    <Equipa Dados="Dados" Analise="Analise" Hoje="Hoje" />
+                    break;
+                case "projetos":
+                    <Projetos Dados="Dados" Analise="Analise" Hoje="Hoje" />
+                    break;
+                case "ausencias":
+                    <Ausencias Dados="Dados" Analise="Analise" Hoje="Hoje" />
+                    break;
+            }
+        </section>
+    }
+</main>
+
+<footer class="rodape">
+    <p>
+        <strong>A Quadrante, Lda. é uma empresa fictícia.</strong> As pessoas, os clientes e os números foram inventados para este projeto.
+        @if (Dados?.HorasAte is { } ate)
+        {
+            <span> Horas registadas até @Formato.Data(ate).</span>
+        }
+    </p>
+    <p>Feito por <a href="../../index.html">Matheus Elias de Toledo</a> em C# (Blazor WebAssembly) e Python, com apoio de IA (Claude).</p>
+</footer>
+
+@code {
+    private record Separador(string Id, string Nome, string Icone);
+
+    private static readonly Separador[] Separadores =
+    [
+        new("geral", "Visão geral", "◰"),
+        new("equipa", "Equipa", "◉"),
+        new("projetos", "Projetos", "▤"),
+        new("ausencias", "Ausências", "▦"),
+    ];
+
+    private readonly ElementReference[] Botoes = new ElementReference[Separadores.Length];
+    private PainelDados? Dados;
+    private Analise? Analise;
+    private string? Erro;
+    private int Atual;
+    private static readonly DateOnly HojeReal = DateOnly.FromDateTime(DateTime.Now);
+    private DateOnly Hoje = HojeReal;
+
+    private int EmRisco => Dados!.Projetos.Count(p => Analise!.EstadoDe(p, Hoje).Nivel == Nivel.Risco);
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Um endereço como .../painel-quadrante/#projetos abre logo esse separador.
+        var hash = new Uri(Nav.Uri).Fragment.TrimStart('#');
+        var inicial = Array.FindIndex(Separadores, s => s.Id == hash);
+        if (inicial >= 0) Atual = inicial;
+
+        try
+        {
+            Dados = await Http.GetFromJsonAsync("data/painel.json", PainelJson.Default.PainelDados)
+                    ?? throw new InvalidOperationException("O ficheiro painel.json está vazio.");
+            Analise = new Analise(Dados);
+        }
+        catch (Exception e)
+        {
+            Erro = e.Message;
+        }
+    }
+
+    private void MudarDia(int dias) => Hoje = Hoje.AddDays(dias);
+
+    private void VoltarAHoje() => Hoje = HojeReal;
+
+    private async Task Escolher(int indice)
+    {
+        Atual = indice;
+        // Guarda o separador no endereço, sem recarregar a página.
+        await JS.InvokeVoidAsync("history.replaceState", null, "", "#" + Separadores[indice].Id);
+    }
+
+    private async Task IrPara(string id)
+    {
+        var i = Array.FindIndex(Separadores, s => s.Id == id);
+        if (i >= 0) await Escolher(i);
+    }
+
+    // Setas, Home e End mudam de separador (padrão ARIA "tabs").
+    private async Task Teclas(KeyboardEventArgs e, int indice)
+    {
+        var novo = e.Key switch
+        {
+            "ArrowRight" => (indice + 1) % Separadores.Length,
+            "ArrowLeft" => (indice - 1 + Separadores.Length) % Separadores.Length,
+            "Home" => 0,
+            "End" => Separadores.Length - 1,
+            _ => -1,
+        };
+        if (novo < 0) return;
+        await Escolher(novo);
+        await Botoes[novo].FocusAsync();
+    }
+}

@@ -1,0 +1,12 @@
+{
+  "nome": "Quadrante, Lda.",
+  "descricao": "Empresa fictícia de software e serviços informáticos, criada para este projeto.",
+  "local": "Almada",
+  "anos": [2026, 2027],
+  "tolerancias": [
+    { "data": "2026-12-24", "nome": "Tolerância de Natal" },
+    { "data": "2026-12-31", "nome": "Tolerância de Ano Novo" },
+    { "data": "2027-12-24", "nome": "Tolerância de Natal" },
+    { "data": "2027-12-31", "nome": "Tolerância de Ano Novo" }
+  ]
+}

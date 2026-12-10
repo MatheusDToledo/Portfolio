@@ -1,0 +1,152 @@
+@* Gráfico de barras empilhadas, desenhado em SVG a partir dos dados. Sem bibliotecas. *@
+
+@if (Meses.Count == 0)
+{
+    <p class="vazio">Ainda não há horas registadas até este dia.</p>
+}
+else
+{
+    <ul class="legenda" aria-label="Legenda">
+        @for (var d = 0; d < Dados.Departamentos.Count; d++)
+        {
+            <li><span class="amostra d@(d + 1)" aria-hidden="true"></span>@Dados.Departamentos[d]</li>
+        }
+    </ul>
+
+    <div class="grafico">
+        <svg viewBox="0 0 @L @A" role="img" aria-labelledby="grafico-titulo">
+            <title id="grafico-titulo">Horas registadas por departamento, de @Formato.MesLongo(Meses[0].Mes) a @Formato.MesLongo(Meses[^1].Mes). Os valores estão na tabela por baixo.</title>
+
+            @* Grelha e eixo *@
+            @for (var i = 0; i <= Linhas; i++)
+            {
+                var v = Maximo / Linhas * i;
+                var y = Y(v);
+                <g>
+                    <line class="grelha" x1="@MargemEsq" x2="@(L - MargemDir)" y1="@F(y)" y2="@F(y)" />
+                    <text class="eixo" x="@(MargemEsq - 8)" y="@F(y + 4)" text-anchor="end">@Formato.Numero(v)</text>
+                </g>
+            }
+
+            @for (var i = 0; i < Meses.Count; i++)
+            {
+                var indice = i;
+                var m = Meses[i];
+                var x = XBarra(i);
+                var base_ = Y(0);
+                var acumulado = 0.0;
+                var ultimo = UltimoComValor(m);
+                <g class="barra @(Ativo == i ? "ativa" : "") @(Ativo is not null && Ativo != i ? "apagada" : "")">
+                    @for (var d = 0; d < m.Valores.Count; d++)
+                    {
+                        var valor = m.Valores[d];
+                        if (valor <= 0) continue;
+                        var y0 = Y(acumulado);
+                        acumulado += valor;
+                        var y1 = Y(acumulado);
+                        <path class="seg d@(d + 1)" d="@Segmento(x, y1, LarguraBarra, y0 - y1, d == ultimo)" />
+                    }
+                    <text class="total" x="@F(x + LarguraBarra / 2)" y="@F(Y(acumulado) - 8)" text-anchor="middle">@Formato.Numero(acumulado)</text>
+                    <text class="eixo" x="@F(x + LarguraBarra / 2)" y="@F(base_ + 20)" text-anchor="middle">@Formato.MesCurto(m.Mes)</text>
+                    <rect class="alvo" x="@F(x - Passo * 0.15)" y="@MargemTopo" width="@F(LarguraBarra + Passo * 0.3)" height="@F(base_ - MargemTopo)"
+                          tabindex="0" role="button" aria-label="@Formato.MesLongo(m.Mes): @Formato.Numero(acumulado) horas. Ver detalhe."
+                          @onmouseenter="() => Ativo = indice" @onfocus="() => Ativo = indice"
+                          @onmouseleave="() => Ativo = null" @onblur="() => Ativo = null" />
+                </g>
+            }
+            <line class="base" x1="@MargemEsq" x2="@(L - MargemDir)" y1="@F(Y(0))" y2="@F(Y(0))" />
+        </svg>
+
+        @if (Ativo is { } a && a < Meses.Count)
+        {
+            var m = Meses[a];
+            var esquerda = (XBarra(a) + LarguraBarra / 2) / L * 100;
+            <div class="dica @(esquerda > 60 ? "dica-esq" : "")" style="left:@F(esquerda)%" role="status">
+                <strong>@Formato.MesLongo(m.Mes)</strong>
+                <ul>
+                    @for (var d = m.Valores.Count - 1; d >= 0; d--)
+                    {
+                        <li><span class="amostra d@(d + 1)" aria-hidden="true"></span>@Dados.Departamentos[d]<b>@Formato.Horas(Math.Round(m.Valores[d]))</b></li>
+                    }
+                </ul>
+                <p>Total <b>@Formato.Horas(Math.Round(m.Valores.Sum()))</b></p>
+            </div>
+        }
+    </div>
+
+    <details class="tabela-dados">
+        <summary>Ver os valores em tabela</summary>
+        <div class="tabela-rolar">
+            <table>
+                <caption class="sr-only">Horas registadas por departamento e por mês</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Departamento</th>
+                        @foreach (var m in Meses)
+                        {
+                            <th scope="col">@Formato.MesCurto(m.Mes)</th>
+                        }
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (var d = 0; d < Dados.Departamentos.Count; d++)
+                    {
+                        <tr>
+                            <th scope="row">@Dados.Departamentos[d]</th>
+                            @foreach (var m in Meses)
+                            {
+                                <td>@Formato.Numero(m.Valores.ElementAtOrDefault(d))</td>
+                            }
+                        </tr>
+                    }
+                    <tr class="linha-total">
+                        <th scope="row">Total</th>
+                        @foreach (var m in Meses)
+                        {
+                            <td>@Formato.Numero(m.Valores.Sum())</td>
+                        }
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </details>
+}
+
+@code {
+    [Parameter, EditorRequired] public PainelDados Dados { get; set; } = default!;
+    [Parameter, EditorRequired] public List<HorasMes> Meses { get; set; } = [];
+
+    private const double L = 640, A = 280;
+    private const double MargemEsq = 52, MargemDir = 12, MargemTopo = 26, MargemBaixo = 30;
+    private int? Ativo;
+
+    private double Passo => (L - MargemEsq - MargemDir) / Math.Max(Meses.Count, 1);
+    private double LarguraBarra => Math.Min(56, Passo * 0.56);
+    private double XBarra(int i) => MargemEsq + Passo * i + (Passo - LarguraBarra) / 2;
+
+    // Eixo com números "redondos": de 500 em 500 (ou de 1000 em 1000 se os valores forem grandes).
+    private double Maior => Meses.Count == 0 ? 0 : Meses.Max(m => m.Valores.Sum());
+    private double PassoEixo => Maior > 3000 ? 1000 : 500;
+    private double Maximo => Math.Max(PassoEixo, Math.Ceiling(Maior / PassoEixo) * PassoEixo);
+    private int Linhas => (int)(Maximo / PassoEixo);
+
+    private double Y(double v) => A - MargemBaixo - v / Maximo * (A - MargemBaixo - MargemTopo);
+
+    private static int UltimoComValor(HorasMes m)
+    {
+        for (var d = m.Valores.Count - 1; d >= 0; d--)
+            if (m.Valores[d] > 0) return d;
+        return -1;
+    }
+
+    private static string F(double v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
+
+    // Retângulo; o segmento de cima tem os cantos de cima arredondados (4px).
+    private static string Segmento(double x, double y, double w, double h, bool topo)
+    {
+        if (!topo || h < 5)
+            return $"M{F(x)},{F(y)}h{F(w)}v{F(h)}h{F(-w)}Z";
+        const double r = 4;
+        return $"M{F(x)},{F(y + h)}V{F(y + r)}Q{F(x)},{F(y)} {F(x + r)},{F(y)}H{F(x + w - r)}Q{F(x + w)},{F(y)} {F(x + w)},{F(y + r)}V{F(y + h)}Z";
+    }
+}

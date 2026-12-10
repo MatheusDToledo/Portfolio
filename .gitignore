@@ -9,3 +9,9 @@ desktop.ini
 
 # Definições locais do PHP (palavras-passe)
 projetos/*/api/config.php
+
+# Ficheiros de compilação do .NET (o site publicado fica em projetos/<slug>/_framework)
+projetos/*/codigo/**/bin/
+projetos/*/codigo/**/obj/
+projetos/*/codigo/.vs/
+__pycache__/

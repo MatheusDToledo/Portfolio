@@ -1,0 +1,8 @@
+<span class="avatar @Ajuda.ClasseDepto(Dados, Pessoa.Departamento) @(Pequeno ? "avatar-p" : "")"
+      title="@(Pequeno ? Pessoa.Nome : null)" aria-hidden="true">@Pessoa.Iniciais</span>
+
+@code {
+    [Parameter, EditorRequired] public PainelDados Dados { get; set; } = default!;
+    [Parameter, EditorRequired] public Pessoa Pessoa { get; set; } = default!;
+    [Parameter] public bool Pequeno { get; set; }
+}

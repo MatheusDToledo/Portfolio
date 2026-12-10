@@ -1,0 +1,15 @@
+id,nome,cargo,departamento,local,extensao,entrada,dias_ferias,competencias
+ana,Ana Marques,Diretora-geral,Gestão,Escritório,201,2015-03-02,25,Gestão de equipas;Orçamentos;Clientes
+carla,Carla Mendes,Gestora de projetos,Gestão,Misto,202,2019-09-16,23,Scrum;Planeamento;Clientes
+rui,Rui Fonseca,Programador sénior,Desenvolvimento,Misto,211,2017-01-09,24,C#;.NET;SQL Server;Revisão de código
+beatriz,Beatriz Lopes,Programadora,Desenvolvimento,Remoto,212,2021-04-12,22,JavaScript;React;APIs REST
+nuno,Nuno Gaspar,Programador web,Desenvolvimento,Escritório,213,2020-10-05,22,Drupal;PHP;MySQL;Linux
+rita,Rita Vieira,Analista de dados,Desenvolvimento,Misto,214,2022-02-07,22,Python;SQL;Power BI
+tiago,Tiago Carvalho,Programador júnior,Desenvolvimento,Escritório,215,2024-09-02,22,C#;HTML;CSS
+andre,André Matos,Estagiário de programação,Desenvolvimento,Escritório,216,2026-09-14,22,Python;HTML;Git
+ines,Inês Sousa,Designer UI/UX,Design,Misto,221,2019-05-20,23,Figma;Acessibilidade;Protótipos
+diogo,Diogo Pereira,Designer gráfico,Design,Escritório,222,2023-03-06,22,Identidade visual;Ilustração;Figma
+marta,Marta Ribeiro,Administradora de sistemas,Infraestrutura,Escritório,231,2016-11-14,24,Linux;Azure;Cópias de segurança
+joao,João Teixeira,Técnico de redes,Infraestrutura,Escritório,232,2022-06-01,22,Redes;Wi-Fi;Firewalls
+pedro,Pedro Almeida,Técnico de apoio,Apoio ao cliente,Escritório,241,2020-01-13,22,Helpdesk;Windows;Formação de utilizadores
+sofia,Sofia Correia,Técnica de apoio,Apoio ao cliente,Misto,242,2023-10-02,22,Helpdesk;Microsoft 365;Documentação

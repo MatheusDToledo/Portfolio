@@ -1,0 +1,34 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quadrante.Painel", "Quadrante.Painel\Quadrante.Painel.csproj", "{FF627A22-20D4-4C07-86F6-29B35B087410}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quadrante.Logica", "Quadrante.Logica\Quadrante.Logica.csproj", "{2052F3DF-6527-49A4-87F0-92A6DAF3CA07}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Quadrante.Testes", "Quadrante.Testes\Quadrante.Testes.csproj", "{559C1B44-325F-4A7B-AFED-B1C10350D97A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FF627A22-20D4-4C07-86F6-29B35B087410}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FF627A22-20D4-4C07-86F6-29B35B087410}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FF627A22-20D4-4C07-86F6-29B35B087410}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FF627A22-20D4-4C07-86F6-29B35B087410}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2052F3DF-6527-49A4-87F0-92A6DAF3CA07}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2052F3DF-6527-49A4-87F0-92A6DAF3CA07}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2052F3DF-6527-49A4-87F0-92A6DAF3CA07}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2052F3DF-6527-49A4-87F0-92A6DAF3CA07}.Release|Any CPU.Build.0 = Release|Any CPU
+		{559C1B44-325F-4A7B-AFED-B1C10350D97A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{559C1B44-325F-4A7B-AFED-B1C10350D97A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{559C1B44-325F-4A7B-AFED-B1C10350D97A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{559C1B44-325F-4A7B-AFED-B1C10350D97A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

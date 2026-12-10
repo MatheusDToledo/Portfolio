@@ -1,0 +1,14 @@
+<Router AppAssembly="@typeof(App).Assembly">
+    <Found Context="routeData">
+        <RouteView RouteData="@routeData" DefaultLayout="@typeof(MainLayout)" />
+    </Found>
+    <NotFound>
+        <PageTitle>Página não encontrada · Quadrante</PageTitle>
+        <LayoutView Layout="@typeof(MainLayout)">
+            <main class="vazio-pagina">
+                <h1>Esta página não existe</h1>
+                <p><a href="./">Voltar ao painel</a></p>
+            </main>
+        </LayoutView>
+    </NotFound>
+</Router>

@@ -1,0 +1,29 @@
+pessoa,tipo,inicio,fim,nota
+ana,Férias,2026-08-03,2026-08-21,
+carla,Férias,2026-07-20,2026-07-31,
+rui,Férias,2026-08-17,2026-08-28,
+beatriz,Férias,2026-07-06,2026-07-17,
+nuno,Férias,2026-08-24,2026-09-04,
+rita,Férias,2026-07-27,2026-08-07,
+tiago,Férias,2026-08-10,2026-08-21,
+ines,Férias,2026-09-07,2026-09-18,
+diogo,Férias,2026-08-03,2026-08-14,
+marta,Férias,2026-07-13,2026-07-24,
+joao,Férias,2026-08-24,2026-09-04,
+pedro,Férias,2026-07-27,2026-08-07,
+sofia,Férias,2026-08-10,2026-08-21,
+rita,Formação,2026-10-19,2026-10-21,Curso de análise de dados
+rui,Férias,2026-12-07,2026-12-11,
+ines,Formação,2026-12-10,2026-12-11,Conferência de acessibilidade web
+andre,Formação,2026-12-14,2026-12-14,Dia de integração
+beatriz,Férias,2026-12-24,2026-12-31,
+pedro,Férias,2026-12-21,2027-01-01,
+sofia,Férias,2026-12-28,2027-01-08,
+ana,Férias,2026-12-28,2027-01-04,
+joao,Formação,2027-01-18,2027-01-20,Certificação em redes
+marta,Férias,2027-02-08,2027-02-12,
+tiago,Férias,2027-03-22,2027-03-26,
+carla,Férias,2027-03-29,2027-04-02,
+nuno,Evento,2027-04-15,2027-04-16,Encontro da comunidade Drupal
+diogo,Férias,2027-05-03,2027-05-07,
+rita,Férias,2027-06-07,2027-06-18,

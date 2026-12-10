@@ -1,0 +1,9 @@
+id,nome,cliente,estado,responsavel,equipa,inicio,entrega,horas_orcadas,progresso
+P01,Site novo com reservas,Escola de Surf Ondaverde,Em curso,rui,rui;tiago;ines,2026-10-05,2027-01-22,320,55
+P02,App de marcação de aulas,Ginásio Pulso,Em curso,beatriz,beatriz;andre;diogo,2026-09-14,2026-12-18,260,85
+P03,Migração para a nuvem,Transportes Ribamar,Em curso,marta,marta;joao;rui,2026-08-03,2027-02-26,400,40
+P04,Catálogo online em Drupal,Biblioteca de Vale Alto,Em revisão,nuno,nuno;ines,2026-07-06,2026-12-11,220,95
+P05,Identidade visual,Ótica Lumen,Concluído,ines,ines;diogo,2026-06-01,2026-09-30,120,100
+P06,Painel de vendas,Hotel Arriba,Planeado,rita,rita;beatriz,2027-01-11,2027-04-30,300,0
+P07,Renovação da rede Wi-Fi,Hotel Arriba,Em curso,joao,joao;marta,2026-11-02,2027-01-15,140,20
+P08,Novo site da Quadrante,Quadrante (interno),Planeado,diogo,diogo;tiago,2027-02-01,2027-05-28,160,0

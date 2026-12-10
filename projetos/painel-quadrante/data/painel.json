@@ -1,0 +1,1183 @@
+{
+ "empresa": {
+  "nome": "Quadrante, Lda.",
+  "descricao": "Empresa fictícia de software e serviços informáticos, criada para este projeto.",
+  "local": "Almada"
+ },
+ "gerado_em": "2026-12-10T02:13:12",
+ "horas_ate": "2026-12-11",
+ "departamentos": [
+  "Desenvolvimento",
+  "Design",
+  "Infraestrutura",
+  "Apoio ao cliente",
+  "Gestão"
+ ],
+ "pessoas": [
+  {
+   "id": "ana",
+   "nome": "Ana Marques",
+   "cargo": "Diretora-geral",
+   "departamento": "Gestão",
+   "local": "Escritório",
+   "extensao": "201",
+   "entrada": "2015-03-02",
+   "dias_ferias": 25,
+   "competencias": [
+    "Gestão de equipas",
+    "Orçamentos",
+    "Clientes"
+   ],
+   "horas_total": 937.5
+  },
+  {
+   "id": "carla",
+   "nome": "Carla Mendes",
+   "cargo": "Gestora de projetos",
+   "departamento": "Gestão",
+   "local": "Misto",
+   "extensao": "202",
+   "entrada": "2019-09-16",
+   "dias_ferias": 23,
+   "competencias": [
+    "Scrum",
+    "Planeamento",
+    "Clientes"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "rui",
+   "nome": "Rui Fonseca",
+   "cargo": "Programador sénior",
+   "departamento": "Desenvolvimento",
+   "local": "Misto",
+   "extensao": "211",
+   "entrada": "2017-01-09",
+   "dias_ferias": 24,
+   "competencias": [
+    "C#",
+    ".NET",
+    "SQL Server",
+    "Revisão de código"
+   ],
+   "horas_total": 937.5
+  },
+  {
+   "id": "beatriz",
+   "nome": "Beatriz Lopes",
+   "cargo": "Programadora",
+   "departamento": "Desenvolvimento",
+   "local": "Remoto",
+   "extensao": "212",
+   "entrada": "2021-04-12",
+   "dias_ferias": 22,
+   "competencias": [
+    "JavaScript",
+    "React",
+    "APIs REST"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "nuno",
+   "nome": "Nuno Gaspar",
+   "cargo": "Programador web",
+   "departamento": "Desenvolvimento",
+   "local": "Escritório",
+   "extensao": "213",
+   "entrada": "2020-10-05",
+   "dias_ferias": 22,
+   "competencias": [
+    "Drupal",
+    "PHP",
+    "MySQL",
+    "Linux"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "rita",
+   "nome": "Rita Vieira",
+   "cargo": "Analista de dados",
+   "departamento": "Desenvolvimento",
+   "local": "Misto",
+   "extensao": "214",
+   "entrada": "2022-02-07",
+   "dias_ferias": 22,
+   "competencias": [
+    "Python",
+    "SQL",
+    "Power BI"
+   ],
+   "horas_total": 952.5
+  },
+  {
+   "id": "tiago",
+   "nome": "Tiago Carvalho",
+   "cargo": "Programador júnior",
+   "departamento": "Desenvolvimento",
+   "local": "Escritório",
+   "extensao": "215",
+   "entrada": "2024-09-02",
+   "dias_ferias": 22,
+   "competencias": [
+    "C#",
+    "HTML",
+    "CSS"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "andre",
+   "nome": "André Matos",
+   "cargo": "Estagiário de programação",
+   "departamento": "Desenvolvimento",
+   "local": "Escritório",
+   "extensao": "216",
+   "entrada": "2026-09-14",
+   "dias_ferias": 22,
+   "competencias": [
+    "Python",
+    "HTML",
+    "Git"
+   ],
+   "horas_total": 487.5
+  },
+  {
+   "id": "ines",
+   "nome": "Inês Sousa",
+   "cargo": "Designer UI/UX",
+   "departamento": "Design",
+   "local": "Misto",
+   "extensao": "221",
+   "entrada": "2019-05-20",
+   "dias_ferias": 23,
+   "competencias": [
+    "Figma",
+    "Acessibilidade",
+    "Protótipos"
+   ],
+   "horas_total": 960.0
+  },
+  {
+   "id": "diogo",
+   "nome": "Diogo Pereira",
+   "cargo": "Designer gráfico",
+   "departamento": "Design",
+   "local": "Escritório",
+   "extensao": "222",
+   "entrada": "2023-03-06",
+   "dias_ferias": 22,
+   "competencias": [
+    "Identidade visual",
+    "Ilustração",
+    "Figma"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "marta",
+   "nome": "Marta Ribeiro",
+   "cargo": "Administradora de sistemas",
+   "departamento": "Infraestrutura",
+   "local": "Escritório",
+   "extensao": "231",
+   "entrada": "2016-11-14",
+   "dias_ferias": 24,
+   "competencias": [
+    "Linux",
+    "Azure",
+    "Cópias de segurança"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "joao",
+   "nome": "João Teixeira",
+   "cargo": "Técnico de redes",
+   "departamento": "Infraestrutura",
+   "local": "Escritório",
+   "extensao": "232",
+   "entrada": "2022-06-01",
+   "dias_ferias": 22,
+   "competencias": [
+    "Redes",
+    "Wi-Fi",
+    "Firewalls"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "pedro",
+   "nome": "Pedro Almeida",
+   "cargo": "Técnico de apoio",
+   "departamento": "Apoio ao cliente",
+   "local": "Escritório",
+   "extensao": "241",
+   "entrada": "2020-01-13",
+   "dias_ferias": 22,
+   "competencias": [
+    "Helpdesk",
+    "Windows",
+    "Formação de utilizadores"
+   ],
+   "horas_total": 975.0
+  },
+  {
+   "id": "sofia",
+   "nome": "Sofia Correia",
+   "cargo": "Técnica de apoio",
+   "departamento": "Apoio ao cliente",
+   "local": "Misto",
+   "extensao": "242",
+   "entrada": "2023-10-02",
+   "dias_ferias": 22,
+   "competencias": [
+    "Helpdesk",
+    "Microsoft 365",
+    "Documentação"
+   ],
+   "horas_total": 975.0
+  }
+ ],
+ "projetos": [
+  {
+   "id": "P01",
+   "nome": "Site novo com reservas",
+   "cliente": "Escola de Surf Ondaverde",
+   "estado": "Em curso",
+   "responsavel": "rui",
+   "equipa": [
+    "rui",
+    "tiago",
+    "ines"
+   ],
+   "inicio": "2026-10-05",
+   "entrega": "2027-01-22",
+   "horas_orcadas": 320.0,
+   "progresso": 55,
+   "horas_semanais": [
+    {
+     "semana": "2026-10-05",
+     "horas": 18.0
+    },
+    {
+     "semana": "2026-10-12",
+     "horas": 20.0
+    },
+    {
+     "semana": "2026-10-19",
+     "horas": 19.5
+    },
+    {
+     "semana": "2026-10-26",
+     "horas": 19.0
+    },
+    {
+     "semana": "2026-11-02",
+     "horas": 18.5
+    },
+    {
+     "semana": "2026-11-09",
+     "horas": 20.5
+    },
+    {
+     "semana": "2026-11-16",
+     "horas": 16.5
+    },
+    {
+     "semana": "2026-11-23",
+     "horas": 20.5
+    },
+    {
+     "semana": "2026-11-30",
+     "horas": 20.0
+    },
+    {
+     "semana": "2026-12-07",
+     "horas": 10.5
+    }
+   ]
+  },
+  {
+   "id": "P02",
+   "nome": "App de marcação de aulas",
+   "cliente": "Ginásio Pulso",
+   "estado": "Em curso",
+   "responsavel": "beatriz",
+   "equipa": [
+    "beatriz",
+    "andre",
+    "diogo"
+   ],
+   "inicio": "2026-09-14",
+   "entrega": "2026-12-18",
+   "horas_orcadas": 260.0,
+   "progresso": 85,
+   "horas_semanais": [
+    {
+     "semana": "2026-09-14",
+     "horas": 17.5
+    },
+    {
+     "semana": "2026-09-21",
+     "horas": 17.5
+    },
+    {
+     "semana": "2026-09-28",
+     "horas": 17.0
+    },
+    {
+     "semana": "2026-10-05",
+     "horas": 16.0
+    },
+    {
+     "semana": "2026-10-12",
+     "horas": 18.0
+    },
+    {
+     "semana": "2026-10-19",
+     "horas": 18.0
+    },
+    {
+     "semana": "2026-10-26",
+     "horas": 17.5
+    },
+    {
+     "semana": "2026-11-02",
+     "horas": 18.0
+    },
+    {
+     "semana": "2026-11-09",
+     "horas": 16.0
+    },
+    {
+     "semana": "2026-11-16",
+     "horas": 17.0
+    },
+    {
+     "semana": "2026-11-23",
+     "horas": 16.5
+    },
+    {
+     "semana": "2026-11-30",
+     "horas": 19.0
+    },
+    {
+     "semana": "2026-12-07",
+     "horas": 18.5
+    }
+   ]
+  },
+  {
+   "id": "P03",
+   "nome": "Migração para a nuvem",
+   "cliente": "Transportes Ribamar",
+   "estado": "Em curso",
+   "responsavel": "marta",
+   "equipa": [
+    "marta",
+    "joao",
+    "rui"
+   ],
+   "inicio": "2026-08-03",
+   "entrega": "2027-02-26",
+   "horas_orcadas": 400.0,
+   "progresso": 40,
+   "horas_semanais": [
+    {
+     "semana": "2026-08-03",
+     "horas": 11.5
+    },
+    {
+     "semana": "2026-08-10",
+     "horas": 12.5
+    },
+    {
+     "semana": "2026-08-17",
+     "horas": 8.5
+    },
+    {
+     "semana": "2026-08-24",
+     "horas": 6.0
+    },
+    {
+     "semana": "2026-08-31",
+     "horas": 8.0
+    },
+    {
+     "semana": "2026-09-07",
+     "horas": 11.0
+    },
+    {
+     "semana": "2026-09-14",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-09-21",
+     "horas": 11.5
+    },
+    {
+     "semana": "2026-09-28",
+     "horas": 13.0
+    },
+    {
+     "semana": "2026-10-05",
+     "horas": 14.0
+    },
+    {
+     "semana": "2026-10-12",
+     "horas": 12.5
+    },
+    {
+     "semana": "2026-10-19",
+     "horas": 9.5
+    },
+    {
+     "semana": "2026-10-26",
+     "horas": 13.0
+    },
+    {
+     "semana": "2026-11-02",
+     "horas": 11.5
+    },
+    {
+     "semana": "2026-11-09",
+     "horas": 12.5
+    },
+    {
+     "semana": "2026-11-16",
+     "horas": 11.0
+    },
+    {
+     "semana": "2026-11-23",
+     "horas": 11.0
+    },
+    {
+     "semana": "2026-11-30",
+     "horas": 12.0
+    },
+    {
+     "semana": "2026-12-07",
+     "horas": 9.0
+    }
+   ]
+  },
+  {
+   "id": "P04",
+   "nome": "Catálogo online em Drupal",
+   "cliente": "Biblioteca de Vale Alto",
+   "estado": "Em revisão",
+   "responsavel": "nuno",
+   "equipa": [
+    "nuno",
+    "ines"
+   ],
+   "inicio": "2026-07-06",
+   "entrega": "2026-12-11",
+   "horas_orcadas": 220.0,
+   "progresso": 95,
+   "horas_semanais": [
+    {
+     "semana": "2026-07-06",
+     "horas": 10.5
+    },
+    {
+     "semana": "2026-07-13",
+     "horas": 10.5
+    },
+    {
+     "semana": "2026-07-20",
+     "horas": 9.5
+    },
+    {
+     "semana": "2026-07-27",
+     "horas": 9.0
+    },
+    {
+     "semana": "2026-08-03",
+     "horas": 11.0
+    },
+    {
+     "semana": "2026-08-10",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-08-17",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-08-24",
+     "horas": 2.5
+    },
+    {
+     "semana": "2026-08-31",
+     "horas": 3.0
+    },
+    {
+     "semana": "2026-09-07",
+     "horas": 7.0
+    },
+    {
+     "semana": "2026-09-14",
+     "horas": 7.0
+    },
+    {
+     "semana": "2026-09-21",
+     "horas": 10.5
+    },
+    {
+     "semana": "2026-09-28",
+     "horas": 8.5
+    },
+    {
+     "semana": "2026-10-05",
+     "horas": 9.5
+    },
+    {
+     "semana": "2026-10-12",
+     "horas": 11.0
+    },
+    {
+     "semana": "2026-10-19",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-10-26",
+     "horas": 9.5
+    },
+    {
+     "semana": "2026-11-02",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-11-09",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-11-16",
+     "horas": 9.0
+    },
+    {
+     "semana": "2026-11-23",
+     "horas": 9.0
+    },
+    {
+     "semana": "2026-11-30",
+     "horas": 10.0
+    },
+    {
+     "semana": "2026-12-07",
+     "horas": 10.0
+    }
+   ]
+  },
+  {
+   "id": "P05",
+   "nome": "Identidade visual",
+   "cliente": "Ótica Lumen",
+   "estado": "Concluído",
+   "responsavel": "ines",
+   "equipa": [
+    "ines",
+    "diogo"
+   ],
+   "inicio": "2026-06-01",
+   "entrega": "2026-09-30",
+   "horas_orcadas": 120.0,
+   "progresso": 100,
+   "horas_semanais": [
+    {
+     "semana": "2026-06-01",
+     "horas": 6.0
+    },
+    {
+     "semana": "2026-06-08",
+     "horas": 8.0
+    },
+    {
+     "semana": "2026-06-15",
+     "horas": 7.0
+    },
+    {
+     "semana": "2026-06-22",
+     "horas": 7.0
+    },
+    {
+     "semana": "2026-06-29",
+     "horas": 8.0
+    },
+    {
+     "semana": "2026-07-06",
+     "horas": 8.5
+    },
+    {
+     "semana": "2026-07-13",
+     "horas": 6.5
+    },
+    {
+     "semana": "2026-07-20",
+     "horas": 5.0
+    },
+    {
+     "semana": "2026-07-27",
+     "horas": 6.0
+    },
+    {
+     "semana": "2026-08-03",
+     "horas": 4.0
+    },
+    {
+     "semana": "2026-08-10",
+     "horas": 4.0
+    },
+    {
+     "semana": "2026-08-17",
+     "horas": 8.0
+    },
+    {
+     "semana": "2026-08-24",
+     "horas": 7.0
+    },
+    {
+     "semana": "2026-08-31",
+     "horas": 9.0
+    },
+    {
+     "semana": "2026-09-07",
+     "horas": 4.0
+    },
+    {
+     "semana": "2026-09-14",
+     "horas": 3.5
+    },
+    {
+     "semana": "2026-09-21",
+     "horas": 7.5
+    },
+    {
+     "semana": "2026-09-28",
+     "horas": 7.5
+    }
+   ]
+  },
+  {
+   "id": "P06",
+   "nome": "Painel de vendas",
+   "cliente": "Hotel Arriba",
+   "estado": "Planeado",
+   "responsavel": "rita",
+   "equipa": [
+    "rita",
+    "beatriz"
+   ],
+   "inicio": "2027-01-11",
+   "entrega": "2027-04-30",
+   "horas_orcadas": 300.0,
+   "progresso": 0,
+   "horas_semanais": []
+  },
+  {
+   "id": "P07",
+   "nome": "Renovação da rede Wi-Fi",
+   "cliente": "Hotel Arriba",
+   "estado": "Em curso",
+   "responsavel": "joao",
+   "equipa": [
+    "joao",
+    "marta"
+   ],
+   "inicio": "2026-11-02",
+   "entrega": "2027-01-15",
+   "horas_orcadas": 140.0,
+   "progresso": 20,
+   "horas_semanais": [
+    {
+     "semana": "2026-11-02",
+     "horas": 16.0
+    },
+    {
+     "semana": "2026-11-09",
+     "horas": 16.0
+    },
+    {
+     "semana": "2026-11-16",
+     "horas": 15.5
+    },
+    {
+     "semana": "2026-11-23",
+     "horas": 15.0
+    },
+    {
+     "semana": "2026-11-30",
+     "horas": 15.5
+    },
+    {
+     "semana": "2026-12-07",
+     "horas": 15.5
+    }
+   ]
+  },
+  {
+   "id": "P08",
+   "nome": "Novo site da Quadrante",
+   "cliente": "Quadrante (interno)",
+   "estado": "Planeado",
+   "responsavel": "diogo",
+   "equipa": [
+    "diogo",
+    "tiago"
+   ],
+   "inicio": "2027-02-01",
+   "entrega": "2027-05-28",
+   "horas_orcadas": 160.0,
+   "progresso": 0,
+   "horas_semanais": []
+  }
+ ],
+ "ausencias": [
+  {
+   "pessoa": "ana",
+   "tipo": "Férias",
+   "inicio": "2026-08-03",
+   "fim": "2026-08-21",
+   "nota": ""
+  },
+  {
+   "pessoa": "carla",
+   "tipo": "Férias",
+   "inicio": "2026-07-20",
+   "fim": "2026-07-31",
+   "nota": ""
+  },
+  {
+   "pessoa": "rui",
+   "tipo": "Férias",
+   "inicio": "2026-08-17",
+   "fim": "2026-08-28",
+   "nota": ""
+  },
+  {
+   "pessoa": "beatriz",
+   "tipo": "Férias",
+   "inicio": "2026-07-06",
+   "fim": "2026-07-17",
+   "nota": ""
+  },
+  {
+   "pessoa": "nuno",
+   "tipo": "Férias",
+   "inicio": "2026-08-24",
+   "fim": "2026-09-04",
+   "nota": ""
+  },
+  {
+   "pessoa": "rita",
+   "tipo": "Férias",
+   "inicio": "2026-07-27",
+   "fim": "2026-08-07",
+   "nota": ""
+  },
+  {
+   "pessoa": "tiago",
+   "tipo": "Férias",
+   "inicio": "2026-08-10",
+   "fim": "2026-08-21",
+   "nota": ""
+  },
+  {
+   "pessoa": "ines",
+   "tipo": "Férias",
+   "inicio": "2026-09-07",
+   "fim": "2026-09-18",
+   "nota": ""
+  },
+  {
+   "pessoa": "diogo",
+   "tipo": "Férias",
+   "inicio": "2026-08-03",
+   "fim": "2026-08-14",
+   "nota": ""
+  },
+  {
+   "pessoa": "marta",
+   "tipo": "Férias",
+   "inicio": "2026-07-13",
+   "fim": "2026-07-24",
+   "nota": ""
+  },
+  {
+   "pessoa": "joao",
+   "tipo": "Férias",
+   "inicio": "2026-08-24",
+   "fim": "2026-09-04",
+   "nota": ""
+  },
+  {
+   "pessoa": "pedro",
+   "tipo": "Férias",
+   "inicio": "2026-07-27",
+   "fim": "2026-08-07",
+   "nota": ""
+  },
+  {
+   "pessoa": "sofia",
+   "tipo": "Férias",
+   "inicio": "2026-08-10",
+   "fim": "2026-08-21",
+   "nota": ""
+  },
+  {
+   "pessoa": "rita",
+   "tipo": "Formação",
+   "inicio": "2026-10-19",
+   "fim": "2026-10-21",
+   "nota": "Curso de análise de dados"
+  },
+  {
+   "pessoa": "rui",
+   "tipo": "Férias",
+   "inicio": "2026-12-07",
+   "fim": "2026-12-11",
+   "nota": ""
+  },
+  {
+   "pessoa": "ines",
+   "tipo": "Formação",
+   "inicio": "2026-12-10",
+   "fim": "2026-12-11",
+   "nota": "Conferência de acessibilidade web"
+  },
+  {
+   "pessoa": "andre",
+   "tipo": "Formação",
+   "inicio": "2026-12-14",
+   "fim": "2026-12-14",
+   "nota": "Dia de integração"
+  },
+  {
+   "pessoa": "beatriz",
+   "tipo": "Férias",
+   "inicio": "2026-12-24",
+   "fim": "2026-12-31",
+   "nota": ""
+  },
+  {
+   "pessoa": "pedro",
+   "tipo": "Férias",
+   "inicio": "2026-12-21",
+   "fim": "2027-01-01",
+   "nota": ""
+  },
+  {
+   "pessoa": "sofia",
+   "tipo": "Férias",
+   "inicio": "2026-12-28",
+   "fim": "2027-01-08",
+   "nota": ""
+  },
+  {
+   "pessoa": "ana",
+   "tipo": "Férias",
+   "inicio": "2026-12-28",
+   "fim": "2027-01-04",
+   "nota": ""
+  },
+  {
+   "pessoa": "joao",
+   "tipo": "Formação",
+   "inicio": "2027-01-18",
+   "fim": "2027-01-20",
+   "nota": "Certificação em redes"
+  },
+  {
+   "pessoa": "marta",
+   "tipo": "Férias",
+   "inicio": "2027-02-08",
+   "fim": "2027-02-12",
+   "nota": ""
+  },
+  {
+   "pessoa": "tiago",
+   "tipo": "Férias",
+   "inicio": "2027-03-22",
+   "fim": "2027-03-26",
+   "nota": ""
+  },
+  {
+   "pessoa": "carla",
+   "tipo": "Férias",
+   "inicio": "2027-03-29",
+   "fim": "2027-04-02",
+   "nota": ""
+  },
+  {
+   "pessoa": "nuno",
+   "tipo": "Evento",
+   "inicio": "2027-04-15",
+   "fim": "2027-04-16",
+   "nota": "Encontro da comunidade Drupal"
+  },
+  {
+   "pessoa": "diogo",
+   "tipo": "Férias",
+   "inicio": "2027-05-03",
+   "fim": "2027-05-07",
+   "nota": ""
+  },
+  {
+   "pessoa": "rita",
+   "tipo": "Férias",
+   "inicio": "2027-06-07",
+   "fim": "2027-06-18",
+   "nota": ""
+  }
+ ],
+ "feriados": [
+  {
+   "data": "2026-01-01",
+   "nome": "Ano Novo",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-04-03",
+   "nome": "Sexta-feira Santa",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-04-05",
+   "nome": "Páscoa",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-04-25",
+   "nome": "Dia da Liberdade",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-05-01",
+   "nome": "Dia do Trabalhador",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-06-04",
+   "nome": "Corpo de Deus",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-06-10",
+   "nome": "Dia de Portugal",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-08-15",
+   "nome": "Assunção de Nossa Senhora",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-10-05",
+   "nome": "Implantação da República",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-11-01",
+   "nome": "Dia de Todos os Santos",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-12-01",
+   "nome": "Restauração da Independência",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-12-08",
+   "nome": "Imaculada Conceição",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-12-24",
+   "nome": "Tolerância de Natal",
+   "tipo": "Empresa"
+  },
+  {
+   "data": "2026-12-25",
+   "nome": "Natal",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2026-12-31",
+   "nome": "Tolerância de Ano Novo",
+   "tipo": "Empresa"
+  },
+  {
+   "data": "2027-01-01",
+   "nome": "Ano Novo",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-03-26",
+   "nome": "Sexta-feira Santa",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-03-28",
+   "nome": "Páscoa",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-04-25",
+   "nome": "Dia da Liberdade",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-05-01",
+   "nome": "Dia do Trabalhador",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-05-27",
+   "nome": "Corpo de Deus",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-06-10",
+   "nome": "Dia de Portugal",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-08-15",
+   "nome": "Assunção de Nossa Senhora",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-10-05",
+   "nome": "Implantação da República",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-11-01",
+   "nome": "Dia de Todos os Santos",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-12-01",
+   "nome": "Restauração da Independência",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-12-08",
+   "nome": "Imaculada Conceição",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-12-24",
+   "nome": "Tolerância de Natal",
+   "tipo": "Empresa"
+  },
+  {
+   "data": "2027-12-25",
+   "nome": "Natal",
+   "tipo": "Nacional"
+  },
+  {
+   "data": "2027-12-31",
+   "nome": "Tolerância de Ano Novo",
+   "tipo": "Empresa"
+  }
+ ],
+ "avisos": [
+  {
+   "data": "2026-12-01",
+   "titulo": "Jantar de Natal",
+   "texto": "É no dia 18 de dezembro, às 20h. Diz à Carla até dia 11 se vens."
+  },
+  {
+   "data": "2026-11-24",
+   "titulo": "Novo processo para pedir férias",
+   "texto": "Os pedidos passam a ser feitos no painel, pelo menos 10 dias úteis antes. Usa o simulador para ver os dias e os conflitos."
+  },
+  {
+   "data": "2026-11-16",
+   "titulo": "Formação de acessibilidade",
+   "texto": "Em janeiro há uma formação interna sobre as regras WCAG 2.2. A Inês envia as datas."
+  },
+  {
+   "data": "2026-09-14",
+   "titulo": "Bem-vindo à equipa",
+   "texto": "O André começou hoje o estágio de programação. Está no Desenvolvimento, com o Rui."
+  }
+ ],
+ "horas_por_mes": [
+  {
+   "mes": "2026-06",
+   "valores": [
+    825.0,
+    330.0,
+    330.0,
+    330.0,
+    330.0
+   ]
+  },
+  {
+   "mes": "2026-07",
+   "valores": [
+    750.0,
+    345.0,
+    270.0,
+    307.5,
+    270.0
+   ]
+  },
+  {
+   "mes": "2026-08",
+   "valores": [
+    555.0,
+    240.0,
+    270.0,
+    202.5,
+    202.5
+   ]
+  },
+  {
+   "mes": "2026-09",
+   "valores": [
+    892.5,
+    255.0,
+    300.0,
+    330.0,
+    330.0
+   ]
+  },
+  {
+   "mes": "2026-10",
+   "valores": [
+    967.5,
+    330.0,
+    330.0,
+    330.0,
+    330.0
+   ]
+  },
+  {
+   "mes": "2026-11",
+   "valores": [
+    945.0,
+    315.0,
+    315.0,
+    315.0,
+    315.0
+   ]
+  },
+  {
+   "mes": "2026-12",
+   "valores": [
+    367.5,
+    120.0,
+    135.0,
+    135.0,
+    135.0
+   ]
+  }
+ ]
+}
