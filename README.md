@@ -8,6 +8,7 @@ O meu portfólio pessoal. Sou estudante do 12.º ano do Curso Profissional de **
 - **Projetos:**
   - [Estudo de caso: javali.pt](projetos/estudo-javali.html): análise de um site Drupal profissional (estrutura, CSS, JavaScript, design responsivo).
   - [Mercado da Maré](projetos/mercado-da-mare-como-funciona.html) ([site](projetos/mercado-da-mare/index.html)): site de um mercado local fictício, com planta interativa, calendário da época e encomendas gravadas em MySQL com área do vendedor (HTML, CSS, JavaScript, PHP, MySQL).
+  - [KoPoMart](projetos/kopomart/index.html): redesign da loja online do primeiro supermercado coreano em Portugal, que fiz com o meu pai (eu tratei do design e das páginas). Versão minha, com autorização, com pesquisa, cesto, checkout de demonstração e PT/EN (HTML, CSS, JavaScript).
 - **Competências:** Python, Java, C++, JavaScript, PHP, HTML, CSS, MySQL, bases de dados, Linux, Drupal.
 - **Ferramentas:** Visual Studio Code, Git, GitHub, GitHub Desktop, GitHub Pages, DevTools do navegador.
 - **Línguas:** português (língua materna), inglês C1, espanhol B1.

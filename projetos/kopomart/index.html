@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KoPoMart · Supermercado coreano</title>
+  <meta name="description" content="Redesign da loja online KoPoMart, o primeiro supermercado coreano em Portugal. Projeto de portfólio de Matheus Elias de Toledo.">
+  <link rel="icon" href="img/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Gothic+A1:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<a class="skip" href="#produtos" data-i18n="skip">Saltar para os produtos</a>
+
+<!-- Aviso: é um projeto de portfólio -->
+<div class="demo-bar" role="note">
+  <span data-i18n="demo">Redesign para portfólio · não é a loja oficial · encomendas de demonstração</span>
+</div>
+
+<div class="topbar">
+  <div class="wrap topbar-row">
+    <p data-i18n="shipping">🚚 Portes grátis acima de 99,90 € · Entregas em todo o Portugal</p>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap header-row">
+    <a class="logo" href="#inicio" aria-label="KoPoMart, início">
+      <img src="img/logo.png" alt="" width="56" height="44">
+      <span><b>KoPoMart</b><small>코포마트 · <span data-i18n="tagline">supermercado coreano</span></small></span>
+    </a>
+
+    <div class="search" role="search">
+      <label class="sr-only" for="q" data-i18n="searchLabel">Pesquisar produtos</label>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+      <input id="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Kimchi, ramen, gochujang…" aria-controls="suggest" aria-expanded="false">
+      <ul class="suggest" id="suggest" role="listbox" hidden></ul>
+    </div>
+
+    <div class="actions">
+      <button class="icon-btn" type="button" id="open-orders" data-i18n-label="orders" aria-label="As minhas encomendas">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+      </button>
+      <button class="cart-btn" type="button" id="open-cart" aria-haspopup="dialog" data-i18n-label="cartTitle" aria-label="O seu cesto">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
+        <span class="cart-total" id="cart-total">0,00 €</span>
+        <b class="cart-count" id="cart-count" aria-label="produtos no cesto">0</b>
+      </button>
+    </div>
+  </div>
+
+  <nav class="cats-nav" aria-label="Categorias">
+    <div class="wrap" id="cats-nav"></div>
+  </nav>
+</header>
+
+<main id="inicio">
+
+  <!-- ===== Banner rotativo ===== -->
+  <section class="hero" aria-roledescription="carrossel" aria-label="Destaques">
+    <div class="slides" id="slides">
+      <article class="slide is-on">
+        <img src="img/prateleiras.jpg" alt="Prateleiras da loja cheias de ramen coreano">
+        <div class="slide-text">
+          <p class="kicker" data-i18n="s1k">Desde 2021 em Lisboa</p>
+          <h1 data-i18n="s1h">O primeiro supermercado coreano em Portugal.</h1>
+          <p data-i18n="s1p">Kimchi, ramen, snacks e molhos, com entrega em todo o país.</p>
+          <a class="btn btn-main" href="#produtos" data-i18n="s1b">Ver produtos</a>
+        </div>
+      </article>
+      <article class="slide">
+        <img src="img/novidades.jpg" alt="Embalagens de mandu e refeições bibigo">
+        <div class="slide-text">
+          <p class="kicker" data-i18n="s2k">Novidades</p>
+          <h2 class="h1" data-i18n="s2h">Sabores de Seul, aqui ao lado.</h2>
+          <p data-i18n="s2p">Todas as semanas chegam produtos novos. Vê o que há na época.</p>
+          <a class="btn btn-main" href="#receita" data-i18n="s2b">Receita da semana</a>
+        </div>
+      </article>
+    </div>
+    <div class="slide-ctrl">
+      <button type="button" id="prev" aria-label="Anterior">‹</button>
+      <div class="dots" id="dots"></div>
+      <button type="button" id="next" aria-label="Seguinte">›</button>
+    </div>
+  </section>
+
+  <!-- ===== Vantagens ===== -->
+  <section class="perks wrap" aria-label="Vantagens">
+    <div><b>🥢 <span data-i18n="p1">Produtos coreanos</span></b><span data-i18n="p1s">os mais procurados em Seul</span></div>
+    <div><b>🚚 <span data-i18n="p2">Entrega em 24–48 h</span></b><span data-i18n="p2s">em Portugal continental</span></div>
+    <div><b>💳 <span data-i18n="p3">MB, MB WAY e cartão</span></b><span data-i18n="p3s">pagamento seguro</span></div>
+    <div><b>🏪 <span data-i18n="p4">Loja em Lisboa</span></b><span data-i18n="p4s">também pode levantar lá</span></div>
+  </section>
+
+  <!-- ===== Categorias ===== -->
+  <section class="section wrap" id="categorias">
+    <div class="head">
+      <p class="kicker" data-i18n="catK">Categorias</p>
+      <h2 data-i18n="catH">O que lhe apetece hoje?</h2>
+    </div>
+    <div class="cat-grid" id="cat-grid"></div>
+  </section>
+
+  <!-- ===== Produtos ===== -->
+  <section class="section wrap" id="produtos">
+    <div class="head head-row">
+      <div>
+        <p class="kicker" data-i18n="prodK">Loja</p>
+        <h2 id="prod-title" data-i18n="prodH">Todos os produtos</h2>
+      </div>
+      <div class="tools">
+        <p class="muted" id="prod-count" aria-live="polite"></p>
+        <label><span class="sr-only" data-i18n="sortLabel">Ordenar</span>
+          <select id="sort">
+            <option value="pop" data-i18n="sortPop">Mais vendidos</option>
+            <option value="asc" data-i18n="sortAsc">Preço: mais baixo</option>
+            <option value="desc" data-i18n="sortDesc">Preço: mais alto</option>
+            <option value="az" data-i18n="sortAz">Nome: A–Z</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <ul class="grid" id="grid"></ul>
+    <p class="empty" id="empty" hidden data-i18n="empty">Não encontrámos nada. Experimente outra pesquisa.</p>
+    <p class="tiny muted" data-i18n="pricesNote">Preços ilustrativos, apenas para demonstração.</p>
+  </section>
+
+  <!-- ===== Receita ===== -->
+  <section class="recipe" id="receita">
+    <div class="wrap recipe-grid">
+      <div>
+        <p class="kicker" data-i18n="recK">Receita da semana</p>
+        <h2 data-i18n="recH">Tteokbokki com queijo em 15 minutos</h2>
+        <ol class="steps">
+          <li data-i18n="r1">Ferva 400 ml de água com 1 colher de gochujang.</li>
+          <li data-i18n="r2">Junte o tteok e deixe 8 minutos em lume brando.</li>
+          <li data-i18n="r3">Acrescente o queijo e mexa até engrossar.</li>
+          <li data-i18n="r4">Sirva com alga temperada por cima.</li>
+        </ol>
+        <button class="btn btn-main" type="button" id="recipe-add" data-i18n="recB">Juntar os ingredientes ao cesto</button>
+      </div>
+      <ul class="recipe-items" id="recipe-items"></ul>
+    </div>
+  </section>
+
+  <!-- ===== Sobre ===== -->
+  <section class="section wrap about" id="sobre">
+    <img src="img/comida-coreana.jpg" alt="Pratos tradicionais coreanos vistos de cima" width="424" height="465">
+    <div>
+      <p class="kicker" data-i18n="aboutK">Sobre nós</p>
+      <h2 data-i18n="aboutH">A Coreia à mesa, em Portugal.</h2>
+      <p data-i18n="aboutP1">A KoPoMart é o primeiro supermercado coreano em Portugal. Temos a maior variedade de produtos coreanos do país e entregamos rapidamente em todo o território, ao melhor preço.</p>
+      <p data-i18n="aboutP2">Na loja de Lisboa pode provar, pedir conselhos e descobrir sabores novos.</p>
+      <ul class="facts">
+        <li><b>1.º</b><span data-i18n="f1">supermercado coreano em Portugal</span></li>
+        <li><b>500+</b><span data-i18n="f2">produtos no catálogo</span></li>
+        <li><b>PT · EN</b><span data-i18n="f3">site em duas línguas</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== Loja ===== -->
+  <section class="section wrap visit" id="loja">
+    <div>
+      <p class="kicker" data-i18n="visitK">Visite-nos</p>
+      <h2 data-i18n="visitH">A loja em Lisboa</h2>
+      <p class="status" id="status"><span class="dot"></span><span id="status-text"></span></p>
+      <address>Avenida Infante Santo, Nº 58 D<br>1350-174 Lisboa</address>
+      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Avenida+Infante+Santo+58D+Lisboa" target="_blank" rel="noopener" data-i18n="map">Abrir no mapa</a>
+    </div>
+    <table class="hours" id="hours">
+      <caption class="sr-only" data-i18n="hoursCap">Horário</caption>
+      <tbody></tbody>
+    </table>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap foot-grid">
+    <div>
+      <img src="img/logo.png" alt="KoPoMart" width="80" height="62">
+      <p class="muted" data-i18n="footAbout">O primeiro supermercado coreano em Portugal.</p>
+    </div>
+    <div>
+      <h3 data-i18n="footShop">Loja</h3>
+      <a href="#produtos" data-i18n="footProducts">Produtos</a>
+      <a href="#categorias" data-i18n="catK">Categorias</a>
+      <a href="#receita" data-i18n="recK">Receita da semana</a>
+    </div>
+    <div>
+      <h3 data-i18n="footCompany">Empresa</h3>
+      <a href="#sobre" data-i18n="aboutK">Sobre nós</a>
+      <a href="#loja" data-i18n="visitK">Visite-nos</a>
+      <button type="button" class="link" id="cookie-reopen" data-i18n="cookies">Cookies</button>
+    </div>
+    <div>
+      <h3 data-i18n="footPay">Pagamentos</h3>
+      <p class="pay"><span>Multibanco</span><span>MB WAY</span><span>Visa</span><span>Mastercard</span></p>
+    </div>
+  </div>
+  <div class="wrap foot-note">
+    <p data-i18n-html="credit">Redesign da loja KoPoMart, feito por <a href="../../index.html">Matheus Elias de Toledo</a> para o portfólio, com autorização. Não é a loja oficial: as encomendas são só de demonstração.</p>
+  </div>
+</footer>
+
+<!-- ===== Cesto (painel lateral) ===== -->
+<dialog class="drawer" id="cart" aria-labelledby="cart-title">
+  <div class="drawer-head">
+    <h2 id="cart-title" data-i18n="cartTitle">O seu cesto</h2>
+    <button class="x" type="button" data-close aria-label="Fechar">×</button>
+  </div>
+  <div class="ship-meter" id="ship-meter"><p id="ship-text"></p><span><i id="ship-bar"></i></span></div>
+  <ul class="cart-lines" id="cart-lines"></ul>
+  <div class="cart-sum">
+    <p><span data-i18n="weight">Peso</span><b id="sum-weight"></b></p>
+    <p><span data-i18n="subtotal">Subtotal</span><b id="sum-sub"></b></p>
+    <p><span data-i18n="delivery">Entrega</span><b id="sum-ship"></b></p>
+    <p class="big"><span>Total</span><b id="sum-total"></b></p>
+    <button class="btn btn-main btn-block" type="button" id="go-checkout" data-i18n="checkout">Finalizar compra</button>
+  </div>
+</dialog>
+
+<!-- ===== Produto ===== -->
+<dialog class="modal" id="product" aria-labelledby="pd-name">
+  <button class="x" type="button" data-close aria-label="Fechar">×</button>
+  <div id="pd-body"></div>
+</dialog>
+
+<!-- ===== Checkout ===== -->
+<dialog class="modal" id="checkout" aria-labelledby="co-title">
+  <button class="x" type="button" data-close aria-label="Fechar">×</button>
+  <form id="co-form" novalidate>
+    <h2 id="co-title" data-i18n="coTitle">Dados de entrega</h2>
+    <p class="note" data-i18n="coNote">Demonstração: não introduza dados reais. Nada é enviado nem cobrado.</p>
+    <div class="fields">
+      <label><span data-i18n="fName">Nome</span><input name="nome" required autocomplete="off"></label>
+      <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="off"></label>
+      <label class="full"><span data-i18n="fAddr">Morada</span><input name="morada" required autocomplete="off"></label>
+      <label><span data-i18n="fZip">Código postal</span><input name="cp" required pattern="[0-9]{4}-[0-9]{3}" placeholder="1350-174" autocomplete="off"></label>
+      <label><span data-i18n="fCity">Localidade</span><input name="local" required autocomplete="off"></label>
+    </div>
+    <fieldset class="pay-opts">
+      <legend data-i18n="fPay">Pagamento</legend>
+      <label><input type="radio" name="pag" value="mb" required> <span>Multibanco</span></label>
+      <label><input type="radio" name="pag" value="mbway"> <span>MB WAY</span></label>
+      <label><input type="radio" name="pag" value="card"> <span data-i18n="card">Cartão</span></label>
+    </fieldset>
+    <p class="co-total"><span>Total</span><b id="co-total"></b></p>
+    <p class="form-error" id="co-error" role="alert"></p>
+    <button class="btn btn-main btn-block" type="submit" data-i18n="placeOrder">Confirmar encomenda</button>
+  </form>
+  <div class="co-done" id="co-done" hidden>
+    <p class="big-check" aria-hidden="true">✓</p>
+    <h2 data-i18n="doneH">Encomenda recebida!</h2>
+    <p><span data-i18n="doneP">Número da encomenda</span> <b id="co-num"></b></p>
+    <p class="note" data-i18n="doneNote">É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em "As minhas encomendas".</p>
+    <button class="btn btn-ghost btn-block" type="button" data-close data-i18n="continue">Continuar a comprar</button>
+  </div>
+</dialog>
+
+<!-- ===== Encomendas ===== -->
+<dialog class="modal" id="orders" aria-labelledby="or-title">
+  <button class="x" type="button" data-close aria-label="Fechar">×</button>
+  <h2 id="or-title" data-i18n="orders">As minhas encomendas</h2>
+  <p class="note" data-i18n="ordersNote">Guardadas só neste navegador (demonstração).</p>
+  <ul class="orders" id="orders-list"></ul>
+</dialog>
+
+<!-- ===== Idade (bebidas alcoólicas) ===== -->
+<dialog class="modal small" id="age" aria-labelledby="age-q">
+  <p class="big-check" aria-hidden="true">🍺</p>
+  <h2 id="age-q" data-i18n="ageQ">Tem idade legal para consumir bebidas alcoólicas?</h2>
+  <p class="muted" data-i18n="ageP">Só vendemos bebidas alcoólicas a maiores de 18 anos.</p>
+  <div class="row">
+    <button class="btn btn-main" type="button" id="age-yes" data-i18n="yes">Sim, tenho 18+</button>
+    <button class="btn btn-ghost" type="button" data-close data-i18n="no">Não</button>
+  </div>
+</dialog>
+
+<!-- ===== Cookies ===== -->
+<div class="cookies" id="cookie-bar" hidden role="region" aria-label="Cookies">
+  <p data-i18n="cookieText">Usamos apenas o armazenamento essencial do navegador para guardar o seu cesto e o idioma. Não há publicidade nem rastreamento.</p>
+  <button class="btn btn-main" type="button" id="cookie-ok" data-i18n="cookieOk">Percebi</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
