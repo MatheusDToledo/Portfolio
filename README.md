@@ -1,6 +1,6 @@
 # Portfólio — Matheus Elias de Toledo
 
-O meu portfólio pessoal. Sou estudante do 12.º ano do Curso Profissional de **Gestão e Programação de Sistemas Informáticos** (Escola Secundária João de Barros).
+O meu portfólio pessoal. Concluí o 12.º ano do Curso Profissional de **Gestão e Programação de Sistemas Informáticos** (Escola Secundária João de Barros).
 
 ## O que tem
 
