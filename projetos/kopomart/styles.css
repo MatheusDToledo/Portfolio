@@ -258,6 +258,29 @@ dialog::backdrop { background: rgb(20 22 26 / .55); backdrop-filter: blur(2px); 
 .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 140%); background: var(--ink); color: #fff; padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 60; transition: transform .3s; pointer-events: none; }
 .toast.show { transform: translate(-50%, 0); }
 
+/* ---------- Conta ---------- */
+.account-btn { display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-weight: 800; max-width: 190px; }
+.account-btn svg { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.account-btn span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.account-btn.on { border-color: var(--teal); color: var(--teal); background: var(--teal-soft); }
+.account { width: min(480px, calc(100% - 32px)); }
+.tabs { display: flex; gap: 4px; padding: 4px; margin: 18px 0 14px; background: var(--paper); border-radius: 12px; }
+.tabs button { flex: 1; padding: 10px; border: 0; border-radius: 9px; background: transparent; font-weight: 800; cursor: pointer; color: var(--muted); }
+.tabs button[aria-selected="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 4px rgb(0 0 0 / .08); }
+.fields.one { grid-template-columns: 1fr; }
+.hint { margin: -6px 0 10px; font-size: 13px; color: var(--muted); }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; cursor: pointer; }
+.check input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--teal); }
+.account h3.sub { font: 800 16px var(--body); margin: 22px 0 0; }
+.account #ac-hello { font-size: 30px; }
+.account #ac-email { margin: 6px 0 0; }
+.row.left { justify-content: space-between; align-items: center; }
+.link.danger { color: var(--red); font-weight: 600; font-size: 14px; }
+.link.danger:hover { text-decoration: underline; }
+.co-login { margin: 6px 0 10px; }
+.co-login .link { color: var(--teal); font-weight: 800; text-decoration: underline; }
+@media (max-width: 560px) { .account-btn { width: 46px; padding: 0; justify-content: center; } .account-btn span { display: none; } }
+
 /* ---------- Ecrãs mais pequenos ---------- */
 @media (max-width: 1000px) {
   .cat-grid { grid-template-columns: repeat(2, 1fr); }

@@ -45,8 +45,9 @@
     </div>
 
     <div class="actions">
-      <button class="icon-btn" type="button" id="open-orders" data-i18n-label="orders" aria-label="As minhas encomendas">
+      <button class="account-btn" type="button" id="open-account" aria-haspopup="dialog">
         <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <span id="account-label" data-i18n="signIn">Entrar</span>
       </button>
       <button class="cart-btn" type="button" id="open-cart" aria-haspopup="dialog" data-i18n-label="cartTitle" aria-label="O seu cesto">
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>
@@ -239,6 +240,7 @@
   <button class="x" type="button" data-close aria-label="Fechar">×</button>
   <form id="co-form" novalidate>
     <h2 id="co-title" data-i18n="coTitle">Dados de entrega</h2>
+    <p class="co-login" id="co-login"><button type="button" class="link" id="co-signin" data-i18n="coSignIn">Tem conta? Entre para preencher os seus dados.</button></p>
     <p class="note" data-i18n="coNote">Demonstração: não introduza dados reais. Nada é enviado nem cobrado.</p>
     <div class="fields">
       <label><span data-i18n="fName">Nome</span><input name="nome" required autocomplete="off"></label>
@@ -261,17 +263,59 @@
     <p class="big-check" aria-hidden="true">✓</p>
     <h2 data-i18n="doneH">Encomenda recebida!</h2>
     <p><span data-i18n="doneP">Número da encomenda</span> <b id="co-num"></b></p>
-    <p class="note" data-i18n="doneNote">É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em "As minhas encomendas".</p>
+    <p class="note" data-i18n="doneNote">É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em "A sua conta".</p>
     <button class="btn btn-ghost btn-block" type="button" data-close data-i18n="continue">Continuar a comprar</button>
   </div>
 </dialog>
 
 <!-- ===== Encomendas ===== -->
-<dialog class="modal" id="orders" aria-labelledby="or-title">
+<dialog class="modal account" id="account" aria-labelledby="ac-title">
   <button class="x" type="button" data-close aria-label="Fechar">×</button>
-  <h2 id="or-title" data-i18n="orders">As minhas encomendas</h2>
-  <p class="note" data-i18n="ordersNote">Guardadas só neste navegador (demonstração).</p>
-  <ul class="orders" id="orders-list"></ul>
+
+  <!-- Sem sessão: entrar ou criar conta -->
+  <div id="ac-guest">
+    <h2 id="ac-title" data-i18n="accTitle">A sua conta</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" id="tab-login" aria-controls="login-form" aria-selected="true" data-i18n="signIn">Entrar</button>
+      <button type="button" role="tab" id="tab-signup" aria-controls="signup-form" aria-selected="false" data-i18n="signUp">Criar conta</button>
+    </div>
+    <p class="note" data-i18n="accNote">Demonstração: as contas ficam guardadas só neste navegador. Não use uma palavra-passe verdadeira.</p>
+
+    <form id="login-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+      <div class="fields one">
+        <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="username"></label>
+        <label><span data-i18n="fPass">Palavra-passe</span><input name="pass" type="password" required autocomplete="current-password"></label>
+      </div>
+      <p class="form-error" role="alert"></p>
+      <button class="btn btn-main btn-block" type="submit" data-i18n="signIn">Entrar</button>
+    </form>
+
+    <form id="signup-form" role="tabpanel" aria-labelledby="tab-signup" hidden novalidate>
+      <div class="fields one">
+        <label><span data-i18n="fName">Nome</span><input name="nome" required maxlength="60" autocomplete="name"></label>
+        <label><span data-i18n="fEmail">Email</span><input name="email" type="email" required autocomplete="username"></label>
+        <label><span data-i18n="fPass">Palavra-passe</span><input name="pass" type="password" required minlength="8" autocomplete="new-password" aria-describedby="pass-hint"></label>
+        <label><span data-i18n="fPass2">Repetir palavra-passe</span><input name="pass2" type="password" required minlength="8" autocomplete="new-password"></label>
+      </div>
+      <p class="hint" id="pass-hint" data-i18n="passHint">Pelo menos 8 caracteres, com letras e números.</p>
+      <label class="check"><input type="checkbox" name="termos" required> <span data-i18n="terms">Aceito os termos e a política de privacidade (demonstração).</span></label>
+      <p class="form-error" role="alert"></p>
+      <button class="btn btn-main btn-block" type="submit" data-i18n="signUp">Criar conta</button>
+    </form>
+  </div>
+
+  <!-- Com sessão: dados e encomendas -->
+  <div id="ac-user" hidden>
+    <p class="kicker" data-i18n="accTitle">A sua conta</p>
+    <h2 id="ac-hello"></h2>
+    <p class="muted" id="ac-email"></p>
+    <h3 class="sub" data-i18n="orders">As minhas encomendas</h3>
+    <ul class="orders" id="orders-list"></ul>
+    <div class="row left">
+      <button class="btn btn-ghost" type="button" id="logout" data-i18n="logout">Terminar sessão</button>
+      <button class="link danger" type="button" id="delete-account" data-i18n="deleteAcc">Apagar conta</button>
+    </div>
+  </div>
 </dialog>
 
 <!-- ===== Idade (bebidas alcoólicas) ===== -->
@@ -287,7 +331,7 @@
 
 <!-- ===== Cookies ===== -->
 <div class="cookies" id="cookie-bar" hidden role="region" aria-label="Cookies">
-  <p data-i18n="cookieText">Usamos apenas o armazenamento essencial do navegador para guardar o seu cesto e o idioma. Não há publicidade nem rastreamento.</p>
+  <p data-i18n="cookieText">Usamos apenas o armazenamento essencial do navegador para guardar o seu cesto, a sua conta e o idioma. Não há publicidade nem rastreamento.</p>
   <button class="btn btn-main" type="button" id="cookie-ok" data-i18n="cookieOk">Percebi</button>
 </div>
 

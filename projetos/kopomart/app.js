@@ -87,10 +87,18 @@ const T = {
     coTitle: "Dados de entrega", coNote: "Demonstração: não introduza dados reais. Nada é enviado nem cobrado.",
     fName: "Nome", fEmail: "Email", fAddr: "Morada", fZip: "Código postal", fCity: "Localidade", fPay: "Pagamento", card: "Cartão",
     placeOrder: "Confirmar encomenda", doneH: "Encomenda recebida!", doneP: "Número da encomenda",
-    doneNote: "É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em \"As minhas encomendas\".", continue: "Continuar a comprar",
-    ordersNote: "Guardadas só neste navegador (demonstração).",
+    doneNote: "É uma demonstração: nenhuma encomenda real foi feita. Pode vê-la em \"A sua conta\".", continue: "Continuar a comprar",
+    accTitle: "A sua conta", signIn: "Entrar", signUp: "Criar conta", logout: "Terminar sessão", deleteAcc: "Apagar conta",
+    accNote: "Demonstração: as contas ficam guardadas só neste navegador. Não use uma palavra-passe verdadeira.",
+    fPass: "Palavra-passe", fPass2: "Repetir palavra-passe", passHint: "Pelo menos 8 caracteres, com letras e números.",
+    terms: "Aceito os termos e a política de privacidade (demonstração).", coSignIn: "Tem conta? Entre para preencher os seus dados.",
+    hello: (n) => `Olá, ${n}!`, welcome: (n) => `Bem-vindo(a), ${n}!`, bye: "Sessão terminada.", deleted: "Conta apagada.",
+    confirmDelete: "Apagar esta conta e as suas encomendas deste navegador?",
+    errFields: "Preencha todos os campos com dados válidos.", errLogin: "Email ou palavra-passe errados.",
+    errEmailUsed: "Já existe uma conta com este email. Experimente entrar.", errPassWeak: "A palavra-passe precisa de 8 caracteres, com letras e números.",
+    errPassMatch: "As palavras-passe não são iguais.", errTerms: "Tem de aceitar os termos.", noCrypto: "Este navegador não permite criar contas aqui (abra o site por https).",
     ageQ: "Tem idade legal para consumir bebidas alcoólicas?", ageP: "Só vendemos bebidas alcoólicas a maiores de 18 anos.", yes: "Sim, tenho 18+", no: "Não",
-    cookieText: "Usamos apenas o armazenamento essencial do navegador para guardar o seu cesto e o idioma. Não há publicidade nem rastreamento.", cookieOk: "Percebi",
+    cookieText: "Usamos apenas o armazenamento essencial do navegador para guardar o seu cesto, a sua conta e o idioma. Não há publicidade nem rastreamento.", cookieOk: "Percebi",
     // textos gerados pelo JavaScript
     all: "Todos", allProducts: "Todos os produtos", results: (q) => `Resultados para "${q}"`,
     count: (n) => `${n} ${n === 1 ? "produto" : "produtos"}`, add: "Juntar", added: (p) => `${p} no cesto`,
@@ -129,10 +137,18 @@ const T = {
     coTitle: "Delivery details", coNote: "Demo: don't enter real data. Nothing is sent or charged.",
     fName: "Name", fEmail: "Email", fAddr: "Address", fZip: "Postcode", fCity: "Town", fPay: "Payment", card: "Card",
     placeOrder: "Place order", doneH: "Order received!", doneP: "Order number",
-    doneNote: "This is a demo: no real order was made. You can see it in \"My orders\".", continue: "Keep shopping",
-    ordersNote: "Saved only in this browser (demo).",
+    doneNote: "This is a demo: no real order was made. You can see it in \"Your account\".", continue: "Keep shopping",
+    accTitle: "Your account", signIn: "Sign in", signUp: "Create account", logout: "Sign out", deleteAcc: "Delete account",
+    accNote: "Demo: accounts are saved only in this browser. Don't use a real password.",
+    fPass: "Password", fPass2: "Repeat password", passHint: "At least 8 characters, with letters and numbers.",
+    terms: "I accept the terms and privacy policy (demo).", coSignIn: "Have an account? Sign in to fill in your details.",
+    hello: (n) => `Hi, ${n}!`, welcome: (n) => `Welcome, ${n}!`, bye: "Signed out.", deleted: "Account deleted.",
+    confirmDelete: "Delete this account and its orders from this browser?",
+    errFields: "Fill in every field with valid details.", errLogin: "Wrong email or password.",
+    errEmailUsed: "There's already an account with this email. Try signing in.", errPassWeak: "The password needs 8 characters, with letters and numbers.",
+    errPassMatch: "The passwords don't match.", errTerms: "You need to accept the terms.", noCrypto: "This browser can't create accounts here (open the site over https).",
     ageQ: "Are you of legal age to drink alcohol?", ageP: "We only sell alcoholic drinks to people aged 18 or over.", yes: "Yes, I'm 18+", no: "No",
-    cookieText: "We only use essential browser storage to keep your basket and language. No ads, no tracking.", cookieOk: "Got it",
+    cookieText: "We only use essential browser storage to keep your basket, account and language. No ads, no tracking.", cookieOk: "Got it",
     all: "All", allProducts: "All products", results: (q) => `Results for "${q}"`,
     count: (n) => `${n} ${n === 1 ? "product" : "products"}`, add: "Add", added: (p) => `${p} added`,
     novo: "New", idade: "18+", cat: "Category", origin: "Origin", korea: "South Korea", perKg: "per kg",
@@ -181,7 +197,7 @@ function applyLang() {
   $$("[data-i18n-label]").forEach((el) => el.setAttribute("aria-label", t(el.dataset.i18nLabel)));
   $$("[data-i18n-html]").forEach((el) => (el.innerHTML = T[lang][el.dataset.i18nHtml])); // textos fixos nossos, não do utilizador
   $$(".lang button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
-  renderCats(); renderGrid(); renderCart(); renderRecipe(); renderHours();
+  renderCats(); renderGrid(); renderCart(); renderRecipe(); renderHours(); renderAccount();
 }
 function initLang() {
   $$(".lang button").forEach((b) => b.addEventListener("click", () => { lang = b.dataset.lang; store.set("kopo-lang", lang); applyLang(); }));
@@ -394,7 +410,7 @@ function initDialogs() {
   $$("dialog").forEach((d) => d.addEventListener("click", (e) => { if (e.target === d) d.close(); })); // clique fora fecha
   document.addEventListener("click", (e) => { if (e.target.closest("[data-close]")) e.target.closest("dialog").close(); });
   $("#open-cart").addEventListener("click", () => $("#cart").showModal());
-  $("#open-orders").addEventListener("click", () => { renderOrders(); $("#orders").showModal(); });
+  $("#open-account").addEventListener("click", () => { renderAccount(); $("#account").showModal(); });
   $("#age-yes").addEventListener("click", () => {
     sessionStorage.setItem("kopo-18", "1");
     $("#age").close();
@@ -410,6 +426,9 @@ function initCheckout() {
     if (!totais().linhas.length) return toast(t("needItems"));
     $("#cart").close();
     form.hidden = false; $("#co-done").hidden = true; $("#co-error").textContent = "";
+    const u = utilizador();
+    $("#co-login").hidden = !!u;
+    if (u) { if (!form.nome.value) form.nome.value = u.nome; if (!form.email.value) form.email.value = u.email; }
     $("#checkout").showModal();
   });
   form.addEventListener("submit", (e) => {
@@ -423,7 +442,7 @@ function initCheckout() {
     const { n, total } = totais();
     const num = "KP-" + Math.floor(10000 + Math.random() * 90000);
     const encomendas = store.get("kopo-encomendas", []);
-    encomendas.unshift({ num, data: new Date().toISOString(), n, total, pag: form.pag.value });
+    encomendas.unshift({ num, data: new Date().toISOString(), n, total, pag: form.pag.value, conta: sessao() });
     store.set("kopo-encomendas", encomendas.slice(0, 20));
     cart = {}; store.set("kopo-cesto", cart);
     renderCart(); renderGrid();
@@ -433,12 +452,126 @@ function initCheckout() {
   });
 }
 function renderOrders() {
-  const encomendas = store.get("kopo-encomendas", []);
+  const encomendas = store.get("kopo-encomendas", []).filter((o) => (o.conta || null) === sessao());
   const fmt = (iso) => new Date(iso).toLocaleString(lang === "pt" ? "pt-PT" : "en-GB", { dateStyle: "medium", timeStyle: "short" });
   $("#orders-list").innerHTML = encomendas.length
     ? encomendas.map((o) => `<li><header><span>${esc(o.num)}</span><span>${euro(o.total)}</span></header>
         <p>${fmt(o.data)} · ${t("items", o.n)} · ${T[lang].pay[o.pag] || ""}</p></li>`).join("")
     : `<li>${t("noOrders")}</li>`;
+}
+
+// ---------- Contas (demonstração, guardadas neste navegador) ----------
+// A palavra-passe nunca é guardada: guarda-se só um hash PBKDF2 com um "salt" aleatório.
+// Num site real isto seria feito no servidor (como na versão original em ASP.NET, que usava BCrypt).
+const contas = () => store.get("kopo-contas", {});
+const sessao = () => store.get("kopo-sessao", null);
+const utilizador = () => { const e = sessao(); const c = contas()[e]; return c ? { email: e, nome: c.nome } : null; };
+const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+
+async function hashPass(pass, saltHex) {
+  const salt = new Uint8Array(saltHex.match(/../g).map((h) => parseInt(h, 16)));
+  const key = await crypto.subtle.importKey("raw", new TextEncoder().encode(pass), "PBKDF2", false, ["deriveBits"]);
+  return hex(await crypto.subtle.deriveBits({ name: "PBKDF2", salt, iterations: 150000, hash: "SHA-256" }, key, 256));
+}
+// compara sem parar no primeiro carácter diferente
+const iguais = (a, b) => a.length === b.length && [...a].reduce((d, c, i) => d | (c.charCodeAt(0) ^ b.charCodeAt(i)), 0) === 0;
+
+let voltarAoCheckout = false;
+
+function renderAccount() {
+  const u = utilizador();
+  const label = $("#account-label");
+  label.textContent = u ? u.nome.split(" ")[0] : t("signIn");
+  $("#open-account").classList.toggle("on", !!u);
+  $("#open-account").setAttribute("aria-label", u ? `${t("accTitle")}: ${u.nome}` : t("signIn"));
+  $("#ac-guest").hidden = !!u;
+  $("#ac-user").hidden = !u;
+  if (u) {
+    $("#ac-hello").textContent = t("hello", u.nome.split(" ")[0]);
+    $("#ac-email").textContent = u.email;
+  }
+  renderOrders();
+}
+
+function mostrarSeparador(qual) {
+  const login = qual === "login";
+  $("#tab-login").setAttribute("aria-selected", String(login));
+  $("#tab-signup").setAttribute("aria-selected", String(!login));
+  $("#login-form").hidden = !login;
+  $("#signup-form").hidden = login;
+  $$("#ac-guest .form-error").forEach((el) => (el.textContent = ""));
+}
+
+function entrou(u, msg) {
+  store.set("kopo-sessao", u.email);
+  $$("#ac-guest form").forEach((f) => { f.reset(); $$("input", f).forEach((i) => i.removeAttribute("aria-invalid")); });
+  renderAccount();
+  toast(msg);
+  if (voltarAoCheckout) { voltarAoCheckout = false; $("#account").close(); $("#go-checkout").click(); }
+}
+
+function initAccount() {
+  $("#tab-login").addEventListener("click", () => mostrarSeparador("login"));
+  $("#tab-signup").addEventListener("click", () => mostrarSeparador("signup"));
+  $("#account").addEventListener("close", () => (voltarAoCheckout = false));
+  $("#co-signin").addEventListener("click", () => {
+    $("#checkout").close();
+    renderAccount(); mostrarSeparador("login");
+    $("#account").showModal();
+    voltarAoCheckout = true;
+  });
+
+  const erro = (form, msg) => { form.querySelector(".form-error").textContent = msg; };
+  const validar = (form) => {
+    $$("input", form).forEach((i) => i.setAttribute("aria-invalid", String(!i.checkValidity())));
+    return form.checkValidity();
+  };
+
+  $("#signup-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!window.crypto?.subtle) return erro(f, t("noCrypto"));
+    const nome = f.nome.value.trim(), email = f.email.value.trim().toLowerCase(), pass = f.pass.value;
+    if (!f.termos.checked) { validar(f); return erro(f, t("errTerms")); }
+    if (!validar(f) || !nome) return erro(f, t("errFields"));
+    if (pass.length < 8 || !/[A-Za-z]/.test(pass) || !/\d/.test(pass)) { f.pass.setAttribute("aria-invalid", "true"); return erro(f, t("errPassWeak")); }
+    if (pass !== f.pass2.value) { f.pass2.setAttribute("aria-invalid", "true"); return erro(f, t("errPassMatch")); }
+    const todas = contas();
+    if (todas[email]) return erro(f, t("errEmailUsed"));
+    const salt = hex(crypto.getRandomValues(new Uint8Array(16)));
+    todas[email] = { nome, salt, hash: await hashPass(pass, salt), criada: new Date().toISOString() };
+    store.set("kopo-contas", todas);
+    entrou({ email, nome }, t("welcome", nome.split(" ")[0]));
+  });
+
+  $("#login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const f = e.target;
+    if (!window.crypto?.subtle) return erro(f, t("noCrypto"));
+    if (!validar(f)) return erro(f, t("errFields"));
+    const email = f.email.value.trim().toLowerCase();
+    const c = contas()[email];
+    // calcula sempre o hash, para a resposta demorar o mesmo com ou sem conta
+    const h = await hashPass(f.pass.value, c ? c.salt : "00".repeat(16));
+    if (!c || !iguais(h, c.hash)) { f.pass.value = ""; return erro(f, t("errLogin")); }
+    entrou({ email, nome: c.nome }, t("welcome", c.nome.split(" ")[0]));
+  });
+
+  $("#logout").addEventListener("click", () => {
+    store.set("kopo-sessao", null);
+    renderAccount(); mostrarSeparador("login");
+    toast(t("bye"));
+  });
+  $("#delete-account").addEventListener("click", () => {
+    if (!confirm(t("confirmDelete"))) return;
+    const e = sessao(), todas = contas();
+    delete todas[e];
+    store.set("kopo-contas", todas);
+    store.set("kopo-encomendas", store.get("kopo-encomendas", []).filter((o) => o.conta !== e));
+    store.set("kopo-sessao", null);
+    renderAccount(); mostrarSeparador("login");
+    toast(t("deleted"));
+  });
 }
 
 // ---------- Horário da loja ----------
@@ -481,6 +614,7 @@ initSearch();
 initRecipe();
 initDialogs();
 initCheckout();
+initAccount();
 initCookies();
 applyLang();
 setInterval(renderHours, 60000);
